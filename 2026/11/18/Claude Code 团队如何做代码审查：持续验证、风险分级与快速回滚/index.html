@@ -1,0 +1,419 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+<meta name="viewport" content="width=device-width">
+<meta name="theme-color" content="#222" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#222" media="(prefers-color-scheme: dark)"><meta name="generator" content="Hexo 8.1.2">
+
+  <link rel="apple-touch-icon" sizes="180x180" href="/images/apple-touch-icon-next.png">
+  <link rel="icon" type="image/png" sizes="32x32" href="/images/favicon-32x32-next.png">
+  <link rel="icon" type="image/png" sizes="16x16" href="/images/favicon-16x16-next.png">
+  <link rel="mask-icon" href="/images/logo.svg" color="#222">
+
+<link rel="stylesheet" href="/css/main.css">
+
+
+
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.0/css/all.min.css" integrity="sha256-VHqXKFhhMxcpubYf9xiWdCiojEbY9NexQ4jh8AxbvcM=" crossorigin="anonymous">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/3.1.1/animate.min.css" integrity="sha256-PR7ttpcvz8qrF57fur/yAx1qXMFJeJFiA6pSzWi0OIE=" crossorigin="anonymous">
+
+<script class="next-config" data-name="main" type="application/json">{"hostname":"xinran282.github.io","root":"/","images":"/images","scheme":"Muse","darkmode":true,"version":"8.29.0","exturl":false,"sidebar":{"position":"left","width_expanded":320,"width_dual_column":240,"display":"post","padding":18,"offset":12},"hljswrap":true,"codeblock":{"theme":{"light":"default","dark":"tomorrow-night-blue"},"prism":{"light":"prism","dark":"prism-dark"},"copy_button":{"enable":true,"style":null,"show_result":true},"fold":{"enable":false,"height":500},"language":false},"bookmark":{"enable":false,"color":"#222","save":"auto"},"mediumzoom":false,"pangu":false,"comments":{"style":"tabs","active":null,"storage":true,"lazyload":false,"nav":null},"stickytabs":false,"motion":{"enable":true,"async":false,"duration":200,"transition":{"menu_item":"fadeInDown","post_block":"fadeIn","post_header":"fadeInDown","post_body":"fadeInDown","coll_header":"fadeInLeft","sidebar":"fadeInUp"}},"i18n":{"placeholder":"搜索...","empty":"没有找到任何搜索结果：${query}","hits_time":"找到 ${hits} 个搜索结果（用时 ${time} 毫秒）","hits":"找到 ${hits} 个搜索结果"}}</script><script src="/js/config.js" defer></script>
+
+    <meta name="description" content="代码由智能体大量生成之后，人工逐行阅读很容易成为交付瓶颈。Claude Code 团队的做法是把审查分散到开发、合并和发布的全过程：机器负责大部分代码阅读，人根据风险参与决策，发布后仍保留明确的责任人和快速恢复手段。 他们衡量这套流程的标准很实际：每次变更消耗的人工时间能否下降，同时不增加回滚和事故。少花时间审批，如果换来更多时间救火，就没有节省成本。 在 2026 年 10 月发布的文章中，团队">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Claude Code 团队如何做代码审查：持续验证、风险分级与快速回滚">
+<meta property="og:url" content="https://xinran282.github.io/2026/11/18/Claude%20Code%20%E5%9B%A2%E9%98%9F%E5%A6%82%E4%BD%95%E5%81%9A%E4%BB%A3%E7%A0%81%E5%AE%A1%E6%9F%A5%EF%BC%9A%E6%8C%81%E7%BB%AD%E9%AA%8C%E8%AF%81%E3%80%81%E9%A3%8E%E9%99%A9%E5%88%86%E7%BA%A7%E4%B8%8E%E5%BF%AB%E9%80%9F%E5%9B%9E%E6%BB%9A/index.html">
+<meta property="og:site_name" content="欣然的备忘录">
+<meta property="og:description" content="代码由智能体大量生成之后，人工逐行阅读很容易成为交付瓶颈。Claude Code 团队的做法是把审查分散到开发、合并和发布的全过程：机器负责大部分代码阅读，人根据风险参与决策，发布后仍保留明确的责任人和快速恢复手段。 他们衡量这套流程的标准很实际：每次变更消耗的人工时间能否下降，同时不增加回滚和事故。少花时间审批，如果换来更多时间救火，就没有节省成本。 在 2026 年 10 月发布的文章中，团队">
+<meta property="og:locale" content="zh_CN">
+<meta property="article:published_time" content="2026-11-18T07:19:51.000Z">
+<meta property="article:modified_time" content="2026-11-18T07:21:35.815Z">
+<meta property="article:author" content="欣然">
+<meta property="article:tag" content="AI 编程">
+<meta property="article:tag" content="Claude Code">
+<meta property="article:tag" content="代码审查">
+<meta property="article:tag" content="持续集成">
+<meta property="article:tag" content="风险管理">
+<meta name="twitter:card" content="summary">
+
+
+<link rel="canonical" href="https://xinran282.github.io/2026/11/18/Claude%20Code%20%E5%9B%A2%E9%98%9F%E5%A6%82%E4%BD%95%E5%81%9A%E4%BB%A3%E7%A0%81%E5%AE%A1%E6%9F%A5%EF%BC%9A%E6%8C%81%E7%BB%AD%E9%AA%8C%E8%AF%81%E3%80%81%E9%A3%8E%E9%99%A9%E5%88%86%E7%BA%A7%E4%B8%8E%E5%BF%AB%E9%80%9F%E5%9B%9E%E6%BB%9A/">
+
+
+<script class="next-config" data-name="page" type="application/json">{"sidebar":"","isHome":false,"isPost":true,"lang":"zh-CN","comments":true,"permalink":"https://xinran282.github.io/2026/11/18/Claude%20Code%20%E5%9B%A2%E9%98%9F%E5%A6%82%E4%BD%95%E5%81%9A%E4%BB%A3%E7%A0%81%E5%AE%A1%E6%9F%A5%EF%BC%9A%E6%8C%81%E7%BB%AD%E9%AA%8C%E8%AF%81%E3%80%81%E9%A3%8E%E9%99%A9%E5%88%86%E7%BA%A7%E4%B8%8E%E5%BF%AB%E9%80%9F%E5%9B%9E%E6%BB%9A/","path":"2026/11/18/Claude Code 团队如何做代码审查：持续验证、风险分级与快速回滚/","title":"Claude Code 团队如何做代码审查：持续验证、风险分级与快速回滚"}</script>
+
+<script class="next-config" data-name="calendar" type="application/json">""</script>
+<title>Claude Code 团队如何做代码审查：持续验证、风险分级与快速回滚 | 欣然的备忘录</title>
+  
+
+
+
+
+
+
+
+
+  
+<script src="/js/utils.js" defer></script><script src="/js/motion.js" defer></script><script src="/js/sidebar.js" defer></script><script src="/js/next-boot.js" defer></script>
+
+  
+
+
+
+
+
+
+  
+
+
+
+
+
+  <noscript>
+    <link rel="stylesheet" href="/css/noscript.css">
+  </noscript>
+</head>
+
+<body itemscope itemtype="http://schema.org/WebPage" class="use-motion">
+  <div class="headband"></div>
+
+  <main class="main">
+    <div class="column">
+      <header class="header" itemscope itemtype="http://schema.org/WPHeader"><div class="site-brand-container">
+  <div class="site-nav-toggle">
+    <div class="toggle" aria-label="切换导航栏" role="button">
+        <span class="toggle-line"></span>
+        <span class="toggle-line"></span>
+        <span class="toggle-line"></span>
+    </div>
+  </div>
+
+  <div class="site-meta">
+
+    <a href="/" class="brand" rel="start">
+      <i class="logo-line"></i>
+      <p class="site-title">欣然的备忘录</p>
+      <i class="logo-line"></i>
+    </a>
+  </div>
+
+  <div class="site-nav-right">
+    <div class="toggle popup-trigger" aria-label="搜索" role="button">
+    </div>
+  </div>
+</div>
+
+
+
+<nav class="site-nav">
+  <ul class="main-menu menu"><li class="menu-item menu-item-home"><a href="/" rel="section"><i class="fa fa-home fa-fw"></i>首页</a></li><li class="menu-item menu-item-tags"><a href="/tags/" rel="section"><i class="fa fa-tags fa-fw"></i>标签</a></li><li class="menu-item menu-item-categories"><a href="/categories/" rel="section"><i class="fa fa-th fa-fw"></i>分类</a></li><li class="menu-item menu-item-archives"><a href="/archives/" rel="section"><i class="fa fa-archive fa-fw"></i>归档</a></li>
+  </ul>
+</nav>
+
+
+
+
+</header>
+        
+  
+  <aside class="sidebar">
+
+    <div class="sidebar-inner sidebar-nav-active sidebar-toc-active">
+      <ul class="sidebar-nav">
+        <li class="sidebar-nav-toc">
+          文章目录
+        </li>
+        <li class="sidebar-nav-overview">
+          站点概览
+        </li>
+      </ul>
+
+      <div class="sidebar-panel-container">
+        <!--noindex-->
+        <div class="post-toc-wrap sidebar-panel">
+            <div class="post-toc animated"><ol class="nav"><li class="nav-item nav-level-2"><a class="nav-link" href="#%E5%AE%A1%E6%9F%A5%E4%BB%8E%E6%8F%90%E4%BA%A4-PR-%E4%B9%8B%E5%89%8D%E5%BC%80%E5%A7%8B"><span class="nav-number">1.</span> <span class="nav-text">审查从提交 PR 之前开始</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E4%B8%80%E4%B8%AA-PR-%E8%A6%81%E7%BB%8F%E8%BF%87%E5%93%AA%E4%BA%9B%E6%A3%80%E6%9F%A5"><span class="nav-number">2.</span> <span class="nav-text">一个 PR 要经过哪些检查</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E4%BA%BA%E5%B7%A5%E6%89%B9%E5%87%86%E7%9A%84%E6%95%B0%E9%87%8F%E9%9A%8F%E9%A3%8E%E9%99%A9%E5%8F%98%E5%8C%96"><span class="nav-number">3.</span> <span class="nav-text">人工批准的数量随风险变化</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E8%87%AA%E5%8A%A8%E5%AE%A1%E6%9F%A5%E4%B9%9F%E9%9C%80%E8%A6%81%E7%9F%A5%E9%81%93%E4%BD%95%E6%97%B6%E5%81%9C%E6%AD%A2"><span class="nav-number">4.</span> <span class="nav-text">自动审查也需要知道何时停止</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E7%94%A8%E7%9C%9F%E5%AE%9E%E4%BA%8B%E6%95%85%E6%94%B9%E8%BF%9B%E5%AE%A1%E6%9F%A5%E5%99%A8"><span class="nav-number">5.</span> <span class="nav-text">用真实事故改进审查器</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E4%BA%BA%E4%BB%8D%E7%84%B6%E8%B4%9F%E8%B4%A3%E6%96%B9%E5%90%91%E3%80%81%E8%AF%81%E6%8D%AE%E5%92%8C%E5%90%8E%E6%9E%9C"><span class="nav-number">6.</span> <span class="nav-text">人仍然负责方向、证据和后果</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E6%99%AE%E9%80%9A%E5%9B%A2%E9%98%9F%E5%8F%AF%E4%BB%A5%E4%BB%8E%E5%93%AA%E9%87%8C%E5%BC%80%E5%A7%8B"><span class="nav-number">7.</span> <span class="nav-text">普通团队可以从哪里开始</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E6%9D%A5%E6%BA%90"><span class="nav-number">8.</span> <span class="nav-text">来源</span></a></li></ol></div>
+        </div>
+        <!--/noindex-->
+
+        <div class="site-overview-wrap sidebar-panel">
+          <div class="site-author animated" itemprop="author" itemscope itemtype="http://schema.org/Person">
+    <img class="site-author-image" itemprop="image" alt="欣然"
+      src="/images/avatar.jpg">
+  <p class="site-author-name" itemprop="name">欣然</p>
+  <div class="site-description" itemprop="description"></div>
+</div>
+<div class="site-state-wrap animated">
+  <nav class="site-state">
+      <div class="site-state-item site-state-posts">
+        <a href="/archives/">
+          <span class="site-state-item-count">54</span>
+          <span class="site-state-item-name">日志</span>
+        </a>
+      </div>
+      <div class="site-state-item site-state-categories">
+          <a href="/categories/">
+        <span class="site-state-item-count">19</span>
+        <span class="site-state-item-name">分类</span></a>
+      </div>
+      <div class="site-state-item site-state-tags">
+          <a href="/tags/">
+        <span class="site-state-item-count">164</span>
+        <span class="site-state-item-name">标签</span></a>
+      </div>
+  </nav>
+</div>
+
+        </div>
+      </div>
+    </div>
+
+    
+  </aside>
+
+
+    </div>
+
+    <div class="main-inner post posts-expand">
+
+
+  
+
+
+<div class="post-block">
+  
+  
+
+  <article itemscope itemtype="http://schema.org/Article" class="post-content" lang="zh-CN">
+    <link itemprop="mainEntityOfPage" href="https://xinran282.github.io/2026/11/18/Claude%20Code%20%E5%9B%A2%E9%98%9F%E5%A6%82%E4%BD%95%E5%81%9A%E4%BB%A3%E7%A0%81%E5%AE%A1%E6%9F%A5%EF%BC%9A%E6%8C%81%E7%BB%AD%E9%AA%8C%E8%AF%81%E3%80%81%E9%A3%8E%E9%99%A9%E5%88%86%E7%BA%A7%E4%B8%8E%E5%BF%AB%E9%80%9F%E5%9B%9E%E6%BB%9A/">
+
+    <span hidden itemprop="author" itemscope itemtype="http://schema.org/Person">
+      <meta itemprop="image" content="/images/avatar.jpg">
+      <meta itemprop="name" content="欣然">
+    </span>
+
+    <span hidden itemprop="publisher" itemscope itemtype="http://schema.org/Organization">
+      <meta itemprop="name" content="欣然的备忘录">
+      <meta itemprop="description" content="">
+    </span>
+
+    <span hidden itemprop="post" itemscope itemtype="http://schema.org/CreativeWork">
+      <meta itemprop="name" content="Claude Code 团队如何做代码审查：持续验证、风险分级与快速回滚 | 欣然的备忘录">
+      <meta itemprop="description" content="">
+    </span>
+      <header class="post-header">
+        <h1 class="post-title" itemprop="name headline">
+          Claude Code 团队如何做代码审查：持续验证、风险分级与快速回滚
+        </h1>
+
+        <div class="post-meta-container">
+          <div class="post-meta">
+    <span class="post-meta-item">
+      <span class="post-meta-item-icon">
+        <i class="far fa-calendar"></i>
+      </span>
+      <span class="post-meta-item-text">发表于</span>
+      
+
+      <time title="创建时间：2026-11-18 15:19:51 / 修改时间：15:21:35" itemprop="dateCreated datePublished" datetime="2026-11-18T15:19:51+08:00">2026-11-18</time>
+    </span>
+    <span class="post-meta-item">
+      <span class="post-meta-item-icon">
+        <i class="far fa-folder"></i>
+      </span>
+      <span class="post-meta-item-text">分类于</span>
+        <span itemprop="about" itemscope itemtype="http://schema.org/Thing">
+          <a href="/categories/%E8%BD%AF%E4%BB%B6%E5%B7%A5%E7%A8%8B/" itemprop="url" rel="index"><span itemprop="name">软件工程</span></a>
+        </span>
+    </span>
+
+  
+</div>
+
+        </div>
+      </header>
+
+    
+    
+    
+    <div class="post-body" itemprop="articleBody"><p>代码由智能体大量生成之后，人工逐行阅读很容易成为交付瓶颈。Claude Code 团队的做法是把审查分散到开发、合并和发布的全过程：机器负责大部分代码阅读，人根据风险参与决策，发布后仍保留明确的责任人和快速恢复手段。</p>
+<p>他们衡量这套流程的标准很实际：每次变更消耗的人工时间能否下降，同时不增加回滚和事故。少花时间审批，如果换来更多时间救火，就没有节省成本。</p>
+<p>在 2026 年 10 月发布的文章中，团队报告：6 月至 9 月，Claude Code 代码库合并的拉取请求（PR）数量增长超过一倍，需要撤销的 PR 占比下降超过 40%。这是团队对自身流程的观察，不能单凭这组数据断定某个审查工具带来了全部改善。</p>
+<h2 id="审查从提交-PR-之前开始"><a href="#审查从提交-PR-之前开始" class="headerlink" title="审查从提交 PR 之前开始"></a>审查从提交 PR 之前开始</h2><p>传统流程往往是写完代码、打开 PR，再等同事检查。Claude Code 团队把不少检查提前到了本地开发阶段。</p>
+<p>工程师会给 Claude 可以执行的验证方式，例如测试、构建命令，或用来对照设计的截图，并要求它展示执行结果。随后，让另一个拥有全新上下文的智能体审阅 diff，避免审查完全沿用编写者的思路。</p>
+<p>不少成员还会运行内部技能，分别查找缺陷、简化改动、验证端到端行为；界面变更还要对照设计规范。这里的基础是可检查的证据：跑了什么、结果是什么，读者能据此判断验证覆盖了哪些行为。</p>
+<p>反复出现的问题则被写回规则或工具中。能用 lint 规则解决的，就不必每次重新解释。项目说明与审查说明也各有用途：</p>
+<table>
+<thead>
+<tr>
+<th>文件</th>
+<th>主要内容</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>CLAUDE.md</code></td>
+<td>技术栈、项目约定、目标与非目标；保持简短，需要时链接到其他文档</td>
+</tr>
+<tr>
+<td><code>REVIEW.md</code></td>
+<td>某个模块最怕出现的失败、跳过哪些路径、如何限制琐碎意见，以及问题应提供什么证据</td>
+</tr>
+</tbody></table>
+<p>原文给出的例子很具体：文档的失败可能是“说了假话”，配置的失败可能是“把请求路由错了”。这样的描述比泛泛要求“关注质量”更容易指导审查。团队还会单独检查审查器是否真的遵守了 <code>REVIEW.md</code>。</p>
+<h2 id="一个-PR-要经过哪些检查"><a href="#一个-PR-要经过哪些检查" class="headerlink" title="一个 PR 要经过哪些检查"></a>一个 PR 要经过哪些检查</h2><p>每个 PR 在交给人之前都会接受 Claude 审查。审查器结合整个仓库和 PR 声明的意图阅读改动，检查它是否解决了问题、是否适合现有系统，以及是否破坏其他行为。修复缺陷时，还会追问是否处理了根因。</p>
+<p>多个智能体并行查找问题，另一组智能体再验证候选发现。只有获得足够认可的发现才会发布。团队会过滤只涉及风格、诊断信息或清理工作的候选项，并把留下的意见按严重程度排列，区分重要问题、细枝末节和已有问题，避免把旧缺陷算到当前作者头上。</p>
+<p>每条发现都必须得到回应：修复，或者说明理由后关闭讨论。独立的自动安全审查也有同样的约束；缺陷审查或安全审查中仍有未关闭的问题，PR 就不能合并。</p>
+<p>这些语义检查之外，lint、类型检查、跨平台测试、构建和打包仍是硬性门槛。PR 模板还要求说明如何测试、如何撤销，由发起变更的人确认。合并队列则在最新主分支上应用改动后重新运行检查，降低两个分别通过的 PR 合并后发生冲突或回归的风险。</p>
+<p>这条路径可以概括为：</p>
+<blockquote>
+<p>本地验证与独立审查 → PR 自动审查、安全审查和 CI → 按风险决定人工批准 → 合并队列 → 内部试用与分阶段发布 → 监测和恢复。</p>
+</blockquote>
+<p>每一层都有遗漏的可能，后续环节负责补上前面没有发现的问题。</p>
+<h2 id="人工批准的数量随风险变化"><a href="#人工批准的数量随风险变化" class="headerlink" title="人工批准的数量随风险变化"></a>人工批准的数量随风险变化</h2><p>文案修改和自动更新器的改动，出错代价不同。团队按变更内容分级，而不是给所有 PR 分配同样的人工审查。</p>
+<table>
+<thead>
+<tr>
+<th>风险等级</th>
+<th>原文示例</th>
+<th>人工批准要求</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>低</td>
+<td>文档、文案、仅内部使用的功能、受功能开关保护的增量变更</td>
+<td>满足适用条件且自动审查与安全检查通过后，可不要求人工批准</td>
+</tr>
+<tr>
+<td>中</td>
+<td>普通产品改动，以及缓存、自动更新器、系统提示词等敏感区域的改动</td>
+<td>一人</td>
+</tr>
+<tr>
+<td>高</td>
+<td>风险最高的代码，以及明确规定需要双人批准的路径</td>
+<td>两人</td>
+</tr>
+</tbody></table>
+<p>分类器读取变更并选择风险等级，第二个分类器再判断这次具体改动是否仍需额外的人参与。敏感路径和 CI 工作流文件等还受强制人工要求约束。</p>
+<p>较宽松的路径只适用于仓库信任名单中的作者，主要是负责该仓库的团队。其他作者仍需第二个人批准。智能体的批准不能充当任何必需的人工批准；在智能体编写的 PR 中，指挥它的人可以算作一名所需的人工审查者，也必须承担相应责任。</p>
+<p>批准还绑定到具体提交。若新增了系统无法为其担保的提交，例如智能体后续推送或手工解决冲突，原有批准就需要重新取得。</p>
+<p>这里需要区分内部流程和产品能力：原文说明，对外的 Code Review 产品发布审查发现，并不代替人作出批准决定。允许部分低风险变更仅凭自动检查合并，是团队内部仓库采用的额外策略。</p>
+<h2 id="自动审查也需要知道何时停止"><a href="#自动审查也需要知道何时停止" class="headerlink" title="自动审查也需要知道何时停止"></a>自动审查也需要知道何时停止</h2><p>智能体编写、智能体审查，很容易形成反复修改的循环。团队曾遇到一个 CLI PR 在一夜之间经历超过 50 轮审查和修复，最后由作者叫停。</p>
+<p>追踪被反复指出的代码后，他们发现，约 59% 从审查器第一轮检查时就已经存在。后续轮次常常是在继续挖掘此前没报出的旧问题。</p>
+<p>于是团队调整了复审方式：三轮之后要求作者退一步重新考虑方案；前几轮之后只审新增 diff；一次指出一类缺陷，让作者检查同类实例；已经发布的发现不再重复。已有代码中的缺陷则另有夜间扫描处理。</p>
+<p>原文报告了调整前后的内部数据：</p>
+<table>
+<thead>
+<tr>
+<th>指标</th>
+<th>调整前</th>
+<th>调整后</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>一轮审查及修复后通过的比例</td>
+<td>65%</td>
+<td>78%</td>
+</tr>
+<tr>
+<td>需要五轮或更多的比例</td>
+<td>8.9%</td>
+<td>1.5%</td>
+</tr>
+<tr>
+<td>通过所需的平均审查次数</td>
+<td>2.08</td>
+<td>1.32</td>
+</tr>
+</tbody></table>
+<p>减少误报也影响交付效率。人可能几秒钟就能略过无关紧要的建议，智能体却可能认真修改，再触发一次提交和审查。因此，团队同时关注真实缺陷的检出能力和通过所需轮次。</p>
+<h2 id="用真实事故改进审查器"><a href="#用真实事故改进审查器" class="headerlink" title="用真实事故改进审查器"></a>用真实事故改进审查器</h2><p>审查器自身也需要评估。团队收集曾经引发事故的 PR，以及后续修复和撤销记录，由熟悉代码的工程师确认缺陷及其位置，再组成每天运行的评测集。</p>
+<p>修改提示词、工具或模型之后，都要在这套案例上重新打分。线上遗漏由此进入下一次审查器改进的验证范围。</p>
+<p>团队还根据作者如何回应评论来观察噪声：接受并修复、判断为误报、说明行为有意如此，或认为不值得修改。他们也会在已知干净的 PR 上运行审查器，检查它是否提出可能诱导有害修改的建议。</p>
+<p>发布之后，新行为通常先藏在功能开关后，供内部员工使用；公开发布先进入 <code>latest</code> 通道，<code>stable</code> 随后跟进。问题出现时，可以关闭开关、追加修复或撤销变更。作者和值班工程师共同关注回归，事故复盘则追问本应由哪一层发现问题。</p>
+<p>这套机制也还有缺口：原文明确说，团队当时尚无根据回滚率、事故率自动收紧批准要求的熔断机制。进一步扩大零人工合并范围之前，他们希望补上这一环。</p>
+<h2 id="人仍然负责方向、证据和后果"><a href="#人仍然负责方向、证据和后果" class="headerlink" title="人仍然负责方向、证据和后果"></a>人仍然负责方向、证据和后果</h2><p>人工投入更多集中在是否值得做、范围是否合适、架构是否会形成错误范式，以及高风险代码是否安全。审查者还得阅读验证证据，并判断现有检查会漏掉什么；如果说不清，就应该进行真正的审查，而不是快速点一下批准。</p>
+<p>代码审查原本还承担传播知识的作用。减少人工阅读 diff 后，团队会按需让 Claude 为即将修改的模块生成讲解，有时制作可视化材料。公开工作频道也帮助成员了解彼此正在做什么。不过，团队承认这方面尚无正式流程，不能把自动生成讲解当作知识共享已经解决的证据。</p>
+<p>每次上线仍有具体的人负责。小型或中型变更引发问题，通常由提交它的人修复，因为他掌握最多上下文；事故复盘关注系统如何漏检。小改动、功能开关和快速撤销，让这份责任更容易落实。</p>
+<h2 id="普通团队可以从哪里开始"><a href="#普通团队可以从哪里开始" class="headerlink" title="普通团队可以从哪里开始"></a>普通团队可以从哪里开始</h2><p>原文建议先选择一个仓库试用 AI 审查，花几周调整 <code>REVIEW.md</code>，再扩大范围。比直接开放自动合并更早需要准备好的，是可执行验证、必须通过的 CI，以及 PR 中明确的测试、风险和撤销说明。</p>
+<p>风险规则应先严格，再根据证据放宽。认证、计费、CI、发布流程和安装器等敏感区域，可以通过 CODEOWNERS 和分支保护保留人工要求。必需的人工批准不能由机器人顶替，新增提交也应重新审视原有批准。</p>
+<p>随后再逐步补齐合并队列、分阶段发布、监测和便捷回滚，把真实事故纳入评测。衡量成效时同时看审批等待、人工评论与批准次数，以及回滚和事故：只有前者下降、后者没有恶化，减少人工审查才有实际收益。</p>
+<p>对于准备采用这套流程的团队，最先要回答的问题是：这次变更可能怎样出错，谁或哪项检查能发现，漏过之后又能多快恢复。回答越具体，人工审查该放在哪里就越清楚。</p>
+<h2 id="来源"><a href="#来源" class="headerlink" title="来源"></a>来源</h2><p>本文根据 Addy Osmani、Morgan Westlee Lunt、Qing Wang 于 2026 年 10 月 15 日发表的 <a target="_blank" rel="noopener" href="https://claude.dev/blog/solving-code-review-at-anthropic/">How the Claude Code team does code review</a> 整理。文中流程与数据均来自该团队的原文自述。</p>
+
+    </div>
+
+    
+    
+    
+
+    <footer class="post-footer">
+          <div class="post-tags">
+              <a href="/tags/AI-%E7%BC%96%E7%A8%8B/" rel="tag"># AI 编程</a>
+              <a href="/tags/Claude-Code/" rel="tag"># Claude Code</a>
+              <a href="/tags/%E4%BB%A3%E7%A0%81%E5%AE%A1%E6%9F%A5/" rel="tag"># 代码审查</a>
+              <a href="/tags/%E6%8C%81%E7%BB%AD%E9%9B%86%E6%88%90/" rel="tag"># 持续集成</a>
+              <a href="/tags/%E9%A3%8E%E9%99%A9%E7%AE%A1%E7%90%86/" rel="tag"># 风险管理</a>
+          </div>
+
+        
+
+          <div class="post-nav">
+            <div class="post-nav-item">
+                <a href="/2026/11/17/%E6%8B%86%E8%A7%A3%20OMP%20%E7%9A%84%E6%8F%90%E7%A4%BA%E8%AF%8D%E5%B0%81%E8%A3%85%EF%BC%9A%E7%B3%BB%E7%BB%9F%E6%8C%87%E4%BB%A4%E3%80%81%E5%B7%A5%E5%85%B7%E5%8D%8F%E8%AE%AE%E4%B8%8E%E4%B8%8A%E4%B8%8B%E6%96%87%E5%A6%82%E4%BD%95%E8%BF%9B%E5%85%A5%E6%A8%A1%E5%9E%8B/" rel="prev" title="拆解 OMP 的提示词封装：系统指令、工具协议与上下文如何进入模型">
+                  <i class="fa fa-angle-left"></i> 拆解 OMP 的提示词封装：系统指令、工具协议与上下文如何进入模型
+                </a>
+            </div>
+            <div class="post-nav-item">
+                <a href="/2026/11/20/%E5%A4%9A%E6%99%BA%E8%83%BD%E4%BD%93%E7%B3%BB%E7%BB%9F%E6%80%8E%E4%B9%88%E6%90%AD%EF%BC%9A%E7%94%A8%E4%B8%80%E4%B8%AA%E6%99%9A%E9%A4%90%E4%BE%8B%E5%AD%90%E8%AE%B2%E6%B8%85%E4%B8%89%E7%A7%8D%E5%8D%8F%E4%BD%9C%E6%A8%A1%E5%BC%8F/" rel="next" title="多智能体系统怎么搭：用一个晚餐例子讲清三种协作模式">
+                  多智能体系统怎么搭：用一个晚餐例子讲清三种协作模式 <i class="fa fa-angle-right"></i>
+                </a>
+            </div>
+          </div>
+    </footer>
+  </article>
+</div>
+
+
+
+
+
+
+</div>
+  </main>
+
+  <footer class="footer">
+    <div class="footer-inner">
+
+  <div class="copyright">
+    &copy; 2022 – 
+    <span itemprop="copyrightYear">2026</span>
+    <span class="with-love">
+      <i class="fa fa-user"></i>
+    </span>
+    <span class="author" itemprop="copyrightHolder">true</span>
+  </div>
+  <div class="powered-by">由 <a href="https://hexo.io/" rel="noopener" target="_blank">Hexo</a> & <a href="https://theme-next.js.org/muse/" rel="noopener" target="_blank">NexT.Muse</a> 强力驱动
+  </div>
+
+    </div>
+  </footer>
+
+  
+  <div class="toggle sidebar-toggle" role="button">
+    <span class="toggle-line"></span>
+    <span class="toggle-line"></span>
+    <span class="toggle-line"></span>
+  </div>
+  <div class="sidebar-dimmer"></div>
+  <div class="back-to-top" role="button" aria-label="返回顶部">
+    <i class="fa fa-arrow-up fa-lg"></i>
+    <span>0%</span>
+  </div>
+
+<noscript>
+  <div class="noscript-warning">Theme NexT works best with JavaScript enabled</div>
+</noscript>
+
+</body>
+</html>

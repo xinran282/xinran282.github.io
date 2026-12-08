@@ -1,0 +1,22 @@
+/* Reading adjustments for prose prompts rendered as plain-text code. */
+body { box-sizing: border-box; }
+#output h1 { color: #0f4c81; font-size: 30px; line-height: 1.45; margin: 12px 8px 32px; }
+#output pre.code__pre { background: #f5f8fb !important; }
+#output pre.code__pre .mac-sign { display: none !important; }
+#output pre.code__pre code.language-text {
+  display: block !important;
+  white-space: pre-wrap !important;
+  overflow-wrap: anywhere;
+  word-break: normal;
+  overflow-x: visible !important;
+  font-family: inherit;
+  font-size: 15px !important;
+  line-height: 1.85;
+  padding: 18px 20px !important;
+}
+@media (max-width: 600px) {
+  body { padding: 18px 12px !important; }
+  #output h1 { font-size: 25px; }
+  #output h3 { line-height: 1.6 !important; }
+  #output pre.code__pre code.language-text { padding: 14px !important; }
+}

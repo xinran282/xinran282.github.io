@@ -1,0 +1,373 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+<meta name="viewport" content="width=device-width">
+<meta name="theme-color" content="#222" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#222" media="(prefers-color-scheme: dark)"><meta name="generator" content="Hexo 8.1.2">
+
+  <link rel="apple-touch-icon" sizes="180x180" href="/images/apple-touch-icon-next.png">
+  <link rel="icon" type="image/png" sizes="32x32" href="/images/favicon-32x32-next.png">
+  <link rel="icon" type="image/png" sizes="16x16" href="/images/favicon-16x16-next.png">
+  <link rel="mask-icon" href="/images/logo.svg" color="#222">
+
+<link rel="stylesheet" href="/css/main.css">
+
+
+
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.0/css/all.min.css" integrity="sha256-VHqXKFhhMxcpubYf9xiWdCiojEbY9NexQ4jh8AxbvcM=" crossorigin="anonymous">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/3.1.1/animate.min.css" integrity="sha256-PR7ttpcvz8qrF57fur/yAx1qXMFJeJFiA6pSzWi0OIE=" crossorigin="anonymous">
+
+<script class="next-config" data-name="main" type="application/json">{"hostname":"xinran282.github.io","root":"/","images":"/images","scheme":"Muse","darkmode":true,"version":"8.29.0","exturl":false,"sidebar":{"position":"left","width_expanded":320,"width_dual_column":240,"display":"post","padding":18,"offset":12},"hljswrap":true,"codeblock":{"theme":{"light":"default","dark":"tomorrow-night-blue"},"prism":{"light":"prism","dark":"prism-dark"},"copy_button":{"enable":true,"style":null,"show_result":true},"fold":{"enable":false,"height":500},"language":false},"bookmark":{"enable":false,"color":"#222","save":"auto"},"mediumzoom":false,"pangu":false,"comments":{"style":"tabs","active":null,"storage":true,"lazyload":false,"nav":null},"stickytabs":false,"motion":{"enable":true,"async":false,"duration":200,"transition":{"menu_item":"fadeInDown","post_block":"fadeIn","post_header":"fadeInDown","post_body":"fadeInDown","coll_header":"fadeInLeft","sidebar":"fadeInUp"}},"i18n":{"placeholder":"搜索...","empty":"没有找到任何搜索结果：${query}","hits_time":"找到 ${hits} 个搜索结果（用时 ${time} 毫秒）","hits":"找到 ${hits} 个搜索结果"}}</script><script src="/js/config.js" defer></script>
+
+    <meta name="description" content="遇到需要比较方案、观察变量变化或理解空间关系的问题，可以让 AI 把解释变成一张图。visualize 是面向这类需求的技能：在支持它的对话环境中，生成图表、交互演示或界面草图，帮助读者看清关系，也能亲手调整条件。 使用时，先说清楚自己要判断什么，再决定是否需要交互。一个能回答问题的小图，通常比塞满指标的面板更有用。 什么问题值得画出来文字适合表达定义、前提和理由。涉及多项比较，或一个条件改变后多">
+<meta property="og:type" content="article">
+<meta property="og:title" content="visualize 使用指南：在对话里看懂关系与变化">
+<meta property="og:url" content="https://xinran282.github.io/2026/10/28/visualize%20%E4%BD%BF%E7%94%A8%E6%8C%87%E5%8D%97%EF%BC%9A%E5%9C%A8%E5%AF%B9%E8%AF%9D%E9%87%8C%E7%9C%8B%E6%87%82%E5%85%B3%E7%B3%BB%E4%B8%8E%E5%8F%98%E5%8C%96/index.html">
+<meta property="og:site_name" content="欣然的备忘录">
+<meta property="og:description" content="遇到需要比较方案、观察变量变化或理解空间关系的问题，可以让 AI 把解释变成一张图。visualize 是面向这类需求的技能：在支持它的对话环境中，生成图表、交互演示或界面草图，帮助读者看清关系，也能亲手调整条件。 使用时，先说清楚自己要判断什么，再决定是否需要交互。一个能回答问题的小图，通常比塞满指标的面板更有用。 什么问题值得画出来文字适合表达定义、前提和理由。涉及多项比较，或一个条件改变后多">
+<meta property="og:locale" content="zh_CN">
+<meta property="article:published_time" content="2026-10-28T07:57:12.000Z">
+<meta property="article:modified_time" content="2026-10-28T07:58:44.431Z">
+<meta property="article:author" content="欣然">
+<meta property="article:tag" content="visualize">
+<meta property="article:tag" content="交互设计">
+<meta property="article:tag" content="提示词">
+<meta property="article:tag" content="数据可视化">
+<meta name="twitter:card" content="summary">
+
+
+<link rel="canonical" href="https://xinran282.github.io/2026/10/28/visualize%20%E4%BD%BF%E7%94%A8%E6%8C%87%E5%8D%97%EF%BC%9A%E5%9C%A8%E5%AF%B9%E8%AF%9D%E9%87%8C%E7%9C%8B%E6%87%82%E5%85%B3%E7%B3%BB%E4%B8%8E%E5%8F%98%E5%8C%96/">
+
+
+<script class="next-config" data-name="page" type="application/json">{"sidebar":"","isHome":false,"isPost":true,"lang":"zh-CN","comments":true,"permalink":"https://xinran282.github.io/2026/10/28/visualize%20%E4%BD%BF%E7%94%A8%E6%8C%87%E5%8D%97%EF%BC%9A%E5%9C%A8%E5%AF%B9%E8%AF%9D%E9%87%8C%E7%9C%8B%E6%87%82%E5%85%B3%E7%B3%BB%E4%B8%8E%E5%8F%98%E5%8C%96/","path":"2026/10/28/visualize 使用指南：在对话里看懂关系与变化/","title":"visualize 使用指南：在对话里看懂关系与变化"}</script>
+
+<script class="next-config" data-name="calendar" type="application/json">""</script>
+<title>visualize 使用指南：在对话里看懂关系与变化 | 欣然的备忘录</title>
+  
+
+
+
+
+
+
+
+
+  
+<script src="/js/utils.js" defer></script><script src="/js/motion.js" defer></script><script src="/js/sidebar.js" defer></script><script src="/js/next-boot.js" defer></script>
+
+  
+
+
+
+
+
+
+  
+
+
+
+
+
+  <noscript>
+    <link rel="stylesheet" href="/css/noscript.css">
+  </noscript>
+</head>
+
+<body itemscope itemtype="http://schema.org/WebPage" class="use-motion">
+  <div class="headband"></div>
+
+  <main class="main">
+    <div class="column">
+      <header class="header" itemscope itemtype="http://schema.org/WPHeader"><div class="site-brand-container">
+  <div class="site-nav-toggle">
+    <div class="toggle" aria-label="切换导航栏" role="button">
+        <span class="toggle-line"></span>
+        <span class="toggle-line"></span>
+        <span class="toggle-line"></span>
+    </div>
+  </div>
+
+  <div class="site-meta">
+
+    <a href="/" class="brand" rel="start">
+      <i class="logo-line"></i>
+      <p class="site-title">欣然的备忘录</p>
+      <i class="logo-line"></i>
+    </a>
+  </div>
+
+  <div class="site-nav-right">
+    <div class="toggle popup-trigger" aria-label="搜索" role="button">
+    </div>
+  </div>
+</div>
+
+
+
+<nav class="site-nav">
+  <ul class="main-menu menu"><li class="menu-item menu-item-home"><a href="/" rel="section"><i class="fa fa-home fa-fw"></i>首页</a></li><li class="menu-item menu-item-tags"><a href="/tags/" rel="section"><i class="fa fa-tags fa-fw"></i>标签</a></li><li class="menu-item menu-item-categories"><a href="/categories/" rel="section"><i class="fa fa-th fa-fw"></i>分类</a></li><li class="menu-item menu-item-archives"><a href="/archives/" rel="section"><i class="fa fa-archive fa-fw"></i>归档</a></li>
+  </ul>
+</nav>
+
+
+
+
+</header>
+        
+  
+  <aside class="sidebar">
+
+    <div class="sidebar-inner sidebar-nav-active sidebar-toc-active">
+      <ul class="sidebar-nav">
+        <li class="sidebar-nav-toc">
+          文章目录
+        </li>
+        <li class="sidebar-nav-overview">
+          站点概览
+        </li>
+      </ul>
+
+      <div class="sidebar-panel-container">
+        <!--noindex-->
+        <div class="post-toc-wrap sidebar-panel">
+            <div class="post-toc animated"><ol class="nav"><li class="nav-item nav-level-2"><a class="nav-link" href="#%E4%BB%80%E4%B9%88%E9%97%AE%E9%A2%98%E5%80%BC%E5%BE%97%E7%94%BB%E5%87%BA%E6%9D%A5"><span class="nav-number">1.</span> <span class="nav-text">什么问题值得画出来</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E9%9D%99%E6%80%81%E5%9B%BE%E4%B8%8E%E4%BA%A4%E4%BA%92%E5%9B%BE%E6%80%8E%E4%B9%88%E9%80%89"><span class="nav-number">2.</span> <span class="nav-text">静态图与交互图怎么选</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E6%8F%90%E7%A4%BA%E8%AF%8D%E8%A6%81%E7%BB%99%E5%87%BA%E7%9B%AE%E6%A0%87%E5%92%8C%E8%A7%84%E5%88%99"><span class="nav-number">3.</span> <span class="nav-text">提示词要给出目标和规则</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E4%BA%A4%E4%BB%98%E5%90%8E%EF%BC%8C%E5%85%88%E6%A3%80%E6%9F%A5%E8%83%BD%E5%90%A6%E8%AF%BB%E6%87%82"><span class="nav-number">4.</span> <span class="nav-text">交付后，先检查能否读懂</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E5%AF%B9%E8%AF%9D%E6%BC%94%E7%A4%BA%E4%B8%8E%E5%88%86%E4%BA%AB%E6%96%87%E7%AB%A0%E5%A6%82%E4%BD%95%E9%85%8D%E5%90%88"><span class="nav-number">5.</span> <span class="nav-text">对话演示与分享文章如何配合</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E4%BB%8E%E4%B8%80%E4%B8%AA%E5%8F%AF%E6%A0%B8%E5%AF%B9%E7%9A%84%E9%97%AE%E9%A2%98%E5%BC%80%E5%A7%8B"><span class="nav-number">6.</span> <span class="nav-text">从一个可核对的问题开始</span></a></li></ol></div>
+        </div>
+        <!--/noindex-->
+
+        <div class="site-overview-wrap sidebar-panel">
+          <div class="site-author animated" itemprop="author" itemscope itemtype="http://schema.org/Person">
+    <img class="site-author-image" itemprop="image" alt="欣然"
+      src="/images/avatar.jpg">
+  <p class="site-author-name" itemprop="name">欣然</p>
+  <div class="site-description" itemprop="description"></div>
+</div>
+<div class="site-state-wrap animated">
+  <nav class="site-state">
+      <div class="site-state-item site-state-posts">
+        <a href="/archives/">
+          <span class="site-state-item-count">54</span>
+          <span class="site-state-item-name">日志</span>
+        </a>
+      </div>
+      <div class="site-state-item site-state-categories">
+          <a href="/categories/">
+        <span class="site-state-item-count">19</span>
+        <span class="site-state-item-name">分类</span></a>
+      </div>
+      <div class="site-state-item site-state-tags">
+          <a href="/tags/">
+        <span class="site-state-item-count">164</span>
+        <span class="site-state-item-name">标签</span></a>
+      </div>
+  </nav>
+</div>
+
+        </div>
+      </div>
+    </div>
+
+    
+  </aside>
+
+
+    </div>
+
+    <div class="main-inner post posts-expand">
+
+
+  
+
+
+<div class="post-block">
+  
+  
+
+  <article itemscope itemtype="http://schema.org/Article" class="post-content" lang="zh-CN">
+    <link itemprop="mainEntityOfPage" href="https://xinran282.github.io/2026/10/28/visualize%20%E4%BD%BF%E7%94%A8%E6%8C%87%E5%8D%97%EF%BC%9A%E5%9C%A8%E5%AF%B9%E8%AF%9D%E9%87%8C%E7%9C%8B%E6%87%82%E5%85%B3%E7%B3%BB%E4%B8%8E%E5%8F%98%E5%8C%96/">
+
+    <span hidden itemprop="author" itemscope itemtype="http://schema.org/Person">
+      <meta itemprop="image" content="/images/avatar.jpg">
+      <meta itemprop="name" content="欣然">
+    </span>
+
+    <span hidden itemprop="publisher" itemscope itemtype="http://schema.org/Organization">
+      <meta itemprop="name" content="欣然的备忘录">
+      <meta itemprop="description" content="">
+    </span>
+
+    <span hidden itemprop="post" itemscope itemtype="http://schema.org/CreativeWork">
+      <meta itemprop="name" content="visualize 使用指南：在对话里看懂关系与变化 | 欣然的备忘录">
+      <meta itemprop="description" content="">
+    </span>
+      <header class="post-header">
+        <h1 class="post-title" itemprop="name headline">
+          visualize 使用指南：在对话里看懂关系与变化
+        </h1>
+
+        <div class="post-meta-container">
+          <div class="post-meta">
+    <span class="post-meta-item">
+      <span class="post-meta-item-icon">
+        <i class="far fa-calendar"></i>
+      </span>
+      <span class="post-meta-item-text">发表于</span>
+      
+
+      <time title="创建时间：2026-10-28 15:57:12 / 修改时间：15:58:44" itemprop="dateCreated datePublished" datetime="2026-10-28T15:57:12+08:00">2026-10-28</time>
+    </span>
+    <span class="post-meta-item">
+      <span class="post-meta-item-icon">
+        <i class="far fa-folder"></i>
+      </span>
+      <span class="post-meta-item-text">分类于</span>
+        <span itemprop="about" itemscope itemtype="http://schema.org/Thing">
+          <a href="/categories/AI-%E5%B7%A5%E5%85%B7/" itemprop="url" rel="index"><span itemprop="name">AI 工具</span></a>
+        </span>
+    </span>
+
+  
+</div>
+
+        </div>
+      </header>
+
+    
+    
+    
+    <div class="post-body" itemprop="articleBody"><p>遇到需要比较方案、观察变量变化或理解空间关系的问题，可以让 AI 把解释变成一张图。<code>visualize</code> 是面向这类需求的技能：在支持它的对话环境中，生成图表、交互演示或界面草图，帮助读者看清关系，也能亲手调整条件。</p>
+<p>使用时，先说清楚自己要判断什么，再决定是否需要交互。一个能回答问题的小图，通常比塞满指标的面板更有用。</p>
+<h2 id="什么问题值得画出来"><a href="#什么问题值得画出来" class="headerlink" title="什么问题值得画出来"></a>什么问题值得画出来</h2><p>文字适合表达定义、前提和理由。涉及多项比较，或一个条件改变后多个结果跟着变化时，图形往往更容易读。</p>
+<p>例如，比较两个订阅方案，可以画出费用随使用量变化的曲线；理解排队现象，可以调整到达速度，观察队列如何积累。前者帮助找到价格交点，后者帮助观察系统随时间发生的变化。</p>
+<p>界面讨论也适合先做小范围演示。假设团队正在争论筛选按钮放在哪里，可以生成包含真实筛选行为的局部草图，检查操作顺序和反馈是否清楚。此时需要验证的是一个具体设计决定，页面范围可以很小。</p>
+<p>只问一个数值，直接回答就够了。只有几行的对照信息，用普通表格通常更省事。</p>
+<h2 id="静态图与交互图怎么选"><a href="#静态图与交互图怎么选" class="headerlink" title="静态图与交互图怎么选"></a>静态图与交互图怎么选</h2><p>选择形式时，可以先看：读者是否需要改变条件，才能理解答案？</p>
+<table>
+<thead>
+<tr>
+<th>要解决的问题</th>
+<th>合适的形式</th>
+<th>原因</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>核对几个方案的配置</td>
+<td>Markdown 表格</td>
+<td>便于逐项查找</td>
+</tr>
+<tr>
+<td>理解审批流程或模块依赖</td>
+<td>Mermaid 结构图</td>
+<td>节点和连线已经能表达关系</td>
+</tr>
+<tr>
+<td>查看一段时间内的数据趋势</td>
+<td>折线图</td>
+<td>时间与数值可以直接对应</td>
+</tr>
+<tr>
+<td>比较不同参数下的结果</td>
+<td>带输入控件的交互图</td>
+<td>可以在同一张图里观察变化</td>
+</tr>
+<tr>
+<td>讨论弹窗或移动端操作</td>
+<td>可交互的界面草图</td>
+<td>可以检查操作及反馈</td>
+</tr>
+</tbody></table>
+<p>不必为每张图加滑块。如果读者只需要看一次结论，直接标出数值更清楚。只有当参数调整有助于理解问题时，控件才有必要。</p>
+<h2 id="提示词要给出目标和规则"><a href="#提示词要给出目标和规则" class="headerlink" title="提示词要给出目标和规则"></a>提示词要给出目标和规则</h2><p>“画一个漂亮的图”留下了太多空白。更有效的请求会说明比较对象、计算规则，以及读者需要做出的判断。</p>
+<p>下面是一条可用于费用比较的示例提示词，价格均为假设：</p>
+<blockquote>
+<p>用 visualize 比较两个假设的 API 套餐。A 套餐每月固定 20 元，每调用一次再收 0.02 元；B 套餐没有固定费用，每次调用收 0.05 元。横轴是每月调用次数，范围为 0 到 2000 次，纵轴是总费用，单位为元。标出两条费用曲线的交点，再加一个调用次数滑块，让我查看所选用量下两个套餐各要多少钱。不要加入其他费用。</p>
+</blockquote>
+<p>这个请求已经明确了问题边界。计算规则是：A 的总费用为 <code>20 + 0.02 × 调用次数</code>，B 为 <code>0.05 × 调用次数</code>。两者约在每月 667 次调用时相等；如果调用次数只能取整数，666 次时 B 更便宜，667 次时 A 更便宜。</p>
+<p>图形应当与这笔计算一致。移动滑块后，所选位置和费用读数也应一起更新。</p>
+<p>如果要演示业务数据，还需要提供数据来源、时间范围和单位。缺失值应该标明，示例值应该注明为假设数据。画得再完整，也不能补足没有依据的数据。</p>
+<h2 id="交付后，先检查能否读懂"><a href="#交付后，先检查能否读懂" class="headerlink" title="交付后，先检查能否读懂"></a>交付后，先检查能否读懂</h2><p>看一张图，可以先从几个具体问题入手：坐标轴有没有单位？颜色是否对应明确的类别？重要数值能不能直接找到？手机宽度下，标签会不会挤在一起？</p>
+<p>交互图还要检查操作与结果的对应关系。切换某个系列后，曲线和相关读数应保持一致；修改参数后，画面应使用新的输入重新计算。按钮有响应，只能说明按钮能点击，还需要确认它改变了正确的内容。</p>
+<p>以费用比较为例，分别查看零调用、交点附近和最大调用量，便能发现不少问题。零调用时，A 应为 20 元，B 应为 0 元；2000 次时，A 为 60 元，B 为 100 元。这些容易手算的位置适合作为核对点。</p>
+<h2 id="对话演示与分享文章如何配合"><a href="#对话演示与分享文章如何配合" class="headerlink" title="对话演示与分享文章如何配合"></a>对话演示与分享文章如何配合</h2><p><code>visualize</code> 适合在对话中探索问题。需要读者拖动参数、切换方案时，可以保留交互演示；需要发布到博客或发送给别人阅读时，还要考虑对方打开内容的环境。</p>
+<p>微信公众号文章等发布渠道通常无法运行任意交互脚本。适合的做法是选取有代表性的状态，配上静态图和文字解释。需要完整交互时，再单独准备可在浏览器中打开的页面。</p>
+<p>使用 <code>share-page</code> 整理文章时，可以把问题背景、图中结论和成立条件写进正文。关键结论应当在不操作图形的情况下也能读懂。独立网页则需要检查脚本、资源路径，以及是否使用了仅在原对话环境中可用的能力。</p>
+<h2 id="从一个可核对的问题开始"><a href="#从一个可核对的问题开始" class="headerlink" title="从一个可核对的问题开始"></a>从一个可核对的问题开始</h2><p>初次使用，可以选一个规则清楚、结果容易手算的问题，例如上面的套餐比较。先确认图画对了，再调整展示方式。</p>
+<p>等问题变复杂，再逐步加入必要的数据和操作。每加一个控件，都应能说清楚：它让读者看到了什么变化，或者帮助读者做出了什么判断。</p>
+<hr>
+<p>本文依据当前环境中的 <code>visualize</code> 技能说明整理，侧重使用场景与请求写法。实际渲染、交互和导出能力取决于使用环境；文中的套餐价格均为教学假设。</p>
+
+    </div>
+
+    
+    
+    
+
+    <footer class="post-footer">
+          <div class="post-tags">
+              <a href="/tags/%E6%8F%90%E7%A4%BA%E8%AF%8D/" rel="tag"># 提示词</a>
+              <a href="/tags/visualize/" rel="tag"># visualize</a>
+              <a href="/tags/%E6%95%B0%E6%8D%AE%E5%8F%AF%E8%A7%86%E5%8C%96/" rel="tag"># 数据可视化</a>
+              <a href="/tags/%E4%BA%A4%E4%BA%92%E8%AE%BE%E8%AE%A1/" rel="tag"># 交互设计</a>
+          </div>
+
+        
+
+          <div class="post-nav">
+            <div class="post-nav-item">
+                <a href="/2026/10/27/%E8%AE%A9%20AI%20Agent%20%E6%8C%81%E7%BB%AD%E5%B7%A5%E4%BD%9C%EF%BC%9A%E9%95%BF%E4%BB%BB%E5%8A%A1%E7%9A%84%E7%8E%AF%E5%A2%83%E3%80%81%E9%AA%8C%E8%AF%81%E4%B8%8E%E4%BA%A4%E6%8E%A5%E8%AE%BE%E8%AE%A1/" rel="prev" title="让 AI Agent 持续工作：长任务的环境、验证与交接设计">
+                  <i class="fa fa-angle-left"></i> 让 AI Agent 持续工作：长任务的环境、验证与交接设计
+                </a>
+            </div>
+            <div class="post-nav-item">
+                <a href="/2026/11/02/DeepSeek%20Super-agent%EF%BC%9A%E4%B8%80%E4%B8%AA%E4%B8%BB%E5%8A%A8%E5%B7%A5%E4%BD%9C%E7%9A%84%E7%BC%96%E7%A8%8B%E6%99%BA%E8%83%BD%E4%BD%93%E5%8E%9F%E5%9E%8B/" rel="next" title="DeepSeek Super-agent：一个主动工作的编程智能体原型">
+                  DeepSeek Super-agent：一个主动工作的编程智能体原型 <i class="fa fa-angle-right"></i>
+                </a>
+            </div>
+          </div>
+    </footer>
+  </article>
+</div>
+
+
+
+
+
+
+</div>
+  </main>
+
+  <footer class="footer">
+    <div class="footer-inner">
+
+  <div class="copyright">
+    &copy; 2022 – 
+    <span itemprop="copyrightYear">2026</span>
+    <span class="with-love">
+      <i class="fa fa-user"></i>
+    </span>
+    <span class="author" itemprop="copyrightHolder">true</span>
+  </div>
+  <div class="powered-by">由 <a href="https://hexo.io/" rel="noopener" target="_blank">Hexo</a> & <a href="https://theme-next.js.org/muse/" rel="noopener" target="_blank">NexT.Muse</a> 强力驱动
+  </div>
+
+    </div>
+  </footer>
+
+  
+  <div class="toggle sidebar-toggle" role="button">
+    <span class="toggle-line"></span>
+    <span class="toggle-line"></span>
+    <span class="toggle-line"></span>
+  </div>
+  <div class="sidebar-dimmer"></div>
+  <div class="back-to-top" role="button" aria-label="返回顶部">
+    <i class="fa fa-arrow-up fa-lg"></i>
+    <span>0%</span>
+  </div>
+
+<noscript>
+  <div class="noscript-warning">Theme NexT works best with JavaScript enabled</div>
+</noscript>
+
+</body>
+</html>

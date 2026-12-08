@@ -1,0 +1,465 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+<meta name="viewport" content="width=device-width">
+<meta name="theme-color" content="#222" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#222" media="(prefers-color-scheme: dark)"><meta name="generator" content="Hexo 8.1.2">
+
+  <link rel="apple-touch-icon" sizes="180x180" href="/images/apple-touch-icon-next.png">
+  <link rel="icon" type="image/png" sizes="32x32" href="/images/favicon-32x32-next.png">
+  <link rel="icon" type="image/png" sizes="16x16" href="/images/favicon-16x16-next.png">
+  <link rel="mask-icon" href="/images/logo.svg" color="#222">
+
+<link rel="stylesheet" href="/css/main.css">
+
+
+
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.0/css/all.min.css" integrity="sha256-VHqXKFhhMxcpubYf9xiWdCiojEbY9NexQ4jh8AxbvcM=" crossorigin="anonymous">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/3.1.1/animate.min.css" integrity="sha256-PR7ttpcvz8qrF57fur/yAx1qXMFJeJFiA6pSzWi0OIE=" crossorigin="anonymous">
+
+<script class="next-config" data-name="main" type="application/json">{"hostname":"xinran282.github.io","root":"/","images":"/images","scheme":"Muse","darkmode":true,"version":"8.29.0","exturl":false,"sidebar":{"position":"left","width_expanded":320,"width_dual_column":240,"display":"post","padding":18,"offset":12},"hljswrap":true,"codeblock":{"theme":{"light":"default","dark":"tomorrow-night-blue"},"prism":{"light":"prism","dark":"prism-dark"},"copy_button":{"enable":true,"style":null,"show_result":true},"fold":{"enable":false,"height":500},"language":false},"bookmark":{"enable":false,"color":"#222","save":"auto"},"mediumzoom":false,"pangu":false,"comments":{"style":"tabs","active":null,"storage":true,"lazyload":false,"nav":null},"stickytabs":false,"motion":{"enable":true,"async":false,"duration":200,"transition":{"menu_item":"fadeInDown","post_block":"fadeIn","post_header":"fadeInDown","post_body":"fadeInDown","coll_header":"fadeInLeft","sidebar":"fadeInUp"}},"i18n":{"placeholder":"搜索...","empty":"没有找到任何搜索结果：${query}","hits_time":"找到 ${hits} 个搜索结果（用时 ${time} 毫秒）","hits":"找到 ${hits} 个搜索结果"}}</script><script src="/js/config.js" defer></script>
+
+    <meta name="description" content="根据万相视频使用指南，梳理视频生成、画面编辑、主体参考、首尾帧与续写的选择方法，保留影响操作的时长和音色规则。">
+<meta property="og:type" content="article">
+<meta property="og:title" content="万相 Wan2.7 视频创作指南：提示词、参考素材与可控编辑">
+<meta property="og:url" content="https://xinran282.github.io/2026/11/10/%E4%B8%87%E7%9B%B8%20Wan2.7%20%E8%A7%86%E9%A2%91%E5%88%9B%E4%BD%9C%E6%8C%87%E5%8D%97%EF%BC%9A%E6%8F%90%E7%A4%BA%E8%AF%8D%E3%80%81%E5%8F%82%E8%80%83%E7%B4%A0%E6%9D%90%E4%B8%8E%E5%8F%AF%E6%8E%A7%E7%BC%96%E8%BE%91/index.html">
+<meta property="og:site_name" content="欣然的备忘录">
+<meta property="og:description" content="根据万相视频使用指南，梳理视频生成、画面编辑、主体参考、首尾帧与续写的选择方法，保留影响操作的时长和音色规则。">
+<meta property="og:locale" content="zh_CN">
+<meta property="article:published_time" content="2026-11-10T02:43:26.000Z">
+<meta property="article:modified_time" content="2026-11-10T02:47:09.390Z">
+<meta property="article:author" content="欣然">
+<meta property="article:tag" content="Wan2.7">
+<meta property="article:tag" content="多模态创作">
+<meta property="article:tag" content="提示词">
+<meta property="article:tag" content="视频生成">
+<meta property="article:tag" content="通义万相">
+<meta name="twitter:card" content="summary">
+
+
+<link rel="canonical" href="https://xinran282.github.io/2026/11/10/%E4%B8%87%E7%9B%B8%20Wan2.7%20%E8%A7%86%E9%A2%91%E5%88%9B%E4%BD%9C%E6%8C%87%E5%8D%97%EF%BC%9A%E6%8F%90%E7%A4%BA%E8%AF%8D%E3%80%81%E5%8F%82%E8%80%83%E7%B4%A0%E6%9D%90%E4%B8%8E%E5%8F%AF%E6%8E%A7%E7%BC%96%E8%BE%91/">
+
+
+<script class="next-config" data-name="page" type="application/json">{"sidebar":"","isHome":false,"isPost":true,"lang":"zh-CN","comments":true,"permalink":"https://xinran282.github.io/2026/11/10/%E4%B8%87%E7%9B%B8%20Wan2.7%20%E8%A7%86%E9%A2%91%E5%88%9B%E4%BD%9C%E6%8C%87%E5%8D%97%EF%BC%9A%E6%8F%90%E7%A4%BA%E8%AF%8D%E3%80%81%E5%8F%82%E8%80%83%E7%B4%A0%E6%9D%90%E4%B8%8E%E5%8F%AF%E6%8E%A7%E7%BC%96%E8%BE%91/","path":"2026/11/10/万相 Wan2.7 视频创作指南：提示词、参考素材与可控编辑/","title":"万相 Wan2.7 视频创作指南：提示词、参考素材与可控编辑"}</script>
+
+<script class="next-config" data-name="calendar" type="application/json">""</script>
+<title>万相 Wan2.7 视频创作指南：提示词、参考素材与可控编辑 | 欣然的备忘录</title>
+  
+
+
+
+
+
+
+
+
+  
+<script src="/js/utils.js" defer></script><script src="/js/motion.js" defer></script><script src="/js/sidebar.js" defer></script><script src="/js/next-boot.js" defer></script>
+
+  
+
+
+
+
+
+
+  
+
+
+
+
+
+  <noscript>
+    <link rel="stylesheet" href="/css/noscript.css">
+  </noscript>
+</head>
+
+<body itemscope itemtype="http://schema.org/WebPage" class="use-motion">
+  <div class="headband"></div>
+
+  <main class="main">
+    <div class="column">
+      <header class="header" itemscope itemtype="http://schema.org/WPHeader"><div class="site-brand-container">
+  <div class="site-nav-toggle">
+    <div class="toggle" aria-label="切换导航栏" role="button">
+        <span class="toggle-line"></span>
+        <span class="toggle-line"></span>
+        <span class="toggle-line"></span>
+    </div>
+  </div>
+
+  <div class="site-meta">
+
+    <a href="/" class="brand" rel="start">
+      <i class="logo-line"></i>
+      <p class="site-title">欣然的备忘录</p>
+      <i class="logo-line"></i>
+    </a>
+  </div>
+
+  <div class="site-nav-right">
+    <div class="toggle popup-trigger" aria-label="搜索" role="button">
+    </div>
+  </div>
+</div>
+
+
+
+<nav class="site-nav">
+  <ul class="main-menu menu"><li class="menu-item menu-item-home"><a href="/" rel="section"><i class="fa fa-home fa-fw"></i>首页</a></li><li class="menu-item menu-item-tags"><a href="/tags/" rel="section"><i class="fa fa-tags fa-fw"></i>标签</a></li><li class="menu-item menu-item-categories"><a href="/categories/" rel="section"><i class="fa fa-th fa-fw"></i>分类</a></li><li class="menu-item menu-item-archives"><a href="/archives/" rel="section"><i class="fa fa-archive fa-fw"></i>归档</a></li>
+  </ul>
+</nav>
+
+
+
+
+</header>
+        
+  
+  <aside class="sidebar">
+
+    <div class="sidebar-inner sidebar-nav-active sidebar-toc-active">
+      <ul class="sidebar-nav">
+        <li class="sidebar-nav-toc">
+          文章目录
+        </li>
+        <li class="sidebar-nav-overview">
+          站点概览
+        </li>
+      </ul>
+
+      <div class="sidebar-panel-container">
+        <!--noindex-->
+        <div class="post-toc-wrap sidebar-panel">
+            <div class="post-toc animated"><ol class="nav"><li class="nav-item nav-level-2"><a class="nav-link" href="#%E5%85%88%E9%80%89%E4%BB%BB%E5%8A%A1%EF%BC%8C%E5%86%8D%E5%86%99%E6%8F%90%E7%A4%BA%E8%AF%8D"><span class="nav-number">1.</span> <span class="nav-text">先选任务，再写提示词</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E6%8A%8A%E6%8F%90%E7%A4%BA%E8%AF%8D%E5%86%99%E6%88%90%E4%B8%80%E6%AE%B5%E5%8F%AF%E6%8B%8D%E6%91%84%E7%9A%84%E8%AF%B4%E6%98%8E"><span class="nav-number">2.</span> <span class="nav-text">把提示词写成一段可拍摄的说明</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E7%BC%96%E8%BE%91%E7%8E%B0%E6%9C%89%E8%A7%86%E9%A2%91%EF%BC%8C%E8%A6%81%E8%AF%B4%E6%B8%85%E6%94%B9%E5%8A%A8%E8%8C%83%E5%9B%B4"><span class="nav-number">3.</span> <span class="nav-text">编辑现有视频，要说清改动范围</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E5%8F%82%E8%80%83%E7%B4%A0%E6%9D%90%E8%A6%81%E7%BC%96%E5%8F%B7%EF%BC%8C%E4%B9%9F%E8%A6%81%E5%88%86%E5%B7%A5"><span class="nav-number">4.</span> <span class="nav-text">参考素材要编号，也要分工</span></a><ol class="nav-child"><li class="nav-item nav-level-3"><a class="nav-link" href="#%E9%9F%B3%E8%89%B2%E5%8F%82%E8%80%83%E4%B8%8E%E5%8F%B0%E8%AF%8D%E5%86%85%E5%AE%B9%E5%88%86%E5%BC%80%E5%A4%84%E7%90%86"><span class="nav-number">4.1.</span> <span class="nav-text">音色参考与台词内容分开处理</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#%E7%94%9F%E6%88%90%E6%97%B6%E9%95%BF%E9%9A%8F%E5%8F%82%E8%80%83%E6%9D%A1%E4%BB%B6%E5%8F%98%E5%8C%96"><span class="nav-number">4.2.</span> <span class="nav-text">生成时长随参考条件变化</span></a></li></ol></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E9%A6%96%E5%B0%BE%E5%B8%A7%E4%B8%8E%E7%BB%AD%E5%86%99%EF%BC%8C%E5%88%86%E5%88%AB%E6%8E%A7%E5%88%B6%E8%B5%B7%E7%82%B9%E3%80%81%E7%BB%88%E7%82%B9%E5%92%8C%E8%A1%94%E6%8E%A5"><span class="nav-number">5.</span> <span class="nav-text">首尾帧与续写，分别控制起点、终点和衔接</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E5%8A%A8%E4%BD%9C%E5%A4%8D%E5%88%BB%E3%80%81%E9%95%9C%E5%A4%B4%E5%8F%82%E8%80%83%E5%92%8C%E6%95%85%E4%BA%8B%E6%9D%BF%EF%BC%8C%E5%90%84%E8%87%AA%E8%A7%A3%E5%86%B3%E4%BB%80%E4%B9%88"><span class="nav-number">6.</span> <span class="nav-text">动作复刻、镜头参考和故事板，各自解决什么</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E8%AE%A9%E9%95%9C%E5%A4%B4%E3%80%81%E5%85%89%E7%BA%BF%E5%92%8C%E5%A3%B0%E9%9F%B3%E6%9C%8D%E5%8A%A1%E5%90%8C%E4%B8%80%E4%B8%AA%E4%BA%8B%E4%BB%B6"><span class="nav-number">7.</span> <span class="nav-text">让镜头、光线和声音服务同一个事件</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E7%AC%AC%E4%B8%80%E6%AC%A1%E5%B0%9D%E8%AF%95%EF%BC%8C%E5%85%88%E5%81%9A%E4%B8%80%E4%B8%AA%E8%83%BD%E5%88%A4%E6%96%AD%E6%88%90%E8%B4%A5%E7%9A%84%E5%B0%8F%E7%89%87%E6%AE%B5"><span class="nav-number">8.</span> <span class="nav-text">第一次尝试，先做一个能判断成败的小片段</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E5%8E%9F%E6%96%87%E4%B8%8E%E9%80%82%E7%94%A8%E8%8C%83%E5%9B%B4"><span class="nav-number">9.</span> <span class="nav-text">原文与适用范围</span></a></li></ol></div>
+        </div>
+        <!--/noindex-->
+
+        <div class="site-overview-wrap sidebar-panel">
+          <div class="site-author animated" itemprop="author" itemscope itemtype="http://schema.org/Person">
+    <img class="site-author-image" itemprop="image" alt="欣然"
+      src="/images/avatar.jpg">
+  <p class="site-author-name" itemprop="name">欣然</p>
+  <div class="site-description" itemprop="description"></div>
+</div>
+<div class="site-state-wrap animated">
+  <nav class="site-state">
+      <div class="site-state-item site-state-posts">
+        <a href="/archives/">
+          <span class="site-state-item-count">54</span>
+          <span class="site-state-item-name">日志</span>
+        </a>
+      </div>
+      <div class="site-state-item site-state-categories">
+          <a href="/categories/">
+        <span class="site-state-item-count">19</span>
+        <span class="site-state-item-name">分类</span></a>
+      </div>
+      <div class="site-state-item site-state-tags">
+          <a href="/tags/">
+        <span class="site-state-item-count">164</span>
+        <span class="site-state-item-name">标签</span></a>
+      </div>
+  </nav>
+</div>
+
+        </div>
+      </div>
+    </div>
+
+    
+  </aside>
+
+
+    </div>
+
+    <div class="main-inner post posts-expand">
+
+
+  
+
+
+<div class="post-block">
+  
+  
+
+  <article itemscope itemtype="http://schema.org/Article" class="post-content" lang="zh-CN">
+    <link itemprop="mainEntityOfPage" href="https://xinran282.github.io/2026/11/10/%E4%B8%87%E7%9B%B8%20Wan2.7%20%E8%A7%86%E9%A2%91%E5%88%9B%E4%BD%9C%E6%8C%87%E5%8D%97%EF%BC%9A%E6%8F%90%E7%A4%BA%E8%AF%8D%E3%80%81%E5%8F%82%E8%80%83%E7%B4%A0%E6%9D%90%E4%B8%8E%E5%8F%AF%E6%8E%A7%E7%BC%96%E8%BE%91/">
+
+    <span hidden itemprop="author" itemscope itemtype="http://schema.org/Person">
+      <meta itemprop="image" content="/images/avatar.jpg">
+      <meta itemprop="name" content="欣然">
+    </span>
+
+    <span hidden itemprop="publisher" itemscope itemtype="http://schema.org/Organization">
+      <meta itemprop="name" content="欣然的备忘录">
+      <meta itemprop="description" content="">
+    </span>
+
+    <span hidden itemprop="post" itemscope itemtype="http://schema.org/CreativeWork">
+      <meta itemprop="name" content="万相 Wan2.7 视频创作指南：提示词、参考素材与可控编辑 | 欣然的备忘录">
+      <meta itemprop="description" content="根据万相视频使用指南，梳理视频生成、画面编辑、主体参考、首尾帧与续写的选择方法，保留影响操作的时长和音色规则。">
+    </span>
+      <header class="post-header">
+        <h1 class="post-title" itemprop="name headline">
+          万相 Wan2.7 视频创作指南：提示词、参考素材与可控编辑
+        </h1>
+
+        <div class="post-meta-container">
+          <div class="post-meta">
+    <span class="post-meta-item">
+      <span class="post-meta-item-icon">
+        <i class="far fa-calendar"></i>
+      </span>
+      <span class="post-meta-item-text">发表于</span>
+      
+
+      <time title="创建时间：2026-11-10 10:43:26 / 修改时间：10:47:09" itemprop="dateCreated datePublished" datetime="2026-11-10T10:43:26+08:00">2026-11-10</time>
+    </span>
+    <span class="post-meta-item">
+      <span class="post-meta-item-icon">
+        <i class="far fa-folder"></i>
+      </span>
+      <span class="post-meta-item-text">分类于</span>
+        <span itemprop="about" itemscope itemtype="http://schema.org/Thing">
+          <a href="/categories/%E4%BA%BA%E5%B7%A5%E6%99%BA%E8%83%BD/" itemprop="url" rel="index"><span itemprop="name">人工智能</span></a>
+        </span>
+    </span>
+
+  
+</div>
+
+            <div class="post-description">根据万相视频使用指南，梳理视频生成、画面编辑、主体参考、首尾帧与续写的选择方法，保留影响操作的时长和音色规则。</div>
+        </div>
+      </header>
+
+    
+    
+    
+    <div class="post-body" itemprop="articleBody"><p>用万相做视频，先想清楚哪些内容需要固定，再决定使用什么输入：文字用来交代动作和剧情，图片用来约束外观或构图，视频可以提供动作与运镜参考，音频则用于相应的声音控制。把这些职责分清，通常比继续往提示词里堆形容词更有帮助。</p>
+<p>本文根据通义万相知识库中的<a target="_blank" rel="noopener" href="https://alidocs.dingtalk.com/i/nodes/jb9Y4gmKWrx9eo4dCql9LlbYJGXn6lpz">《万相AI生视频—使用指南》</a>整理。原文当前围绕 Wan2.7，涵盖多模态输入、视频编辑、主体参考、首尾帧、续写及声音与镜头表达。这里按创作顺序提炼用法，文中另行给出的提示词标为改写示例，方便直接调整。</p>
+<p>产品入口：<a target="_blank" rel="noopener" href="https://tongyi.aliyun.com/wan/">通义万相</a>。</p>
+<span id="more"></span>
+
+<h2 id="先选任务，再写提示词"><a href="#先选任务，再写提示词" class="headerlink" title="先选任务，再写提示词"></a>先选任务，再写提示词</h2><p>同样是“做一段视频”，输入素材和目标不同，适合的控制方式也不同。</p>
+<table>
+<thead>
+<tr>
+<th>你手上有什么、想得到什么</th>
+<th>优先考虑的方式</th>
+<th>提示词重点</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>只有一个故事想法</td>
+<td>用文字描述剧情与镜头</td>
+<td>谁在什么地方，发生了什么变化</td>
+</tr>
+<tr>
+<td>已经确定开场画面</td>
+<td>首帧控制</td>
+<td>接下来怎样运动、怎样结束</td>
+</tr>
+<tr>
+<td>已经有视频，只想改其中一部分</td>
+<td>视频编辑</td>
+<td>明确修改对象与保留内容</td>
+</tr>
+<tr>
+<td>希望复用某种动作、运镜或特效</td>
+<td>视频参考与创意复刻</td>
+<td>指明参考什么、替换什么</td>
+</tr>
+<tr>
+<td>希望同一个角色出现在新情节里</td>
+<td>主体参考</td>
+<td>明确素材编号与角色关系</td>
+</tr>
+<tr>
+<td>已经有开头，要往后接剧情</td>
+<td>视频续写，必要时结合尾帧</td>
+<td>新增动作与结束状态</td>
+</tr>
+<tr>
+<td>已经画好多个分镜</td>
+<td>故事板控制</td>
+<td>镜头顺序、动作与画面关系</td>
+</tr>
+</tbody></table>
+<p>这些能力在原指南中有对应说明，但不代表所有组合都能在任何入口同时使用。具体任务能上传什么、能选多长，以所选功能的实际设置为准。</p>
+<h2 id="把提示词写成一段可拍摄的说明"><a href="#把提示词写成一段可拍摄的说明" class="headerlink" title="把提示词写成一段可拍摄的说明"></a>把提示词写成一段可拍摄的说明</h2><p>原指南的示例反复涉及主体、场景、动作、光线、镜头、风格和声音。写作时可以把它们整理成下面这份工作模板；这份模板是本文的归纳，不是必须遵守的固定语法。</p>
+<figure class="highlight text"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br></pre></td><td class="code"><pre><span class="line">主体与场景：谁，在哪里，起初处于什么状态。</span><br><span class="line">动作过程：先发生什么，随后怎样，最后停在哪里。</span><br><span class="line">镜头安排：景别、视角、运动方式，是否切镜。</span><br><span class="line">视觉要求：光线、色调、材质与整体风格。</span><br><span class="line">声音要求：谁说什么，语气如何，有哪些环境音或音乐。</span><br><span class="line">保留条件：哪些人物特征、背景或动作不能改变。</span><br></pre></td></tr></table></figure>
+
+<p>不需要每次把各项都写满。先把最重要的动作讲清楚，再添加会影响结果的条件。</p>
+<p>例如，只有“一个温馨、有电影感的面包店”时，画面内容仍有很大解释空间。下面这个改写示例给出了可以观察的动作：</p>
+<blockquote>
+<p>清晨的面包店里，一位穿米色围裙的店员把刚出炉的面包放到木桌上，随后抬头向门口微笑。中景，镜头缓慢前推，窗外日光从侧面照进室内，暖色调、写实风格。保留面包落在桌面的轻响和室内环境音，无台词。</p>
+</blockquote>
+<p>如果输入图片已经确定了店员外观与店内布局，提示词可以缩短，着重描述放面包、抬头和微笑的过程。原指南在时序控制部分也建议：画面内容、风格和布局已经确定时，重点描述动态变化。</p>
+<h2 id="编辑现有视频，要说清改动范围"><a href="#编辑现有视频，要说清改动范围" class="headerlink" title="编辑现有视频，要说清改动范围"></a>编辑现有视频，要说清改动范围</h2><p>Wan2.7 指南把画面编辑分为元素修改、场景环境修改和视频风格修改。它们分别回答“画面里有什么”“事情发生在哪里、是什么氛围”和“画面怎样表现”。</p>
+<p>元素修改可以直接写添加、删除或替换对象。原文有“把猫换成狗”“将视频中的火车删除，其他保持不变”等示例。使用参考图片时，还要交代参考图中的哪个对象对应视频里的哪个部分。</p>
+<p>场景与光影修改则应说明保留什么。比如原文的“主体女人动作不变，将视频背景修改为健身房”，比单独写“健身房”更明确。</p>
+<p>下面是按这个思路写的改写示例：</p>
+<blockquote>
+<p>将视频中男人的外套替换为图1中的红色外套，保持人物面部、动作、镜头运动和背景不变，使外套的光影与原场景一致。</p>
+</blockquote>
+<p>“其他保持不变”表达的是编辑意图。生成后仍需检查面部、物体边缘、遮挡关系和前后帧的一致性，不能只看某一帧是否改对。</p>
+<p>剧情修改还包括角色动作、表情和台词。原文的台词编辑示例会同时要求保留人物音色与语气，并用引号写出新台词。多人对话时，最好逐一指定说话者，避免把几句对白合并成没有归属的一段文字。</p>
+<h2 id="参考素材要编号，也要分工"><a href="#参考素材要编号，也要分工" class="headerlink" title="参考素材要编号，也要分工"></a>参考素材要编号，也要分工</h2><p>主体参考适合约束角色、物体、道具或场景。原指南规定，图像与视频参考合计不超过 5 个，并给出了明确的指代方式：图片写作“图1”“图2”，视频写作“视频1”“视频2”，两种类型分别计数，序号与提交顺序一致。</p>
+<p>英文提示词使用 <code>Image 1</code>、<code>Video 1</code>，字母和数字之间留空格。中文则直接写“图1”“视频1”。</p>
+<p>为了便于核对，建议上传前先列出素材分工：</p>
+<table>
+<thead>
+<tr>
+<th>素材</th>
+<th>用途示例</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>图1</td>
+<td>女主外观</td>
+</tr>
+<tr>
+<td>图2</td>
+<td>男主外观</td>
+</tr>
+<tr>
+<td>图3</td>
+<td>房间环境</td>
+</tr>
+<tr>
+<td>视频1</td>
+<td>指定任务中需要参考的动作或镜头变化</td>
+</tr>
+</tbody></table>
+<p>改写示例：</p>
+<blockquote>
+<p>图1中的女人坐在图3的房间里。图2中的男人从画面右侧走进来，把一封信放到桌上。女人抬头看向他，轻声说：“你终于来了。”随后男人停在桌边，没有回答。</p>
+</blockquote>
+<p>原文既有直接用“图1”指代主体的写法，也有“图1的猫”“图2的房间”这类更具体的写法。素材较多时，写出对象名称更方便检查对应关系。</p>
+<h3 id="音色参考与台词内容分开处理"><a href="#音色参考与台词内容分开处理" class="headerlink" title="音色参考与台词内容分开处理"></a>音色参考与台词内容分开处理</h3><p>原指南说明，主体参考可以利用输入视频中的人声音色，也可以用音频文件为参考主体提供音色。每个参考最多对应一个音色；参考文件为视频时，另外提供的音频音色会覆盖视频音色。</p>
+<p><strong>在这个音色参考功能里，音频提供的是音色，与说话内容无关。</strong> 想让角色说什么，仍应在提示词中写清楚。</p>
+<p>原文也允许首帧与主体参考结合：首帧负责开场构图，主体参考用于强化已有角色的一致性，或指定后续才进入画面的主体。两者解决的是不同问题。</p>
+<h3 id="生成时长随参考条件变化"><a href="#生成时长随参考条件变化" class="headerlink" title="生成时长随参考条件变化"></a>生成时长随参考条件变化</h3><p>主体参考部分给出的时长规则是：</p>
+<ul>
+<li>参考素材中包含视频时，支持生成 2–10 秒。</li>
+<li>不包含视频时，支持生成 2–15 秒。</li>
+<li>是否有音频参考，不影响上述时长规则。</li>
+</ul>
+<p>这是该功能的规则，不能把首页概览里的“2–15 秒”直接套用到所有输入组合。</p>
+<h2 id="首尾帧与续写，分别控制起点、终点和衔接"><a href="#首尾帧与续写，分别控制起点、终点和衔接" class="headerlink" title="首尾帧与续写，分别控制起点、终点和衔接"></a>首尾帧与续写，分别控制起点、终点和衔接</h2><p>首帧提供开场画面，尾帧约束结束画面，续写则基于已有视频往后生成。原指南介绍了这些方式的组合，包括视频续写结合尾帧控制。</p>
+<p>提示词需要补充中间发生的动作。比如开场是一个人站在木箱前，结尾是他露出惊讶表情，那么过程应交代低头、弯腰、打开箱盖、看到箱内物体的先后关系。起终点之间的动作跨度越大，越需要合理安排时长。</p>
+<p>续写有两条应提前确认的规则：</p>
+<ol>
+<li>输入视频会包含在生成结果中，并占用总生成时长。原文举例：输入 3 秒视频，输出设为 12 秒，结果是原有 3 秒加新增 9 秒。</li>
+<li>续写不支持与驱动音频同时使用；可以通过提示词控制续写部分生成的音频或对话。</li>
+</ol>
+<p>这里的“驱动音频”不能与上一节的“音色参考”混为一谈。不同功能的声音输入有各自用途，应按当前任务的说明选择。</p>
+<p>下面是一个续写改写示例：</p>
+<blockquote>
+<p>延续男人走到木桌旁的动作。他低头发现桌上的信封，伸手拿起，读到一半时停住，眉头逐渐皱起。镜头缓慢靠近他的脸，保持原片的服装、室内光线和写实风格。</p>
+</blockquote>
+<h2 id="动作复刻、镜头参考和故事板，各自解决什么"><a href="#动作复刻、镜头参考和故事板，各自解决什么" class="headerlink" title="动作复刻、镜头参考和故事板，各自解决什么"></a>动作复刻、镜头参考和故事板，各自解决什么</h2><p>创意复刻可以借用参考视频的动作、运镜或特效。原文有“让图片中的人物模仿视频中的人的动作”，也有“参考视频的运镜方式，场景更改为一个钻戒放在展台上”的示例。</p>
+<p>这里需要明确参考的维度。你可能只想借用摄影机的运动，不希望照搬原视频里的角色或场景；也可能只希望保留一个手势。因此，提示词应写出保留和替换的对应关系。</p>
+<p>故事板则适合已经决定镜头顺序的创作。指南展示了多宫格参考与分镜脚本：可以按镜头编号描述，也可以写时间区间，并注明景别、动作和台词。</p>
+<p>下面这个改写示例把 10 秒内容限制在一个简单事件中，便于判断结果：</p>
+<figure class="highlight text"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br></pre></td><td class="code"><pre><span class="line">角色与房间外观以参考图为准，写实风格。</span><br><span class="line">0–3秒：中景，女人推门进入房间，停在门口。</span><br><span class="line">3–6秒：切到桌面近景，一封信放在台灯旁。</span><br><span class="line">6–10秒：切回女人近景，她看向信封，轻声说：“是他寄来的。”</span><br><span class="line">保持服装和室内暖光一致，无背景音乐。</span><br></pre></td></tr></table></figure>
+
+<p>时间区间表达创作意图，并不等于传统剪辑软件中的硬时间轴。生成后需要检查实际镜头顺序与节奏，必要时简化脚本或拆成多段。</p>
+<h2 id="让镜头、光线和声音服务同一个事件"><a href="#让镜头、光线和声音服务同一个事件" class="headerlink" title="让镜头、光线和声音服务同一个事件"></a>让镜头、光线和声音服务同一个事件</h2><p>原指南将电影美学拆成光源、光线、时间段、景别、构图、镜头和色调，又单独列出运动、人物情绪、基础与高级运镜，以及视觉风格和特效。这些分类可以当作修改时的检查表，不必全部堆进一条提示词。</p>
+<p>例如，想拍一场安静的等待，可以使用固定镜头、克制的动作和清晰的环境声；想让观众注意到人物发现了什么，可以从中景缓慢推进到近景，写清视线和表情变化。</p>
+<p>风格也可以拆开描述。原文的动画示例会分别写造型比例、轮廓线、材质、光影和空间感。相比“高级动画风”，这些条件更具体，也更容易发现彼此是否冲突。</p>
+<p>声音同样需要分工。原文目录区分人声、音效、环境音和背景音乐。整理提示词时，可以分别说明台词属于谁、动作发生时有什么声音、环境底噪是什么，以及是否需要配乐。例如：</p>
+<blockquote>
+<p>女人压低声音说：“别开灯。”随后门锁发出一声轻响。背景保留窗外雨声，无背景音乐。</p>
+</blockquote>
+<p>这是声音设计的改写示例，目的在于明确声音与事件的关系。实际输出是否准确，需要试听；文中的功能梳理不等同于对演示效果的独立评测。</p>
+<h2 id="第一次尝试，先做一个能判断成败的小片段"><a href="#第一次尝试，先做一个能判断成败的小片段" class="headerlink" title="第一次尝试，先做一个能判断成败的小片段"></a>第一次尝试，先做一个能判断成败的小片段</h2><p>下面是一套操作建议，可用于把指南中的能力逐步用起来：</p>
+<ol>
+<li>先写一句事件描述，例如“店员把面包放上桌，抬头向门口微笑”。</li>
+<li>选出必须固定的内容。角色外观需要固定，就准备主体参考；开场构图需要固定，就准备首帧。</li>
+<li>写清动作顺序，只选择一种主要镜头运动，再补上必要的声音与光线。</li>
+<li>生成后逐项检查：主体有没有变，动作是否完成，镜头是否符合要求，台词与声音是否正确。</li>
+<li>每次修改一个主要问题。外观不稳时调整参考素材；动作没完成时简化事件；镜头混乱时减少切换。</li>
+</ol>
+<p>先让一个短镜头完成明确动作，再扩展剧情。保留输入素材、提示词与对应结果，下一轮修改时才知道究竟是哪项调整起了作用。</p>
+<h2 id="原文与适用范围"><a href="#原文与适用范围" class="headerlink" title="原文与适用范围"></a>原文与适用范围</h2><p>来源：<a target="_blank" rel="noopener" href="https://alidocs.dingtalk.com/i/nodes/jb9Y4gmKWrx9eo4dCql9LlbYJGXn6lpz">通义万相知识库《万相AI生视频—使用指南》</a>，阅读日期为 2026 年 11 月 10 日。</p>
+<p>本文提炼原文的功能说明、操作规则与部分提示词思路，未逐项转载演示视频。原文对“精准”“稳定”等效果的描述属于产品说明，本文没有通过实际生成任务验证其成功率。文中工作模板、练习步骤及标明的改写示例为整理时补充。价格、额度、分辨率及功能开放范围请在使用时查看产品页面。</p>
+
+    </div>
+
+    
+    
+    
+
+    <footer class="post-footer">
+          <div class="post-tags">
+              <a href="/tags/%E6%8F%90%E7%A4%BA%E8%AF%8D/" rel="tag"># 提示词</a>
+              <a href="/tags/%E8%A7%86%E9%A2%91%E7%94%9F%E6%88%90/" rel="tag"># 视频生成</a>
+              <a href="/tags/%E9%80%9A%E4%B9%89%E4%B8%87%E7%9B%B8/" rel="tag"># 通义万相</a>
+              <a href="/tags/Wan2-7/" rel="tag"># Wan2.7</a>
+              <a href="/tags/%E5%A4%9A%E6%A8%A1%E6%80%81%E5%88%9B%E4%BD%9C/" rel="tag"># 多模态创作</a>
+          </div>
+
+        
+
+          <div class="post-nav">
+            <div class="post-nav-item">
+                <a href="/2026/11/09/ComfyUI%EF%BC%9A%E7%94%A8%E8%8A%82%E7%82%B9%E5%B7%A5%E4%BD%9C%E6%B5%81%E7%BB%84%E7%BB%87%20AI%20%E5%9B%BE%E5%83%8F%E4%B8%8E%E8%A7%86%E9%A2%91%E7%94%9F%E6%88%90/" rel="prev" title="ComfyUI：用节点工作流组织 AI 图像与视频生成">
+                  <i class="fa fa-angle-left"></i> ComfyUI：用节点工作流组织 AI 图像与视频生成
+                </a>
+            </div>
+            <div class="post-nav-item">
+                <a href="/2026/11/17/%E6%8B%86%E8%A7%A3%20OMP%20%E7%9A%84%E6%8F%90%E7%A4%BA%E8%AF%8D%E5%B0%81%E8%A3%85%EF%BC%9A%E7%B3%BB%E7%BB%9F%E6%8C%87%E4%BB%A4%E3%80%81%E5%B7%A5%E5%85%B7%E5%8D%8F%E8%AE%AE%E4%B8%8E%E4%B8%8A%E4%B8%8B%E6%96%87%E5%A6%82%E4%BD%95%E8%BF%9B%E5%85%A5%E6%A8%A1%E5%9E%8B/" rel="next" title="拆解 OMP 的提示词封装：系统指令、工具协议与上下文如何进入模型">
+                  拆解 OMP 的提示词封装：系统指令、工具协议与上下文如何进入模型 <i class="fa fa-angle-right"></i>
+                </a>
+            </div>
+          </div>
+    </footer>
+  </article>
+</div>
+
+
+
+
+
+
+</div>
+  </main>
+
+  <footer class="footer">
+    <div class="footer-inner">
+
+  <div class="copyright">
+    &copy; 2022 – 
+    <span itemprop="copyrightYear">2026</span>
+    <span class="with-love">
+      <i class="fa fa-user"></i>
+    </span>
+    <span class="author" itemprop="copyrightHolder">true</span>
+  </div>
+  <div class="powered-by">由 <a href="https://hexo.io/" rel="noopener" target="_blank">Hexo</a> & <a href="https://theme-next.js.org/muse/" rel="noopener" target="_blank">NexT.Muse</a> 强力驱动
+  </div>
+
+    </div>
+  </footer>
+
+  
+  <div class="toggle sidebar-toggle" role="button">
+    <span class="toggle-line"></span>
+    <span class="toggle-line"></span>
+    <span class="toggle-line"></span>
+  </div>
+  <div class="sidebar-dimmer"></div>
+  <div class="back-to-top" role="button" aria-label="返回顶部">
+    <i class="fa fa-arrow-up fa-lg"></i>
+    <span>0%</span>
+  </div>
+
+<noscript>
+  <div class="noscript-warning">Theme NexT works best with JavaScript enabled</div>
+</noscript>
+
+</body>
+</html>

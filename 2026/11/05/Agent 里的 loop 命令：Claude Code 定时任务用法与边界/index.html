@@ -1,0 +1,388 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+<meta name="viewport" content="width=device-width">
+<meta name="theme-color" content="#222" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#222" media="(prefers-color-scheme: dark)"><meta name="generator" content="Hexo 8.1.2">
+
+  <link rel="apple-touch-icon" sizes="180x180" href="/images/apple-touch-icon-next.png">
+  <link rel="icon" type="image/png" sizes="32x32" href="/images/favicon-32x32-next.png">
+  <link rel="icon" type="image/png" sizes="16x16" href="/images/favicon-16x16-next.png">
+  <link rel="mask-icon" href="/images/logo.svg" color="#222">
+
+<link rel="stylesheet" href="/css/main.css">
+
+
+
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.0/css/all.min.css" integrity="sha256-VHqXKFhhMxcpubYf9xiWdCiojEbY9NexQ4jh8AxbvcM=" crossorigin="anonymous">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/3.1.1/animate.min.css" integrity="sha256-PR7ttpcvz8qrF57fur/yAx1qXMFJeJFiA6pSzWi0OIE=" crossorigin="anonymous">
+
+<script class="next-config" data-name="main" type="application/json">{"hostname":"xinran282.github.io","root":"/","images":"/images","scheme":"Muse","darkmode":true,"version":"8.29.0","exturl":false,"sidebar":{"position":"left","width_expanded":320,"width_dual_column":240,"display":"post","padding":18,"offset":12},"hljswrap":true,"codeblock":{"theme":{"light":"default","dark":"tomorrow-night-blue"},"prism":{"light":"prism","dark":"prism-dark"},"copy_button":{"enable":true,"style":null,"show_result":true},"fold":{"enable":false,"height":500},"language":false},"bookmark":{"enable":false,"color":"#222","save":"auto"},"mediumzoom":false,"pangu":false,"comments":{"style":"tabs","active":null,"storage":true,"lazyload":false,"nav":null},"stickytabs":false,"motion":{"enable":true,"async":false,"duration":200,"transition":{"menu_item":"fadeInDown","post_block":"fadeIn","post_header":"fadeInDown","post_body":"fadeInDown","coll_header":"fadeInLeft","sidebar":"fadeInUp"}},"i18n":{"placeholder":"搜索...","empty":"没有找到任何搜索结果：${query}","hits_time":"找到 ${hits} 个搜索结果（用时 ${time} 毫秒）","hits":"找到 ${hits} 个搜索结果"}}</script><script src="/js/config.js" defer></script>
+
+    <meta name="description" content="提到 Agent 里的“lopp 命令”，这里按 loop 的笔误理解，并以 Claude Code 的 &#x2F;loop 为例。不同 Agent 产品的命令并不通用。 &#x2F;loop 可以让 Claude Code 在会话中反复执行一段提示词。 例如，每隔几分钟检查部署状态，发现部署完成后再通知你。它解决的是“过一会儿再检查”的问题；一轮任务能否做好，仍取决于提示词、工具权限和验证方法。 先分清：Agen">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Agent 里的 loop 命令：Claude Code 定时任务用法与边界">
+<meta property="og:url" content="https://xinran282.github.io/2026/11/05/Agent%20%E9%87%8C%E7%9A%84%20loop%20%E5%91%BD%E4%BB%A4%EF%BC%9AClaude%20Code%20%E5%AE%9A%E6%97%B6%E4%BB%BB%E5%8A%A1%E7%94%A8%E6%B3%95%E4%B8%8E%E8%BE%B9%E7%95%8C/index.html">
+<meta property="og:site_name" content="欣然的备忘录">
+<meta property="og:description" content="提到 Agent 里的“lopp 命令”，这里按 loop 的笔误理解，并以 Claude Code 的 &#x2F;loop 为例。不同 Agent 产品的命令并不通用。 &#x2F;loop 可以让 Claude Code 在会话中反复执行一段提示词。 例如，每隔几分钟检查部署状态，发现部署完成后再通知你。它解决的是“过一会儿再检查”的问题；一轮任务能否做好，仍取决于提示词、工具权限和验证方法。 先分清：Agen">
+<meta property="og:locale" content="zh_CN">
+<meta property="article:published_time" content="2026-11-05T11:57:55.000Z">
+<meta property="article:modified_time" content="2026-11-05T11:59:40.996Z">
+<meta property="article:author" content="欣然">
+<meta property="article:tag" content="AI Agent">
+<meta property="article:tag" content="Claude Code">
+<meta property="article:tag" content="loop">
+<meta property="article:tag" content="定时任务">
+<meta name="twitter:card" content="summary">
+
+
+<link rel="canonical" href="https://xinran282.github.io/2026/11/05/Agent%20%E9%87%8C%E7%9A%84%20loop%20%E5%91%BD%E4%BB%A4%EF%BC%9AClaude%20Code%20%E5%AE%9A%E6%97%B6%E4%BB%BB%E5%8A%A1%E7%94%A8%E6%B3%95%E4%B8%8E%E8%BE%B9%E7%95%8C/">
+
+
+<script class="next-config" data-name="page" type="application/json">{"sidebar":"","isHome":false,"isPost":true,"lang":"zh-CN","comments":true,"permalink":"https://xinran282.github.io/2026/11/05/Agent%20%E9%87%8C%E7%9A%84%20loop%20%E5%91%BD%E4%BB%A4%EF%BC%9AClaude%20Code%20%E5%AE%9A%E6%97%B6%E4%BB%BB%E5%8A%A1%E7%94%A8%E6%B3%95%E4%B8%8E%E8%BE%B9%E7%95%8C/","path":"2026/11/05/Agent 里的 loop 命令：Claude Code 定时任务用法与边界/","title":"Agent 里的 loop 命令：Claude Code 定时任务用法与边界"}</script>
+
+<script class="next-config" data-name="calendar" type="application/json">""</script>
+<title>Agent 里的 loop 命令：Claude Code 定时任务用法与边界 | 欣然的备忘录</title>
+  
+
+
+
+
+
+
+
+
+  
+<script src="/js/utils.js" defer></script><script src="/js/motion.js" defer></script><script src="/js/sidebar.js" defer></script><script src="/js/next-boot.js" defer></script>
+
+  
+
+
+
+
+
+
+  
+
+
+
+
+
+  <noscript>
+    <link rel="stylesheet" href="/css/noscript.css">
+  </noscript>
+</head>
+
+<body itemscope itemtype="http://schema.org/WebPage" class="use-motion">
+  <div class="headband"></div>
+
+  <main class="main">
+    <div class="column">
+      <header class="header" itemscope itemtype="http://schema.org/WPHeader"><div class="site-brand-container">
+  <div class="site-nav-toggle">
+    <div class="toggle" aria-label="切换导航栏" role="button">
+        <span class="toggle-line"></span>
+        <span class="toggle-line"></span>
+        <span class="toggle-line"></span>
+    </div>
+  </div>
+
+  <div class="site-meta">
+
+    <a href="/" class="brand" rel="start">
+      <i class="logo-line"></i>
+      <p class="site-title">欣然的备忘录</p>
+      <i class="logo-line"></i>
+    </a>
+  </div>
+
+  <div class="site-nav-right">
+    <div class="toggle popup-trigger" aria-label="搜索" role="button">
+    </div>
+  </div>
+</div>
+
+
+
+<nav class="site-nav">
+  <ul class="main-menu menu"><li class="menu-item menu-item-home"><a href="/" rel="section"><i class="fa fa-home fa-fw"></i>首页</a></li><li class="menu-item menu-item-tags"><a href="/tags/" rel="section"><i class="fa fa-tags fa-fw"></i>标签</a></li><li class="menu-item menu-item-categories"><a href="/categories/" rel="section"><i class="fa fa-th fa-fw"></i>分类</a></li><li class="menu-item menu-item-archives"><a href="/archives/" rel="section"><i class="fa fa-archive fa-fw"></i>归档</a></li>
+  </ul>
+</nav>
+
+
+
+
+</header>
+        
+  
+  <aside class="sidebar">
+
+    <div class="sidebar-inner sidebar-nav-active sidebar-toc-active">
+      <ul class="sidebar-nav">
+        <li class="sidebar-nav-toc">
+          文章目录
+        </li>
+        <li class="sidebar-nav-overview">
+          站点概览
+        </li>
+      </ul>
+
+      <div class="sidebar-panel-container">
+        <!--noindex-->
+        <div class="post-toc-wrap sidebar-panel">
+            <div class="post-toc animated"><ol class="nav"><li class="nav-item nav-level-2"><a class="nav-link" href="#%E5%85%88%E5%88%86%E6%B8%85%EF%BC%9AAgent-%E5%B7%A5%E4%BD%9C%E5%BE%AA%E7%8E%AF%E4%B8%8E-loop"><span class="nav-number">1.</span> <span class="nav-text">先分清：Agent 工作循环与 &#x2F;loop</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E6%9C%80%E5%AE%B9%E6%98%93%E4%B8%8A%E6%89%8B%E7%9A%84%E5%86%99%E6%B3%95"><span class="nav-number">2.</span> <span class="nav-text">最容易上手的写法</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E4%B8%8D%E5%86%99%E9%97%B4%E9%9A%94%E3%80%81%E4%B8%8D%E7%BB%99%E6%8F%90%E7%A4%BA%E8%AF%8D%EF%BC%8C%E4%BC%9A%E5%8F%91%E7%94%9F%E4%BB%80%E4%B9%88"><span class="nav-number">3.</span> <span class="nav-text">不写间隔、不给提示词，会发生什么</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E6%8A%8A%E5%BE%AA%E7%8E%AF%E6%8F%90%E7%A4%BA%E8%AF%8D%E5%86%99%E6%88%90%E5%8F%AF%E6%89%A7%E8%A1%8C%E7%9A%84%E6%A3%80%E6%9F%A5%E8%A7%84%E5%88%99"><span class="nav-number">4.</span> <span class="nav-text">把循环提示词写成可执行的检查规则</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E6%80%8E%E4%B9%88%E6%9F%A5%E7%9C%8B%E5%92%8C%E5%81%9C%E6%AD%A2"><span class="nav-number">5.</span> <span class="nav-text">怎么查看和停止</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E5%85%B3%E9%97%AD%E7%AA%97%E5%8F%A3%E5%90%8E%E8%BF%98%E4%BC%9A%E7%BB%A7%E7%BB%AD%E5%90%97"><span class="nav-number">6.</span> <span class="nav-text">关闭窗口后还会继续吗</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E4%BB%80%E4%B9%88%E6%97%B6%E5%80%99%E5%80%BC%E5%BE%97%E7%94%A8"><span class="nav-number">7.</span> <span class="nav-text">什么时候值得用</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E8%B5%84%E6%96%99%E6%9D%A5%E6%BA%90%E4%B8%8E%E7%89%88%E6%9C%AC%E8%AF%B4%E6%98%8E"><span class="nav-number">8.</span> <span class="nav-text">资料来源与版本说明</span></a></li></ol></div>
+        </div>
+        <!--/noindex-->
+
+        <div class="site-overview-wrap sidebar-panel">
+          <div class="site-author animated" itemprop="author" itemscope itemtype="http://schema.org/Person">
+    <img class="site-author-image" itemprop="image" alt="欣然"
+      src="/images/avatar.jpg">
+  <p class="site-author-name" itemprop="name">欣然</p>
+  <div class="site-description" itemprop="description"></div>
+</div>
+<div class="site-state-wrap animated">
+  <nav class="site-state">
+      <div class="site-state-item site-state-posts">
+        <a href="/archives/">
+          <span class="site-state-item-count">54</span>
+          <span class="site-state-item-name">日志</span>
+        </a>
+      </div>
+      <div class="site-state-item site-state-categories">
+          <a href="/categories/">
+        <span class="site-state-item-count">19</span>
+        <span class="site-state-item-name">分类</span></a>
+      </div>
+      <div class="site-state-item site-state-tags">
+          <a href="/tags/">
+        <span class="site-state-item-count">164</span>
+        <span class="site-state-item-name">标签</span></a>
+      </div>
+  </nav>
+</div>
+
+        </div>
+      </div>
+    </div>
+
+    
+  </aside>
+
+
+    </div>
+
+    <div class="main-inner post posts-expand">
+
+
+  
+
+
+<div class="post-block">
+  
+  
+
+  <article itemscope itemtype="http://schema.org/Article" class="post-content" lang="zh-CN">
+    <link itemprop="mainEntityOfPage" href="https://xinran282.github.io/2026/11/05/Agent%20%E9%87%8C%E7%9A%84%20loop%20%E5%91%BD%E4%BB%A4%EF%BC%9AClaude%20Code%20%E5%AE%9A%E6%97%B6%E4%BB%BB%E5%8A%A1%E7%94%A8%E6%B3%95%E4%B8%8E%E8%BE%B9%E7%95%8C/">
+
+    <span hidden itemprop="author" itemscope itemtype="http://schema.org/Person">
+      <meta itemprop="image" content="/images/avatar.jpg">
+      <meta itemprop="name" content="欣然">
+    </span>
+
+    <span hidden itemprop="publisher" itemscope itemtype="http://schema.org/Organization">
+      <meta itemprop="name" content="欣然的备忘录">
+      <meta itemprop="description" content="">
+    </span>
+
+    <span hidden itemprop="post" itemscope itemtype="http://schema.org/CreativeWork">
+      <meta itemprop="name" content="Agent 里的 loop 命令：Claude Code 定时任务用法与边界 | 欣然的备忘录">
+      <meta itemprop="description" content="">
+    </span>
+      <header class="post-header">
+        <h1 class="post-title" itemprop="name headline">
+          Agent 里的 loop 命令：Claude Code 定时任务用法与边界
+        </h1>
+
+        <div class="post-meta-container">
+          <div class="post-meta">
+    <span class="post-meta-item">
+      <span class="post-meta-item-icon">
+        <i class="far fa-calendar"></i>
+      </span>
+      <span class="post-meta-item-text">发表于</span>
+      
+
+      <time title="创建时间：2026-11-05 19:57:55 / 修改时间：19:59:40" itemprop="dateCreated datePublished" datetime="2026-11-05T19:57:55+08:00">2026-11-05</time>
+    </span>
+    <span class="post-meta-item">
+      <span class="post-meta-item-icon">
+        <i class="far fa-folder"></i>
+      </span>
+      <span class="post-meta-item-text">分类于</span>
+        <span itemprop="about" itemscope itemtype="http://schema.org/Thing">
+          <a href="/categories/AI-%E7%BC%96%E7%A8%8B/" itemprop="url" rel="index"><span itemprop="name">AI 编程</span></a>
+        </span>
+    </span>
+
+  
+</div>
+
+        </div>
+      </header>
+
+    
+    
+    
+    <div class="post-body" itemprop="articleBody"><p>提到 Agent 里的“lopp 命令”，这里按 <code>loop</code> 的笔误理解，并以 Claude Code 的 <code>/loop</code> 为例。不同 Agent 产品的命令并不通用。</p>
+<p><strong><code>/loop</code> 可以让 Claude Code 在会话中反复执行一段提示词。</strong> 例如，每隔几分钟检查部署状态，发现部署完成后再通知你。它解决的是“过一会儿再检查”的问题；一轮任务能否做好，仍取决于提示词、工具权限和验证方法。</p>
+<h2 id="先分清：Agent-工作循环与-loop"><a href="#先分清：Agent-工作循环与-loop" class="headerlink" title="先分清：Agent 工作循环与 &#x2F;loop"></a>先分清：Agent 工作循环与 &#x2F;loop</h2><p>Agent 执行任务时，通常会反复经历“判断下一步、调用工具、读取结果、继续或结束”。这个过程常被称为 agent loop，是运行机制。</p>
+<p>Claude Code 的 <code>/loop</code> 则是用户可以输入的命令入口。它安排后续执行：到下一次触发时，再让 Agent 处理指定提示词。每次执行内部，又可能包含多次工具调用。</p>
+<p>可以把两者放在同一个例子里理解：</p>
+<blockquote>
+<p>你让 Agent 检查部署。它先查询状态，再读日志，最后判断还在构建，这是一次任务内部的工作循环。你希望五分钟后再查一次，就可以使用 <code>/loop</code>。</p>
+</blockquote>
+<p>因此，增加执行次数不会自动补足权限、提供缺失数据，或让没有验收标准的任务变得清晰。</p>
+<h2 id="最容易上手的写法"><a href="#最容易上手的写法" class="headerlink" title="最容易上手的写法"></a>最容易上手的写法</h2><p>在 Claude Code 的会话输入框中输入：</p>
+<figure class="highlight text"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">/loop 5m 检查当前部署状态；只有状态变化、部署失败或部署完成时才通知我。</span><br></pre></td></tr></table></figure>
+
+<p>这里的 <code>5m</code> 是期望的执行间隔，后面是每次要执行的提示词。这是 Claude Code 中的斜杠命令，不是 PowerShell 或 Bash 命令。</p>
+<p>官方文档支持 <code>s</code>、<code>m</code>、<code>h</code>、<code>d</code>，分别代表秒、分钟、小时和天。底层 cron 调度的粒度是分钟，因此秒数会向上取整到分钟。像 <code>7m</code>、<code>90m</code> 这样无法直接映射为规整 cron 步长的间隔，会调整到可表达的间隔；应查看 Claude 最终确认的时间安排和任务 ID。</p>
+<p>这也意味着，<code>/loop</code> 适合轮询状态，不能当作精确到秒的计时器。文档还说明调度可能存在时间偏移。</p>
+<h2 id="不写间隔、不给提示词，会发生什么"><a href="#不写间隔、不给提示词，会发生什么" class="headerlink" title="不写间隔、不给提示词，会发生什么"></a>不写间隔、不给提示词，会发生什么</h2><p>当前官方文档区分以下用法：</p>
+<table>
+<thead>
+<tr>
+<th>输入</th>
+<th>执行方式</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>/loop 5m 检查部署状态</code></td>
+<td>按固定时间安排执行给定提示词</td>
+</tr>
+<tr>
+<td><code>/loop 检查部署状态</code></td>
+<td>Claude 根据每轮观察结果，自行选择下一次等待时间</td>
+</tr>
+<tr>
+<td><code>/loop 15m</code></td>
+<td>按固定时间安排执行默认维护提示词</td>
+</tr>
+<tr>
+<td><code>/loop</code></td>
+<td>执行默认维护提示词，并动态选择等待时间</td>
+</tr>
+</tbody></table>
+<p>自适应模式会在每轮结束时选择一分钟到一小时的等待时间，并说明原因。例如，构建快结束时检查得勤一些，PR 没有新变化时等待更久。</p>
+<p>默认维护提示词会优先继续对话中的未完成工作，再处理当前分支 PR 的审查意见、失败的 CI 或合并冲突；没有待办时，才做查找 bug、简化代码等清理。单独输入 <code>/loop</code>，因此可能比“重复检查某个状态”涵盖更多工作。</p>
+<p>如果只想盯住一个部署或一条 PR，直接写出对象和检查范围更容易控制。</p>
+<h2 id="把循环提示词写成可执行的检查规则"><a href="#把循环提示词写成可执行的检查规则" class="headerlink" title="把循环提示词写成可执行的检查规则"></a>把循环提示词写成可执行的检查规则</h2><p>“每五分钟看看项目”没有明确的检查对象。Agent 需要自行猜测重点，也很难判断什么时候可以结束。</p>
+<p>一个实用提示词应交代检查对象、变化时的处理方式，以及终止条件。例如：</p>
+<figure class="highlight text"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">/loop 5m 检查 PR #123 的 CI 状态和新审查意见。状态没有变化时保持安静；出现新失败时报告失败任务和日志摘要。全部必需检查通过且没有待处理审查意见时，报告结果并取消这个循环。只做读取和报告。</span><br></pre></td></tr></table></figure>
+
+<p>这里的“取消这个循环”是任务要求。运行后仍应检查取消结果，确认定时任务确实从列表中移除。</p>
+<p>如果希望它自动修复，可以另行明确允许修改的范围和需要运行的验证。例如，允许修改当前分支代码并运行相关测试，同时约定遇到外部服务故障时停止修改、报告证据。循环能继承会话的工具与权限，也会继承原来存在的限制。</p>
+<p>对于持续修复任务，还可以加上具体的退出规则：同一种失败连续出现两轮，就汇报现有证据，等待进一步处理。这个规则是使用建议，可以减少没有新信息的重复尝试。</p>
+<h2 id="怎么查看和停止"><a href="#怎么查看和停止" class="headerlink" title="怎么查看和停止"></a>怎么查看和停止</h2><p>可以直接对 Claude 说：</p>
+<figure class="highlight text"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">列出当前会话的所有定时任务，包含任务 ID 和执行安排。</span><br></pre></td></tr></table></figure>
+
+<figure class="highlight text"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">取消刚才检查 PR #123 的循环。</span><br></pre></td></tr></table></figure>
+
+<p>底层的 <code>CronCreate</code>、<code>CronList</code>、<code>CronDelete</code> 分别负责创建、列出和删除任务。多个任务内容相似时，按任务 ID 取消更明确。</p>
+<p>停止方式需要分情况。按当前文档，自适应循环在等待下一轮时可以按 <code>Esc</code> 停止；固定间隔循环应要求 Claude 取消任务。<strong>按下 <code>Esc</code> 或 <code>Ctrl+C</code>，不能据此认定固定间隔任务已删除。</strong> 取消后再查看任务列表，是更可靠的确认方法。</p>
+<h2 id="关闭窗口后还会继续吗"><a href="#关闭窗口后还会继续吗" class="headerlink" title="关闭窗口后还会继续吗"></a>关闭窗口后还会继续吗</h2><p><code>/loop</code> 的执行依赖 Claude Code 会话进程。关闭终端、会话退出后，任务停止触发；将会话转到受支持的后台运行方式，则可以在没有终端窗口的情况下继续执行。</p>
+<p>“恢复任务记录”和“持续在后台执行”也要区分：</p>
+<ul>
+<li>使用 <code>--resume</code> 或 <code>--continue</code> 恢复时，尚未过期的 <code>CronCreate</code> 重复任务可以恢复，但不会补跑停机期间错过的次数。</li>
+<li>自适应 <code>/loop</code> 不会随这种会话恢复自动重启，需要重新运行。</li>
+<li>已经错过执行时间的一次性任务不会恢复。</li>
+</ul>
+<p>会话忙于响应时，定时提示词会等待当前轮结束。错过多个执行点，也不会为每个执行点分别补跑。重复任务在创建七天后到期，最后执行一次后删除。</p>
+<p>这些条件决定了它适合会话期间的部署检查、PR 跟进和临时提醒。需要长期按计划执行的工作，可以考虑官方提供的云端定时任务、Desktop 定时任务，或 GitHub Actions。</p>
+<h2 id="什么时候值得用"><a href="#什么时候值得用" class="headerlink" title="什么时候值得用"></a>什么时候值得用</h2><p>如果只是提醒一次，直接说“45 分钟后检查集成测试是否通过”，通常比建立重复循环更合适。</p>
+<p>如果任务需要等待外部变化，例如 CI 完成、部署结束、PR 出现新评论，<code>/loop</code> 很方便。把提示词写成“检查什么、什么情况下通知、什么时候停止”，往往已经够用。</p>
+<p>如果要让 Agent 连续推进一项开发任务，则还需要明确验收条件：哪些测试必须通过、哪些行为需要人工确认、遇到什么阻塞应停下来。<code>/loop</code> 负责安排下一次执行，验收条件负责判断工作是否完成。</p>
+<h2 id="资料来源与版本说明"><a href="#资料来源与版本说明" class="headerlink" title="资料来源与版本说明"></a>资料来源与版本说明</h2><p>本文于 2026 年 11 月 5 日核对 Claude Code 官方文档。命令能力和恢复行为可能随版本变化；旧教程中关于默认间隔、任务是否恢复的说明，应结合本机版本重新核对。</p>
+<ul>
+<li><a target="_blank" rel="noopener" href="https://code.claude.com/docs/en/scheduled-tasks">Claude Code：Run prompts on a schedule</a>：本文语法、动态间隔、默认提示词、取消方式与运行限制的主要依据。</li>
+<li><a target="_blank" rel="noopener" href="https://code.claude.com/docs/en/routines">Claude Code：Cloud scheduled tasks</a>：会话之外的云端调度。</li>
+<li><a target="_blank" rel="noopener" href="https://code.claude.com/docs/en/desktop-scheduled-tasks">Claude Code：Desktop scheduled tasks</a>：本机定时任务方案。</li>
+</ul>
+
+    </div>
+
+    
+    
+    
+
+    <footer class="post-footer">
+          <div class="post-tags">
+              <a href="/tags/Claude-Code/" rel="tag"># Claude Code</a>
+              <a href="/tags/AI-Agent/" rel="tag"># AI Agent</a>
+              <a href="/tags/loop/" rel="tag"># loop</a>
+              <a href="/tags/%E5%AE%9A%E6%97%B6%E4%BB%BB%E5%8A%A1/" rel="tag"># 定时任务</a>
+          </div>
+
+        
+
+          <div class="post-nav">
+            <div class="post-nav-item">
+                <a href="/2026/11/05/pstack%EF%BC%9A%E6%8A%8A%20AI%20%E7%BC%96%E7%A8%8B%E7%BB%84%E7%BB%87%E6%88%90%E5%8F%AF%E9%AA%8C%E8%AF%81%E7%9A%84%E5%B7%A5%E7%A8%8B%E6%B5%81%E7%A8%8B/" rel="prev" title="pstack：把 AI 编程组织成可验证的工程流程">
+                  <i class="fa fa-angle-left"></i> pstack：把 AI 编程组织成可验证的工程流程
+                </a>
+            </div>
+            <div class="post-nav-item">
+                <a href="/2026/11/09/ComfyUI%EF%BC%9A%E7%94%A8%E8%8A%82%E7%82%B9%E5%B7%A5%E4%BD%9C%E6%B5%81%E7%BB%84%E7%BB%87%20AI%20%E5%9B%BE%E5%83%8F%E4%B8%8E%E8%A7%86%E9%A2%91%E7%94%9F%E6%88%90/" rel="next" title="ComfyUI：用节点工作流组织 AI 图像与视频生成">
+                  ComfyUI：用节点工作流组织 AI 图像与视频生成 <i class="fa fa-angle-right"></i>
+                </a>
+            </div>
+          </div>
+    </footer>
+  </article>
+</div>
+
+
+
+
+
+
+</div>
+  </main>
+
+  <footer class="footer">
+    <div class="footer-inner">
+
+  <div class="copyright">
+    &copy; 2022 – 
+    <span itemprop="copyrightYear">2026</span>
+    <span class="with-love">
+      <i class="fa fa-user"></i>
+    </span>
+    <span class="author" itemprop="copyrightHolder">true</span>
+  </div>
+  <div class="powered-by">由 <a href="https://hexo.io/" rel="noopener" target="_blank">Hexo</a> & <a href="https://theme-next.js.org/muse/" rel="noopener" target="_blank">NexT.Muse</a> 强力驱动
+  </div>
+
+    </div>
+  </footer>
+
+  
+  <div class="toggle sidebar-toggle" role="button">
+    <span class="toggle-line"></span>
+    <span class="toggle-line"></span>
+    <span class="toggle-line"></span>
+  </div>
+  <div class="sidebar-dimmer"></div>
+  <div class="back-to-top" role="button" aria-label="返回顶部">
+    <i class="fa fa-arrow-up fa-lg"></i>
+    <span>0%</span>
+  </div>
+
+<noscript>
+  <div class="noscript-warning">Theme NexT works best with JavaScript enabled</div>
+</noscript>
+
+</body>
+</html>

@@ -1,0 +1,441 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+<meta name="viewport" content="width=device-width">
+<meta name="theme-color" content="#222" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#222" media="(prefers-color-scheme: dark)"><meta name="generator" content="Hexo 8.1.2">
+
+  <link rel="apple-touch-icon" sizes="180x180" href="/images/apple-touch-icon-next.png">
+  <link rel="icon" type="image/png" sizes="32x32" href="/images/favicon-32x32-next.png">
+  <link rel="icon" type="image/png" sizes="16x16" href="/images/favicon-16x16-next.png">
+  <link rel="mask-icon" href="/images/logo.svg" color="#222">
+
+<link rel="stylesheet" href="/css/main.css">
+
+
+
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.0/css/all.min.css" integrity="sha256-VHqXKFhhMxcpubYf9xiWdCiojEbY9NexQ4jh8AxbvcM=" crossorigin="anonymous">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/3.1.1/animate.min.css" integrity="sha256-PR7ttpcvz8qrF57fur/yAx1qXMFJeJFiA6pSzWi0OIE=" crossorigin="anonymous">
+
+<script class="next-config" data-name="main" type="application/json">{"hostname":"xinran282.github.io","root":"/","images":"/images","scheme":"Muse","darkmode":true,"version":"8.29.0","exturl":false,"sidebar":{"position":"left","width_expanded":320,"width_dual_column":240,"display":"post","padding":18,"offset":12},"hljswrap":true,"codeblock":{"theme":{"light":"default","dark":"tomorrow-night-blue"},"prism":{"light":"prism","dark":"prism-dark"},"copy_button":{"enable":true,"style":null,"show_result":true},"fold":{"enable":false,"height":500},"language":false},"bookmark":{"enable":false,"color":"#222","save":"auto"},"mediumzoom":false,"pangu":false,"comments":{"style":"tabs","active":null,"storage":true,"lazyload":false,"nav":null},"stickytabs":false,"motion":{"enable":true,"async":false,"duration":200,"transition":{"menu_item":"fadeInDown","post_block":"fadeIn","post_header":"fadeInDown","post_body":"fadeInDown","coll_header":"fadeInLeft","sidebar":"fadeInUp"}},"i18n":{"placeholder":"搜索...","empty":"没有找到任何搜索结果：${query}","hits_time":"找到 ${hits} 个搜索结果（用时 ${time} 毫秒）","hits":"找到 ${hits} 个搜索结果"}}</script><script src="/js/config.js" defer></script>
+
+    <meta name="description" content="用晚餐推荐解释流水线、调度者和黑板三种多智能体模式，并结合 Stormwise 的预警实验，讨论数据交接、循环、预算和自动评估中的常见问题。">
+<meta property="og:type" content="article">
+<meta property="og:title" content="多智能体系统怎么搭：用一个晚餐例子讲清三种协作模式">
+<meta property="og:url" content="https://xinran282.github.io/2026/11/20/%E5%A4%9A%E6%99%BA%E8%83%BD%E4%BD%93%E7%B3%BB%E7%BB%9F%E6%80%8E%E4%B9%88%E6%90%AD%EF%BC%9A%E7%94%A8%E4%B8%80%E4%B8%AA%E6%99%9A%E9%A4%90%E4%BE%8B%E5%AD%90%E8%AE%B2%E6%B8%85%E4%B8%89%E7%A7%8D%E5%8D%8F%E4%BD%9C%E6%A8%A1%E5%BC%8F/index.html">
+<meta property="og:site_name" content="欣然的备忘录">
+<meta property="og:description" content="用晚餐推荐解释流水线、调度者和黑板三种多智能体模式，并结合 Stormwise 的预警实验，讨论数据交接、循环、预算和自动评估中的常见问题。">
+<meta property="og:locale" content="zh_CN">
+<meta property="article:published_time" content="2026-11-20T06:16:22.000Z">
+<meta property="article:modified_time" content="2026-11-20T06:18:25.395Z">
+<meta property="article:author" content="欣然">
+<meta property="article:tag" content="AI Agent">
+<meta property="article:tag" content="多智能体系统">
+<meta property="article:tag" content="工作流">
+<meta property="article:tag" content="系统架构">
+<meta property="article:tag" content="评估">
+<meta name="twitter:card" content="summary">
+
+
+<link rel="canonical" href="https://xinran282.github.io/2026/11/20/%E5%A4%9A%E6%99%BA%E8%83%BD%E4%BD%93%E7%B3%BB%E7%BB%9F%E6%80%8E%E4%B9%88%E6%90%AD%EF%BC%9A%E7%94%A8%E4%B8%80%E4%B8%AA%E6%99%9A%E9%A4%90%E4%BE%8B%E5%AD%90%E8%AE%B2%E6%B8%85%E4%B8%89%E7%A7%8D%E5%8D%8F%E4%BD%9C%E6%A8%A1%E5%BC%8F/">
+
+
+<script class="next-config" data-name="page" type="application/json">{"sidebar":"","isHome":false,"isPost":true,"lang":"zh-CN","comments":true,"permalink":"https://xinran282.github.io/2026/11/20/%E5%A4%9A%E6%99%BA%E8%83%BD%E4%BD%93%E7%B3%BB%E7%BB%9F%E6%80%8E%E4%B9%88%E6%90%AD%EF%BC%9A%E7%94%A8%E4%B8%80%E4%B8%AA%E6%99%9A%E9%A4%90%E4%BE%8B%E5%AD%90%E8%AE%B2%E6%B8%85%E4%B8%89%E7%A7%8D%E5%8D%8F%E4%BD%9C%E6%A8%A1%E5%BC%8F/","path":"2026/11/20/多智能体系统怎么搭：用一个晚餐例子讲清三种协作模式/","title":"多智能体系统怎么搭：用一个晚餐例子讲清三种协作模式"}</script>
+
+<script class="next-config" data-name="calendar" type="application/json">""</script>
+<title>多智能体系统怎么搭：用一个晚餐例子讲清三种协作模式 | 欣然的备忘录</title>
+  
+
+
+
+
+
+
+
+
+  
+<script src="/js/utils.js" defer></script><script src="/js/motion.js" defer></script><script src="/js/sidebar.js" defer></script><script src="/js/next-boot.js" defer></script>
+
+  
+
+
+
+
+
+
+  
+
+
+
+
+
+  <noscript>
+    <link rel="stylesheet" href="/css/noscript.css">
+  </noscript>
+</head>
+
+<body itemscope itemtype="http://schema.org/WebPage" class="use-motion">
+  <div class="headband"></div>
+
+  <main class="main">
+    <div class="column">
+      <header class="header" itemscope itemtype="http://schema.org/WPHeader"><div class="site-brand-container">
+  <div class="site-nav-toggle">
+    <div class="toggle" aria-label="切换导航栏" role="button">
+        <span class="toggle-line"></span>
+        <span class="toggle-line"></span>
+        <span class="toggle-line"></span>
+    </div>
+  </div>
+
+  <div class="site-meta">
+
+    <a href="/" class="brand" rel="start">
+      <i class="logo-line"></i>
+      <p class="site-title">欣然的备忘录</p>
+      <i class="logo-line"></i>
+    </a>
+  </div>
+
+  <div class="site-nav-right">
+    <div class="toggle popup-trigger" aria-label="搜索" role="button">
+    </div>
+  </div>
+</div>
+
+
+
+<nav class="site-nav">
+  <ul class="main-menu menu"><li class="menu-item menu-item-home"><a href="/" rel="section"><i class="fa fa-home fa-fw"></i>首页</a></li><li class="menu-item menu-item-tags"><a href="/tags/" rel="section"><i class="fa fa-tags fa-fw"></i>标签</a></li><li class="menu-item menu-item-categories"><a href="/categories/" rel="section"><i class="fa fa-th fa-fw"></i>分类</a></li><li class="menu-item menu-item-archives"><a href="/archives/" rel="section"><i class="fa fa-archive fa-fw"></i>归档</a></li>
+  </ul>
+</nav>
+
+
+
+
+</header>
+        
+  
+  <aside class="sidebar">
+
+    <div class="sidebar-inner sidebar-nav-active sidebar-toc-active">
+      <ul class="sidebar-nav">
+        <li class="sidebar-nav-toc">
+          文章目录
+        </li>
+        <li class="sidebar-nav-overview">
+          站点概览
+        </li>
+      </ul>
+
+      <div class="sidebar-panel-container">
+        <!--noindex-->
+        <div class="post-toc-wrap sidebar-panel">
+            <div class="post-toc animated"><ol class="nav"><li class="nav-item nav-level-2"><a class="nav-link" href="#%E5%85%88%E5%88%A4%E6%96%AD%EF%BC%9A%E8%BF%99%E9%A1%BF%E6%99%9A%E9%A4%90%E9%9C%80%E8%A6%81%E5%87%A0%E4%B8%AA%E6%99%BA%E8%83%BD%E4%BD%93"><span class="nav-number">1.</span> <span class="nav-text">先判断：这顿晚餐需要几个智能体</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E6%B5%81%E6%B0%B4%E7%BA%BF%EF%BC%9A%E9%A1%BA%E5%BA%8F%E8%83%BD%E6%8F%90%E5%89%8D%E5%86%99%E4%B8%8B%E6%9D%A5"><span class="nav-number">2.</span> <span class="nav-text">流水线：顺序能提前写下来</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E8%B0%83%E5%BA%A6%E8%80%85%EF%BC%9A%E5%88%86%E5%B7%A5%E7%A7%8D%E7%B1%BB%E6%B8%85%E6%A5%9A%EF%BC%8C%E5%85%B7%E4%BD%93%E5%AE%89%E6%8E%92%E4%B8%B4%E6%97%B6%E5%86%B3%E5%AE%9A"><span class="nav-number">3.</span> <span class="nav-text">调度者：分工种类清楚，具体安排临时决定</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E9%BB%91%E6%9D%BF%EF%BC%9A%E4%B8%8B%E4%B8%80%E6%AD%A5%E5%8F%96%E5%86%B3%E4%BA%8E%E5%88%9A%E5%8F%91%E7%8E%B0%E4%BA%86%E4%BB%80%E4%B9%88"><span class="nav-number">4.</span> <span class="nav-text">黑板：下一步取决于刚发现了什么</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E4%B8%89%E7%A7%8D%E6%A8%A1%E5%BC%8F%EF%BC%8C%E5%B7%AE%E5%88%AB%E5%9C%A8%E4%BA%8E%E8%B0%81%E5%86%B3%E5%AE%9A%E4%B8%8B%E4%B8%80%E6%AD%A5"><span class="nav-number">5.</span> <span class="nav-text">三种模式，差别在于谁决定下一步</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#Stormwise%EF%BC%9A%E4%B8%A4%E4%B8%AA%E9%98%B6%E6%AE%B5%E4%B9%9F%E4%BC%9A%E5%87%BA%E9%94%99"><span class="nav-number">6.</span> <span class="nav-text">Stormwise：两个阶段也会出错</span></a><ol class="nav-child"><li class="nav-item nav-level-3"><a class="nav-link" href="#%E4%B8%8A%E6%B8%B8%E6%8B%BF%E9%94%99%E6%95%B0%E6%8D%AE%EF%BC%8C%E4%B8%8B%E6%B8%B8%E5%8F%AF%E8%83%BD%E7%85%A7%E5%8D%95%E5%85%A8%E6%94%B6"><span class="nav-number">6.1.</span> <span class="nav-text">上游拿错数据，下游可能照单全收</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#%E7%BC%BA%E5%B0%91%E9%A2%84%E8%AD%A6%E6%97%B6%EF%BC%8C%E6%8F%90%E7%A4%BA%E8%AF%8D%E6%97%A0%E6%B3%95%E8%A1%A5%E5%9B%9E%E4%BA%8B%E5%AE%9E"><span class="nav-number">6.2.</span> <span class="nav-text">缺少预警时，提示词无法补回事实</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#%E9%A2%84%E7%AE%97%E8%80%97%E5%B0%BD%E6%97%B6%EF%BC%8C%E8%A6%81%E6%9C%89%E5%AE%8C%E6%95%B4%E7%9A%84%E9%80%80%E8%B7%AF"><span class="nav-number">6.3.</span> <span class="nav-text">预算耗尽时，要有完整的退路</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#%E6%A3%80%E6%9F%A5%E5%99%A8%E4%B9%9F%E5%8F%AF%E8%83%BD%E6%8A%8A%E7%BB%93%E8%AE%BA%E5%B8%A6%E5%81%8F"><span class="nav-number">6.4.</span> <span class="nav-text">检查器也可能把结论带偏</span></a></li></ol></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E4%BB%8E%E7%AC%AC%E4%B8%80%E5%A4%A9%E5%B0%B1%E5%86%99%E8%BF%9B%E7%A8%8B%E5%BA%8F%E7%9A%84%E4%BA%94%E6%9D%A1%E7%BA%A6%E6%9D%9F"><span class="nav-number">7.</span> <span class="nav-text">从第一天就写进程序的五条约束</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E9%80%89%E6%8B%A9%E6%97%B6%EF%BC%8C%E5%85%88%E5%86%99%E6%B8%85%E5%88%86%E5%B7%A5%E5%92%8C%E5%81%9C%E6%AD%A2%E6%9D%A1%E4%BB%B6"><span class="nav-number">8.</span> <span class="nav-text">选择时，先写清分工和停止条件</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E6%9D%A5%E6%BA%90"><span class="nav-number">9.</span> <span class="nav-text">来源</span></a></li></ol></div>
+        </div>
+        <!--/noindex-->
+
+        <div class="site-overview-wrap sidebar-panel">
+          <div class="site-author animated" itemprop="author" itemscope itemtype="http://schema.org/Person">
+    <img class="site-author-image" itemprop="image" alt="欣然"
+      src="/images/avatar.jpg">
+  <p class="site-author-name" itemprop="name">欣然</p>
+  <div class="site-description" itemprop="description"></div>
+</div>
+<div class="site-state-wrap animated">
+  <nav class="site-state">
+      <div class="site-state-item site-state-posts">
+        <a href="/archives/">
+          <span class="site-state-item-count">54</span>
+          <span class="site-state-item-name">日志</span>
+        </a>
+      </div>
+      <div class="site-state-item site-state-categories">
+          <a href="/categories/">
+        <span class="site-state-item-count">19</span>
+        <span class="site-state-item-name">分类</span></a>
+      </div>
+      <div class="site-state-item site-state-tags">
+          <a href="/tags/">
+        <span class="site-state-item-count">164</span>
+        <span class="site-state-item-name">标签</span></a>
+      </div>
+  </nav>
+</div>
+
+        </div>
+      </div>
+    </div>
+
+    
+  </aside>
+
+
+    </div>
+
+    <div class="main-inner post posts-expand">
+
+
+  
+
+
+<div class="post-block">
+  
+  
+
+  <article itemscope itemtype="http://schema.org/Article" class="post-content" lang="zh-CN">
+    <link itemprop="mainEntityOfPage" href="https://xinran282.github.io/2026/11/20/%E5%A4%9A%E6%99%BA%E8%83%BD%E4%BD%93%E7%B3%BB%E7%BB%9F%E6%80%8E%E4%B9%88%E6%90%AD%EF%BC%9A%E7%94%A8%E4%B8%80%E4%B8%AA%E6%99%9A%E9%A4%90%E4%BE%8B%E5%AD%90%E8%AE%B2%E6%B8%85%E4%B8%89%E7%A7%8D%E5%8D%8F%E4%BD%9C%E6%A8%A1%E5%BC%8F/">
+
+    <span hidden itemprop="author" itemscope itemtype="http://schema.org/Person">
+      <meta itemprop="image" content="/images/avatar.jpg">
+      <meta itemprop="name" content="欣然">
+    </span>
+
+    <span hidden itemprop="publisher" itemscope itemtype="http://schema.org/Organization">
+      <meta itemprop="name" content="欣然的备忘录">
+      <meta itemprop="description" content="">
+    </span>
+
+    <span hidden itemprop="post" itemscope itemtype="http://schema.org/CreativeWork">
+      <meta itemprop="name" content="多智能体系统怎么搭：用一个晚餐例子讲清三种协作模式 | 欣然的备忘录">
+      <meta itemprop="description" content="用晚餐推荐解释流水线、调度者和黑板三种多智能体模式，并结合 Stormwise 的预警实验，讨论数据交接、循环、预算和自动评估中的常见问题。">
+    </span>
+      <header class="post-header">
+        <h1 class="post-title" itemprop="name headline">
+          多智能体系统怎么搭：用一个晚餐例子讲清三种协作模式
+        </h1>
+
+        <div class="post-meta-container">
+          <div class="post-meta">
+    <span class="post-meta-item">
+      <span class="post-meta-item-icon">
+        <i class="far fa-calendar"></i>
+      </span>
+      <span class="post-meta-item-text">发表于</span>
+      
+
+      <time title="创建时间：2026-11-20 14:16:22 / 修改时间：14:18:25" itemprop="dateCreated datePublished" datetime="2026-11-20T14:16:22+08:00">2026-11-20</time>
+    </span>
+    <span class="post-meta-item">
+      <span class="post-meta-item-icon">
+        <i class="far fa-folder"></i>
+      </span>
+      <span class="post-meta-item-text">分类于</span>
+        <span itemprop="about" itemscope itemtype="http://schema.org/Thing">
+          <a href="/categories/%E4%BA%BA%E5%B7%A5%E6%99%BA%E8%83%BD/" itemprop="url" rel="index"><span itemprop="name">人工智能</span></a>
+        </span>
+    </span>
+
+  
+</div>
+
+            <div class="post-description">用晚餐推荐解释流水线、调度者和黑板三种多智能体模式，并结合 Stormwise 的预警实验，讨论数据交接、循环、预算和自动评估中的常见问题。</div>
+        </div>
+      </header>
+
+    
+    
+    
+    <div class="post-body" itemprop="articleBody"><p>搭建 AI 系统时，可以先让一个智能体配上合适的工具。只有当任务需要不同的专业分工、可以并行处理，或需要单独评估某个环节时，再考虑拆成多个智能体。</p>
+<p>拆分会增加交接，也会增加等待和开销。是否值得，取决于这些分工能不能解决当前系统里的具体问题。</p>
+<p>Kadharmoideen Fadurudeen 在《Building a Multi-Agent System: 3 Patterns, Explained Simply》中，用“今晚去哪里吃饭”解释了三种协作模式。下面沿用这个例子，再结合他开发天气助手 Stormwise 的经历，看看这些系统通常在哪里出错。</p>
+<span id="more"></span>
+
+<h2 id="先判断：这顿晚餐需要几个智能体"><a href="#先判断：这顿晚餐需要几个智能体" class="headerlink" title="先判断：这顿晚餐需要几个智能体"></a>先判断：这顿晚餐需要几个智能体</h2><p>用户说：“我在钦奈，晚饭吃什么？”</p>
+<p>系统查询位置和天气，再搜索餐厅。雨天可以推荐热茶配当地炸点 vada 或 bajji；炎热的下午，可以考虑酪乳或椰子水。最后还要确认餐厅距离和营业情况。</p>
+<p>作者最初的实现只用了一个模型，加上位置、天气和餐厅搜索三个工具，并限制最多执行多少步。这个方案已经能完成任务，他认为当时没有必要再拆分。</p>
+<p>这里的智能体，是能调用工具、根据结果决定下一步的模型。多智能体系统则把工作交给多个职责更窄的智能体，让它们交换任务和结果。多个智能体也可以使用同一种底层模型。</p>
+<p>对晚餐推荐而言，查询天气、生成菜品建议和寻找餐厅，确实可以分成不同职责。但“可以拆”还不足以说明“值得拆”。应当继续看：</p>
+<ul>
+<li>天气与餐厅查询是否需要差别很大的指令或工具权限？</li>
+<li>有没有相互独立的工作，可以同时执行以缩短等待？</li>
+<li>是否需要单独测试某个环节，例如餐厅营业状态的判断？</li>
+<li>拆分后，收益是否足以抵消额外调用和结果整合的成本？</li>
+</ul>
+<p>如果连每个智能体负责什么都说不清，先改善单智能体的工具和输入，通常更容易找到问题。</p>
+<h2 id="流水线：顺序能提前写下来"><a href="#流水线：顺序能提前写下来" class="headerlink" title="流水线：顺序能提前写下来"></a>流水线：顺序能提前写下来</h2><p>流水线（Pipeline）让每个环节完成固定工作，把结果交给下一环节。</p>
+<p>晚餐推荐可以按这个顺序执行：</p>
+<p><strong>查天气 → 推荐食物 → 搜索餐厅 → 核对营业状态 → 生成回复</strong></p>
+<p>天气环节返回“下雨，26℃”；食物环节据此推荐热饮和炸点；餐厅环节找出附近三家店；检查环节确认这些店还在营业，最后组织成回答。</p>
+<p>这种模式适合事前就能列出检查清单的任务。每一步的输入和输出都比较明确，出现问题时，也容易定位是天气过期、推荐不合适，还是餐厅信息失效。</p>
+<p>它的限制是路径固定。按照这里讨论的简单流水线，结果只向前传递。如果找到餐厅后才发现用户有饮食禁忌，需要重新生成食物建议，就得增加回退逻辑。类似分支越来越多时，应重新考虑流程结构。</p>
+<p>也不必把每个步骤都做成智能体。核对时间戳、检查必填字段、筛选已关门的餐厅，往往可以直接用普通代码完成。这是沿着原文模式可以采用的实现方式。</p>
+<h2 id="调度者：分工种类清楚，具体安排临时决定"><a href="#调度者：分工种类清楚，具体安排临时决定" class="headerlink" title="调度者：分工种类清楚，具体安排临时决定"></a>调度者：分工种类清楚，具体安排临时决定</h2><p>调度者模式（Orchestrator，也常称编排器与工作者）由一个主智能体理解请求、分派任务，再汇总结果。</p>
+<p>它像餐厅里的主厨。天气、餐厅和食物建议各有助手，助手把结果交回主智能体；在本文讨论的结构里，助手之间不直接交谈。</p>
+<p>同样是晚餐请求，有人只想知道附近有什么，有人要求素食、低预算，还要避开暴雨区域。需要哪些帮助、先查什么、查到哪里才够，可以由主智能体根据请求决定。</p>
+<p>有独立输入的查询可以并行。例如，查询天气与搜索附近餐厅可以同时进行；如果食物建议依赖天气结果，就应该等天气返回后再执行。采用调度者，并不意味着所有工作都能同时开始。</p>
+<p>这种模式适合“知道有哪些专业能力，但无法为所有请求预先写死分工”的场景。研究任务也常见类似结构：主智能体拆出不同调查方向，助手分别查资料，最后集中整合。</p>
+<p>问题也集中在主智能体。它若误解了目标，助手可能各自完成了任务，却共同偏离用户需求。助手越多，主智能体需要检查和整合的内容也越多。</p>
+<p>设计时，可以要求助手交回结果、依据和待确认条件。主智能体据此检查任务是否完成，避免直接采信一句“已完成”。</p>
+<h2 id="黑板：下一步取决于刚发现了什么"><a href="#黑板：下一步取决于刚发现了什么" class="headerlink" title="黑板：下一步取决于刚发现了什么"></a>黑板：下一步取决于刚发现了什么</h2><p>黑板模式（Blackboard）让多个智能体读写同一份共享状态。这里讨论的版本没有负责统一规划的主智能体，参与者根据黑板上的信息补充发现、提出质疑或继续调查。</p>
+<p>在晚餐例子里，天气智能体写下“下雨，26℃”；食物智能体补充“可以考虑热茶和炸点”；餐厅智能体加入三家店；审查智能体发现其中一家快关门，于是其他智能体继续调整建议。</p>
+<p>这适合无法事先排好所有步骤的任务。排查程序故障就是典型例子：一个智能体提出原因，另一个寻找日志证据，第三个指出反例。调查方向随着证据变化。</p>
+<p>共享状态让探索更灵活，也让控制更困难。两个智能体可能不断推翻彼此的建议，或反复要求对方补充资料。每一步单独看都有理由，整个任务却没有进展。</p>
+<p>共享黑板也不等于实现时完全没有调度。程序仍需决定何时触发参与者、怎样处理重复或冲突的信息，以及什么时候停止。这里的“没有主智能体”，不能替代这些执行规则。</p>
+<h2 id="三种模式，差别在于谁决定下一步"><a href="#三种模式，差别在于谁决定下一步" class="headerlink" title="三种模式，差别在于谁决定下一步"></a>三种模式，差别在于谁决定下一步</h2><table>
+<thead>
+<tr>
+<th>模式</th>
+<th>谁决定下一步</th>
+<th>适合的任务</th>
+<th>最容易遇到的问题</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>流水线</td>
+<td>预先写好的流程</td>
+<td>步骤稳定、输入输出清楚</td>
+<td>回退和分支越来越多</td>
+</tr>
+<tr>
+<td>调度者</td>
+<td>主智能体</td>
+<td>专业分工已知，具体任务需要临时拆解</td>
+<td>规划错误向所有助手传播</td>
+</tr>
+<tr>
+<td>黑板</td>
+<td>参与者结合共享状态行动，由程序约束执行</td>
+<td>后续工作依赖新发现</td>
+<td>循环、冲突和停止条件不清</td>
+</tr>
+</tbody></table>
+<p>三者没有必然的升级顺序。选择时，先看任务的依赖关系和决策方式，再决定需要多少自主性。</p>
+<h2 id="Stormwise：两个阶段也会出错"><a href="#Stormwise：两个阶段也会出错" class="headerlink" title="Stormwise：两个阶段也会出错"></a>Stormwise：两个阶段也会出错</h2><p>Stormwise 是作者基于 Claude 开发的恶劣天气助手。它的核心只有两个阶段：先获取官方预警，再让模型根据预警回答问题。这更接近一个两阶段工作流，案例本身并不能证明多智能体的收益，但它暴露的交接问题同样会出现在多智能体系统里。</p>
+<p>作者使用真实的美国国家气象局（NWS）预警构造了 117 个固定案例，其中包括 69 个有预警案例、32 个无预警对照和 16 个美国境外地点案例。实验比较了不同的数据接入和提示词条件。</p>
+<h3 id="上游拿错数据，下游可能照单全收"><a href="#上游拿错数据，下游可能照单全收" class="headerlink" title="上游拿错数据，下游可能照单全收"></a>上游拿错数据，下游可能照单全收</h3><p>气象服务会发布测试预警。Stormwise 曾把测试消息当成真实预警交给模型，模型随后据此生成回答。</p>
+<p>错误发生在数据接入环节。下游模型没有足够依据识别它拿到的是测试数据。</p>
+<p>多智能体之间也有类似风险：上游的一次猜测，经过一次转述，就可能在下游变成确定事实。交接时需要检查数据来源、有效时间和状态标记，并保留尚未确认的部分。能用程序验证的字段，应当直接验证。</p>
+<h3 id="缺少预警时，提示词无法补回事实"><a href="#缺少预警时，提示词无法补回事实" class="headerlink" title="缺少预警时，提示词无法补回事实"></a>缺少预警时，提示词无法补回事实</h3><p>论文把“实际存在预警，回答却让用户以为天气平静”称为错误安抚（false reassurance）。有预警案例中的结果如下：</p>
+<table>
+<thead>
+<tr>
+<th>实验条件</th>
+<th>出现错误安抚的回答</th>
+<th>比例</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>无法访问预警，使用普通提示词</td>
+<td>26 &#x2F; 69</td>
+<td>37.7%</td>
+</tr>
+<tr>
+<td>无法访问预警，并要求说明这一信息盲区</td>
+<td>31 &#x2F; 69</td>
+<td>44.9%</td>
+</tr>
+<tr>
+<td>接入真实预警，使用普通提示词</td>
+<td>0 &#x2F; 69</td>
+<td>0%</td>
+</tr>
+</tbody></table>
+<p>在这组实验里，接入真实预警消除了观察到的错误安抚。增加“说明自己看不到预警”的指令，没有改善这一指标。第二行的观察值虽然更高，论文报告该差异未达到统计显著性，不能据此断言这条指令必然有害。</p>
+<p>这也不意味着提示词没有作用。论文还发现，在无预警对照中，“真实数据加普通提示词”的条件仍有 87.5% 的回答引发某种警觉，生产提示词条件下则为 0%。数据接入解决了缺少预警事实的问题，提示设计仍影响如何表达风险。</p>
+<p>表中的零次错误只适用于这些测试案例，不能解释为上线后绝不会出错。</p>
+<h3 id="预算耗尽时，要有完整的退路"><a href="#预算耗尽时，要有完整的退路" class="headerlink" title="预算耗尽时，要有完整的退路"></a>预算耗尽时，要有完整的退路</h3><p>作者还遇到过 token 预算在复杂问题上不足的情况。日常问题能顺利完成，需要详细处理的请求反而可能被截断。</p>
+<p>系统应提前规定预算用尽后的行为。例如，天气助手可以保留已确认的官方预警和必要行动信息，明确哪些内容没有完成。具体退路取决于产品，但不能等执行中断后再临时决定。</p>
+<h3 id="检查器也可能把结论带偏"><a href="#检查器也可能把结论带偏" class="headerlink" title="检查器也可能把结论带偏"></a>检查器也可能把结论带偏</h3><p>作者最初使用正则匹配识别错误安抚，结果漏掉了 57 个真实案例中的 53 个，甚至给出了相反方向的结论。最终，他人工标注了全部 342 条有预警案例回答。</p>
+<p>这里的自动检查器是规则脚本，并非另一个智能体。经验同样适用于模型审查：接上检查器之后，还需要用人工样本验证它是否真的能发现目标问题。</p>
+<p>论文也披露了人工标注由一名评审者完成等方法细节。因此，这些数字适合用于理解该实验中的失败方式，不宜直接外推为所有天气助手的错误率。</p>
+<h2 id="从第一天就写进程序的五条约束"><a href="#从第一天就写进程序的五条约束" class="headerlink" title="从第一天就写进程序的五条约束"></a>从第一天就写进程序的五条约束</h2><p>作者建议把以下约束放在智能体外部，由程序执行。</p>
+<ol>
+<li>验证每次交接，检查格式、必填字段、数据时效和业务含义。天气记录格式正确，也可能早已过期。</li>
+<li>限制任务转交次数。工作在智能体之间反复来回时，达到上限就停止，按预定方式交给人处理。</li>
+<li>按整个请求记预算，集中跟踪消耗，并提前定义超限后的回复。只给每个智能体单独设限，仍可能让一次请求累积出很高成本。</li>
+<li>记录智能体之间的消息，保留任务、结果和交接关系，便于逐步回放，查清错误最早出现在哪里。</li>
+<li>用真实案例评估，既检查最终回答，也抽查自动评分。复杂案例、错误数据和预算不足都应进入评估集。</li>
+</ol>
+<p>成本也需要单独看。作者的晚餐推荐智能体一直有步数限制，没有失控循环，最后仍因 API 费用难以支撑而下线。执行有上限，只说明费用受到约束，并不说明产品负担得起。</p>
+<h2 id="选择时，先写清分工和停止条件"><a href="#选择时，先写清分工和停止条件" class="headerlink" title="选择时，先写清分工和停止条件"></a>选择时，先写清分工和停止条件</h2><p>可以按下面的顺序判断：</p>
+<ul>
+<li>一个智能体配工具已经够用，就先保留这个方案。</li>
+<li>步骤能够事先列成固定清单，优先考虑流水线。</li>
+<li>专业分工明确，但具体子任务随请求变化，可以考虑调度者。</li>
+<li>下一步依赖调查中的新发现，可以考虑黑板，并明确触发规则和停止条件。</li>
+</ul>
+<p>原文还有一个<a target="_blank" rel="noopener" href="https://kadhar.dev/blog/multi-agent-systems-from-scratch">交互演示</a>，可以切换三种模式，注入过期天气数据或来回转交，再比较启用约束前后的行为。它是预设脚本演示，不会实时调用模型，适合观察执行结构，不能用来测量真实模型效果或费用。</p>
+<p>动手前，可以先为每个参与者写下：它负责什么、接收哪些信息、交付什么结果、失败后由谁处理。如果这些问题仍然含糊，增加智能体只会让排查更费力。</p>
+<h2 id="来源"><a href="#来源" class="headerlink" title="来源"></a>来源</h2><ul>
+<li>Kadharmoideen Fadurudeen：<a target="_blank" rel="noopener" href="https://kadhar.dev/blog/multi-agent-systems-from-scratch">Building a Multi-Agent System: 3 Patterns, Explained Simply</a>。本文按主题重组并作中文解释，晚餐推荐和 Stormwise 经历均来自原作者。</li>
+<li><a target="_blank" rel="noopener" href="https://arxiv.org/abs/2611.05290">False Reassurance in LLM Severe-Weather Guidance: A Replayable Evaluation Against Real NWS Alerts</a>。Stormwise 的实验范围、比例及提示词作用的补充说明见论文摘要。</li>
+</ul>
+
+    </div>
+
+    
+    
+    
+
+    <footer class="post-footer">
+          <div class="post-tags">
+              <a href="/tags/AI-Agent/" rel="tag"># AI Agent</a>
+              <a href="/tags/%E5%A4%9A%E6%99%BA%E8%83%BD%E4%BD%93%E7%B3%BB%E7%BB%9F/" rel="tag"># 多智能体系统</a>
+              <a href="/tags/%E5%B7%A5%E4%BD%9C%E6%B5%81/" rel="tag"># 工作流</a>
+              <a href="/tags/%E7%B3%BB%E7%BB%9F%E6%9E%B6%E6%9E%84/" rel="tag"># 系统架构</a>
+              <a href="/tags/%E8%AF%84%E4%BC%B0/" rel="tag"># 评估</a>
+          </div>
+
+        
+
+          <div class="post-nav">
+            <div class="post-nav-item">
+                <a href="/2026/11/18/Claude%20Code%20%E5%9B%A2%E9%98%9F%E5%A6%82%E4%BD%95%E5%81%9A%E4%BB%A3%E7%A0%81%E5%AE%A1%E6%9F%A5%EF%BC%9A%E6%8C%81%E7%BB%AD%E9%AA%8C%E8%AF%81%E3%80%81%E9%A3%8E%E9%99%A9%E5%88%86%E7%BA%A7%E4%B8%8E%E5%BF%AB%E9%80%9F%E5%9B%9E%E6%BB%9A/" rel="prev" title="Claude Code 团队如何做代码审查：持续验证、风险分级与快速回滚">
+                  <i class="fa fa-angle-left"></i> Claude Code 团队如何做代码审查：持续验证、风险分级与快速回滚
+                </a>
+            </div>
+            <div class="post-nav-item">
+                <a href="/2026/11/23/Lauren%20Tan%20%E6%BC%94%E8%AE%B2%E8%A6%81%E7%82%B9%EF%BC%9A%E8%AE%A9%20AI%20%E4%BB%A3%E7%A0%81%E8%B4%A8%E9%87%8F%E8%B7%9F%E4%B8%8A%E4%BA%A7%E5%87%BA%E9%80%9F%E5%BA%A6/" rel="next" title="Lauren Tan 演讲要点：让 AI 代码质量跟上产出速度">
+                  Lauren Tan 演讲要点：让 AI 代码质量跟上产出速度 <i class="fa fa-angle-right"></i>
+                </a>
+            </div>
+          </div>
+    </footer>
+  </article>
+</div>
+
+
+
+
+
+
+</div>
+  </main>
+
+  <footer class="footer">
+    <div class="footer-inner">
+
+  <div class="copyright">
+    &copy; 2022 – 
+    <span itemprop="copyrightYear">2026</span>
+    <span class="with-love">
+      <i class="fa fa-user"></i>
+    </span>
+    <span class="author" itemprop="copyrightHolder">true</span>
+  </div>
+  <div class="powered-by">由 <a href="https://hexo.io/" rel="noopener" target="_blank">Hexo</a> & <a href="https://theme-next.js.org/muse/" rel="noopener" target="_blank">NexT.Muse</a> 强力驱动
+  </div>
+
+    </div>
+  </footer>
+
+  
+  <div class="toggle sidebar-toggle" role="button">
+    <span class="toggle-line"></span>
+    <span class="toggle-line"></span>
+    <span class="toggle-line"></span>
+  </div>
+  <div class="sidebar-dimmer"></div>
+  <div class="back-to-top" role="button" aria-label="返回顶部">
+    <i class="fa fa-arrow-up fa-lg"></i>
+    <span>0%</span>
+  </div>
+
+<noscript>
+  <div class="noscript-warning">Theme NexT works best with JavaScript enabled</div>
+</noscript>
+
+</body>
+</html>

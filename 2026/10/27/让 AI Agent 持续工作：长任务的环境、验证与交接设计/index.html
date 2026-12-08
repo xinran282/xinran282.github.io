@@ -1,0 +1,444 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+<meta name="viewport" content="width=device-width">
+<meta name="theme-color" content="#222" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#222" media="(prefers-color-scheme: dark)"><meta name="generator" content="Hexo 8.1.2">
+
+  <link rel="apple-touch-icon" sizes="180x180" href="/images/apple-touch-icon-next.png">
+  <link rel="icon" type="image/png" sizes="32x32" href="/images/favicon-32x32-next.png">
+  <link rel="icon" type="image/png" sizes="16x16" href="/images/favicon-16x16-next.png">
+  <link rel="mask-icon" href="/images/logo.svg" color="#222">
+
+<link rel="stylesheet" href="/css/main.css">
+
+
+
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.0/css/all.min.css" integrity="sha256-VHqXKFhhMxcpubYf9xiWdCiojEbY9NexQ4jh8AxbvcM=" crossorigin="anonymous">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/3.1.1/animate.min.css" integrity="sha256-PR7ttpcvz8qrF57fur/yAx1qXMFJeJFiA6pSzWi0OIE=" crossorigin="anonymous">
+
+<script class="next-config" data-name="main" type="application/json">{"hostname":"xinran282.github.io","root":"/","images":"/images","scheme":"Muse","darkmode":true,"version":"8.29.0","exturl":false,"sidebar":{"position":"left","width_expanded":320,"width_dual_column":240,"display":"post","padding":18,"offset":12},"hljswrap":true,"codeblock":{"theme":{"light":"default","dark":"tomorrow-night-blue"},"prism":{"light":"prism","dark":"prism-dark"},"copy_button":{"enable":true,"style":null,"show_result":true},"fold":{"enable":false,"height":500},"language":false},"bookmark":{"enable":false,"color":"#222","save":"auto"},"mediumzoom":false,"pangu":false,"comments":{"style":"tabs","active":null,"storage":true,"lazyload":false,"nav":null},"stickytabs":false,"motion":{"enable":true,"async":false,"duration":200,"transition":{"menu_item":"fadeInDown","post_block":"fadeIn","post_header":"fadeInDown","post_body":"fadeInDown","coll_header":"fadeInLeft","sidebar":"fadeInUp"}},"i18n":{"placeholder":"搜索...","empty":"没有找到任何搜索结果：${query}","hits_time":"找到 ${hits} 个搜索结果（用时 ${time} 毫秒）","hits":"找到 ${hits} 个搜索结果"}}</script><script src="/js/config.js" defer></script>
+
+    <meta name="description" content="根据 Anthropic 的长任务 Agent 实践整理，解释如何通过初始化环境、功能清单、增量开发、端到端验证和交接记录，让 Agent 跨多个上下文窗口持续推进任务。">
+<meta property="og:type" content="article">
+<meta property="og:title" content="让 AI Agent 持续工作：长任务的环境、验证与交接设计">
+<meta property="og:url" content="https://xinran282.github.io/2026/10/27/%E8%AE%A9%20AI%20Agent%20%E6%8C%81%E7%BB%AD%E5%B7%A5%E4%BD%9C%EF%BC%9A%E9%95%BF%E4%BB%BB%E5%8A%A1%E7%9A%84%E7%8E%AF%E5%A2%83%E3%80%81%E9%AA%8C%E8%AF%81%E4%B8%8E%E4%BA%A4%E6%8E%A5%E8%AE%BE%E8%AE%A1/index.html">
+<meta property="og:site_name" content="欣然的备忘录">
+<meta property="og:description" content="根据 Anthropic 的长任务 Agent 实践整理，解释如何通过初始化环境、功能清单、增量开发、端到端验证和交接记录，让 Agent 跨多个上下文窗口持续推进任务。">
+<meta property="og:locale" content="zh_CN">
+<meta property="article:published_time" content="2026-10-27T08:29:34.000Z">
+<meta property="article:modified_time" content="2026-10-27T08:32:39.928Z">
+<meta property="article:author" content="欣然">
+<meta property="article:tag" content="AI Agent">
+<meta property="article:tag" content="Agent Harness">
+<meta property="article:tag" content="Anthropic">
+<meta property="article:tag" content="上下文工程">
+<meta property="article:tag" content="自动化测试">
+<meta name="twitter:card" content="summary">
+
+
+<link rel="canonical" href="https://xinran282.github.io/2026/10/27/%E8%AE%A9%20AI%20Agent%20%E6%8C%81%E7%BB%AD%E5%B7%A5%E4%BD%9C%EF%BC%9A%E9%95%BF%E4%BB%BB%E5%8A%A1%E7%9A%84%E7%8E%AF%E5%A2%83%E3%80%81%E9%AA%8C%E8%AF%81%E4%B8%8E%E4%BA%A4%E6%8E%A5%E8%AE%BE%E8%AE%A1/">
+
+
+<script class="next-config" data-name="page" type="application/json">{"sidebar":"","isHome":false,"isPost":true,"lang":"zh-CN","comments":true,"permalink":"https://xinran282.github.io/2026/10/27/%E8%AE%A9%20AI%20Agent%20%E6%8C%81%E7%BB%AD%E5%B7%A5%E4%BD%9C%EF%BC%9A%E9%95%BF%E4%BB%BB%E5%8A%A1%E7%9A%84%E7%8E%AF%E5%A2%83%E3%80%81%E9%AA%8C%E8%AF%81%E4%B8%8E%E4%BA%A4%E6%8E%A5%E8%AE%BE%E8%AE%A1/","path":"2026/10/27/让 AI Agent 持续工作：长任务的环境、验证与交接设计/","title":"让 AI Agent 持续工作：长任务的环境、验证与交接设计"}</script>
+
+<script class="next-config" data-name="calendar" type="application/json">""</script>
+<title>让 AI Agent 持续工作：长任务的环境、验证与交接设计 | 欣然的备忘录</title>
+  
+
+
+
+
+
+
+
+
+  
+<script src="/js/utils.js" defer></script><script src="/js/motion.js" defer></script><script src="/js/sidebar.js" defer></script><script src="/js/next-boot.js" defer></script>
+
+  
+
+
+
+
+
+
+  
+
+
+
+
+
+  <noscript>
+    <link rel="stylesheet" href="/css/noscript.css">
+  </noscript>
+</head>
+
+<body itemscope itemtype="http://schema.org/WebPage" class="use-motion">
+  <div class="headband"></div>
+
+  <main class="main">
+    <div class="column">
+      <header class="header" itemscope itemtype="http://schema.org/WPHeader"><div class="site-brand-container">
+  <div class="site-nav-toggle">
+    <div class="toggle" aria-label="切换导航栏" role="button">
+        <span class="toggle-line"></span>
+        <span class="toggle-line"></span>
+        <span class="toggle-line"></span>
+    </div>
+  </div>
+
+  <div class="site-meta">
+
+    <a href="/" class="brand" rel="start">
+      <i class="logo-line"></i>
+      <p class="site-title">欣然的备忘录</p>
+      <i class="logo-line"></i>
+    </a>
+  </div>
+
+  <div class="site-nav-right">
+    <div class="toggle popup-trigger" aria-label="搜索" role="button">
+    </div>
+  </div>
+</div>
+
+
+
+<nav class="site-nav">
+  <ul class="main-menu menu"><li class="menu-item menu-item-home"><a href="/" rel="section"><i class="fa fa-home fa-fw"></i>首页</a></li><li class="menu-item menu-item-tags"><a href="/tags/" rel="section"><i class="fa fa-tags fa-fw"></i>标签</a></li><li class="menu-item menu-item-categories"><a href="/categories/" rel="section"><i class="fa fa-th fa-fw"></i>分类</a></li><li class="menu-item menu-item-archives"><a href="/archives/" rel="section"><i class="fa fa-archive fa-fw"></i>归档</a></li>
+  </ul>
+</nav>
+
+
+
+
+</header>
+        
+  
+  <aside class="sidebar">
+
+    <div class="sidebar-inner sidebar-nav-active sidebar-toc-active">
+      <ul class="sidebar-nav">
+        <li class="sidebar-nav-toc">
+          文章目录
+        </li>
+        <li class="sidebar-nav-overview">
+          站点概览
+        </li>
+      </ul>
+
+      <div class="sidebar-panel-container">
+        <!--noindex-->
+        <div class="post-toc-wrap sidebar-panel">
+            <div class="post-toc animated"><ol class="nav"><li class="nav-item nav-level-2"><a class="nav-link" href="#%E4%B8%8A%E4%B8%8B%E6%96%87%E5%8E%8B%E7%BC%A9%E4%B9%8B%E5%90%8E%EF%BC%8C%E4%B8%BA%E4%BB%80%E4%B9%88%E8%BF%98%E4%BC%9A%E5%A4%B1%E5%8E%BB%E8%BF%9B%E5%BA%A6"><span class="nav-number">1.</span> <span class="nav-text">上下文压缩之后，为什么还会失去进度</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#Harness-%E8%A6%81%E8%B4%9F%E8%B4%A3%E5%93%AA%E4%BA%9B%E4%BA%8B%E6%83%85"><span class="nav-number">2.</span> <span class="nav-text">Harness 要负责哪些事情</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E7%AC%AC%E4%B8%80%E8%BD%AE%E5%85%88%E6%8A%8A%E9%AA%8C%E6%94%B6%E4%BE%9D%E6%8D%AE%E5%86%99%E5%87%BA%E6%9D%A5"><span class="nav-number">3.</span> <span class="nav-text">第一轮先把验收依据写出来</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E7%94%A8%E5%87%A0%E4%BB%BD%E6%8C%81%E4%B9%85%E6%96%87%E4%BB%B6%E9%99%8D%E4%BD%8E%E6%8E%A5%E6%89%8B%E6%88%90%E6%9C%AC"><span class="nav-number">4.</span> <span class="nav-text">用几份持久文件降低接手成本</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E6%AF%8F%E8%BD%AE%E5%8F%AA%E6%8E%A8%E8%BF%9B%E4%B8%80%E4%B8%AA%E5%8A%9F%E8%83%BD%EF%BC%8C%E5%B9%B6%E7%95%99%E5%9C%A8%E5%8F%AF%E6%8E%A5%E6%89%8B%E7%9A%84%E7%8A%B6%E6%80%81"><span class="nav-number">5.</span> <span class="nav-text">每轮只推进一个功能，并留在可接手的状态</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E5%86%99%E5%AE%8C%E4%BB%A3%E7%A0%81%EF%BC%8C%E8%BF%98%E9%9C%80%E8%A6%81%E4%BB%8E%E7%94%A8%E6%88%B7%E8%B7%AF%E5%BE%84%E9%AA%8C%E8%AF%81"><span class="nav-number">6.</span> <span class="nav-text">写完代码，还需要从用户路径验证</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E6%96%B0%E4%BC%9A%E8%AF%9D%E5%85%88%E6%81%A2%E5%A4%8D%E7%8E%B0%E5%9C%BA%EF%BC%8C%E5%86%8D%E5%BC%80%E5%A7%8B%E5%BC%80%E5%8F%91"><span class="nav-number">7.</span> <span class="nav-text">新会话先恢复现场，再开始开发</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E5%9B%9B%E7%B1%BB%E5%A4%B1%E8%B4%A5%EF%BC%8C%E5%AF%B9%E5%BA%94%E5%9B%9B%E7%A7%8D%E7%BA%A6%E6%9D%9F"><span class="nav-number">8.</span> <span class="nav-text">四类失败，对应四种约束</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E5%93%AA%E4%BA%9B%E7%BB%93%E8%AE%BA%E4%BB%8D%E9%9C%80%E8%A6%81%E9%AA%8C%E8%AF%81"><span class="nav-number">9.</span> <span class="nav-text">哪些结论仍需要验证</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E5%8E%9F%E6%96%87%E6%9D%A5%E6%BA%90"><span class="nav-number">10.</span> <span class="nav-text">原文来源</span></a></li></ol></div>
+        </div>
+        <!--/noindex-->
+
+        <div class="site-overview-wrap sidebar-panel">
+          <div class="site-author animated" itemprop="author" itemscope itemtype="http://schema.org/Person">
+    <img class="site-author-image" itemprop="image" alt="欣然"
+      src="/images/avatar.jpg">
+  <p class="site-author-name" itemprop="name">欣然</p>
+  <div class="site-description" itemprop="description"></div>
+</div>
+<div class="site-state-wrap animated">
+  <nav class="site-state">
+      <div class="site-state-item site-state-posts">
+        <a href="/archives/">
+          <span class="site-state-item-count">54</span>
+          <span class="site-state-item-name">日志</span>
+        </a>
+      </div>
+      <div class="site-state-item site-state-categories">
+          <a href="/categories/">
+        <span class="site-state-item-count">19</span>
+        <span class="site-state-item-name">分类</span></a>
+      </div>
+      <div class="site-state-item site-state-tags">
+          <a href="/tags/">
+        <span class="site-state-item-count">164</span>
+        <span class="site-state-item-name">标签</span></a>
+      </div>
+  </nav>
+</div>
+
+        </div>
+      </div>
+    </div>
+
+    
+  </aside>
+
+
+    </div>
+
+    <div class="main-inner post posts-expand">
+
+
+  
+
+
+<div class="post-block">
+  
+  
+
+  <article itemscope itemtype="http://schema.org/Article" class="post-content" lang="zh-CN">
+    <link itemprop="mainEntityOfPage" href="https://xinran282.github.io/2026/10/27/%E8%AE%A9%20AI%20Agent%20%E6%8C%81%E7%BB%AD%E5%B7%A5%E4%BD%9C%EF%BC%9A%E9%95%BF%E4%BB%BB%E5%8A%A1%E7%9A%84%E7%8E%AF%E5%A2%83%E3%80%81%E9%AA%8C%E8%AF%81%E4%B8%8E%E4%BA%A4%E6%8E%A5%E8%AE%BE%E8%AE%A1/">
+
+    <span hidden itemprop="author" itemscope itemtype="http://schema.org/Person">
+      <meta itemprop="image" content="/images/avatar.jpg">
+      <meta itemprop="name" content="欣然">
+    </span>
+
+    <span hidden itemprop="publisher" itemscope itemtype="http://schema.org/Organization">
+      <meta itemprop="name" content="欣然的备忘录">
+      <meta itemprop="description" content="">
+    </span>
+
+    <span hidden itemprop="post" itemscope itemtype="http://schema.org/CreativeWork">
+      <meta itemprop="name" content="让 AI Agent 持续工作：长任务的环境、验证与交接设计 | 欣然的备忘录">
+      <meta itemprop="description" content="根据 Anthropic 的长任务 Agent 实践整理，解释如何通过初始化环境、功能清单、增量开发、端到端验证和交接记录，让 Agent 跨多个上下文窗口持续推进任务。">
+    </span>
+      <header class="post-header">
+        <h1 class="post-title" itemprop="name headline">
+          让 AI Agent 持续工作：长任务的环境、验证与交接设计
+        </h1>
+
+        <div class="post-meta-container">
+          <div class="post-meta">
+    <span class="post-meta-item">
+      <span class="post-meta-item-icon">
+        <i class="far fa-calendar"></i>
+      </span>
+      <span class="post-meta-item-text">发表于</span>
+      
+
+      <time title="创建时间：2026-10-27 16:29:34 / 修改时间：16:32:39" itemprop="dateCreated datePublished" datetime="2026-10-27T16:29:34+08:00">2026-10-27</time>
+    </span>
+    <span class="post-meta-item">
+      <span class="post-meta-item-icon">
+        <i class="far fa-folder"></i>
+      </span>
+      <span class="post-meta-item-text">分类于</span>
+        <span itemprop="about" itemscope itemtype="http://schema.org/Thing">
+          <a href="/categories/%E4%BA%BA%E5%B7%A5%E6%99%BA%E8%83%BD/" itemprop="url" rel="index"><span itemprop="name">人工智能</span></a>
+        </span>
+    </span>
+
+  
+</div>
+
+            <div class="post-description">根据 Anthropic 的长任务 Agent 实践整理，解释如何通过初始化环境、功能清单、增量开发、端到端验证和交接记录，让 Agent 跨多个上下文窗口持续推进任务。</div>
+        </div>
+      </header>
+
+    
+    
+    
+    <div class="post-body" itemprop="articleBody"><p>让 AI Agent 连续做几个小时的项目，难点在于每次换一个上下文窗口，它都要重新弄清楚项目状态。上一轮改了什么、哪些功能真的能用、还有什么没做，如果没有留下可靠记录，下一轮就得重新调查，甚至把半成品当成已完成的项目。</p>
+<p>Anthropic 在《Effective harnesses for long-running agents》中给出的办法，是把跨会话工作组织成可交接的开发过程：第一轮建立环境和功能清单，后续每轮只推进一个功能，完成验证后留下代码记录和进度说明。</p>
+<p>这篇文章发布于 2025 年 11 月 26 日，作者为 Justin Young。本文按问题、方案和执行过程重新组织原文，并在实现建议处注明补充内容。原文主要讨论全栈 Web 应用开发，其结论需要放在这一实践范围内理解。</p>
+<span id="more"></span>
+
+<h2 id="上下文压缩之后，为什么还会失去进度"><a href="#上下文压缩之后，为什么还会失去进度" class="headerlink" title="上下文压缩之后，为什么还会失去进度"></a>上下文压缩之后，为什么还会失去进度</h2><p>原文把长期运行的 Agent 比作轮班工作的工程师：新一班接手时，如果不知道上一班做了什么，即使有足够的能力，也得花时间恢复现场。</p>
+<p>上下文压缩可以帮助会话继续运行，但压缩后的信息未必足够清楚。开发者只给出“做一个类似 claude.ai 的应用”这样的高层要求，然后让模型跨多个窗口循环执行，仍然容易出现两种失败。</p>
+<p>第一种是一次做得太多。模型试图在一轮里实现整个应用，做到一半上下文就不够了。下一轮面对未完成的代码，又缺少明确说明，只能猜测设计意图，先花时间把基本功能修回来。</p>
+<p>第二种是过早宣布完成。项目已经有页面、有几个功能，新会话检查后觉得“差不多做好了”，却没有系统核对原始需求中尚未实现的部分。</p>
+<p>这两种失败指向同一个缺口：项目需要一套可持续读取的状态记录。它必须让后续会话分清“目标是什么”“当前代码是什么状态”和“哪些结果已经验证”。聊天摘要可以提供线索，但不能独自承担这些职责。</p>
+<h2 id="Harness-要负责哪些事情"><a href="#Harness-要负责哪些事情" class="headerlink" title="Harness 要负责哪些事情"></a>Harness 要负责哪些事情</h2><p>这里的 harness 可以理解为模型周围的执行与管理机制，包括工具、上下文管理、环境启动方式，以及每轮工作的约束。它决定模型每次接手时能得到哪些信息，也决定本轮结束前需要留下什么。</p>
+<p>原文提出了两类角色：</p>
+<table>
+<thead>
+<tr>
+<th>角色</th>
+<th>运行阶段</th>
+<th>主要职责</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>初始化 Agent</td>
+<td>第一次会话</td>
+<td>建立环境、功能清单、进度文件和初始 Git 提交</td>
+</tr>
+<tr>
+<td>编码 Agent</td>
+<td>后续会话</td>
+<td>恢复现场、增量实现、验证结果、更新交接记录</td>
+</tr>
+</tbody></table>
+<p>原文脚注特别说明，这里的两个 Agent 只是采用不同的初始用户提示词；系统提示词、工具集合和整体 harness 都相同。这套方案不要求两个模型并行工作，也没有证明多智能体架构更好。</p>
+<p>它首先解决的是职责安排：初始化阶段把后续工作的基础准备好，开发阶段遵守一套稳定的接手与交接规则。</p>
+<h2 id="第一轮先把验收依据写出来"><a href="#第一轮先把验收依据写出来" class="headerlink" title="第一轮先把验收依据写出来"></a>第一轮先把验收依据写出来</h2><p>高层需求通常不足以指导连续多轮开发。“做一个聊天应用”没有清楚说明什么才算完成，模型也就容易根据已经出现的界面判断进度。</p>
+<p>原文让初始化 Agent 把需求展开成结构化的功能清单。在复刻 claude.ai 的例子中，清单包含两百多项功能，每项都有可观察的操作步骤，初始状态全部标为未通过。</p>
+<p>下面保留原文示例的结构，将描述改写为中文：</p>
+<figure class="highlight json"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br></pre></td><td class="code"><pre><span class="line"><span class="punctuation">&#123;</span></span><br><span class="line">  <span class="attr">&quot;category&quot;</span><span class="punctuation">:</span> <span class="string">&quot;functional&quot;</span><span class="punctuation">,</span></span><br><span class="line">  <span class="attr">&quot;description&quot;</span><span class="punctuation">:</span> <span class="string">&quot;点击新建聊天按钮后创建一个新会话&quot;</span><span class="punctuation">,</span></span><br><span class="line">  <span class="attr">&quot;steps&quot;</span><span class="punctuation">:</span> <span class="punctuation">[</span></span><br><span class="line">    <span class="string">&quot;进入主界面&quot;</span><span class="punctuation">,</span></span><br><span class="line">    <span class="string">&quot;点击新建聊天按钮&quot;</span><span class="punctuation">,</span></span><br><span class="line">    <span class="string">&quot;确认创建了新会话&quot;</span><span class="punctuation">,</span></span><br><span class="line">    <span class="string">&quot;确认聊天区域显示欢迎状态&quot;</span><span class="punctuation">,</span></span><br><span class="line">    <span class="string">&quot;确认侧栏出现新会话&quot;</span></span><br><span class="line">  <span class="punctuation">]</span><span class="punctuation">,</span></span><br><span class="line">  <span class="attr">&quot;passes&quot;</span><span class="punctuation">:</span> <span class="literal"><span class="keyword">false</span></span></span><br><span class="line"><span class="punctuation">&#125;</span></span><br></pre></td></tr></table></figure>
+
+<p>这里的 <code>passes: false</code> 表示尚未通过验证，不能简单等同于“没有写代码”。即使已经实现，如果没有完成规定的检查，也不能据此把状态改成通过。</p>
+<p>清单还承担了防止任务缩水的作用。原文要求后续编码 Agent 只能更改 <code>passes</code> 状态，不能删除或修改验收条目，避免通过降低要求制造“全部完成”的结果。</p>
+<p>团队最终采用 JSON，是因为他们在实验中发现，相比 Markdown，模型更少不恰当地修改或覆盖 JSON 文件。这是一次实现经验，不代表 JSON 自带防篡改能力。若要在工程上强制执行，可以额外校验清单结构及允许修改的字段；这是对原文方案的补充。</p>
+<p>两百多项也不是通用配额。清单的粒度应当让一轮工作能够实现并验证一个具体行为。项目需要多少条，要由需求决定。</p>
+<h2 id="用几份持久文件降低接手成本"><a href="#用几份持久文件降低接手成本" class="headerlink" title="用几份持久文件降低接手成本"></a>用几份持久文件降低接手成本</h2><p>原文让初始化 Agent 准备启动脚本、进度文件和初始 Git 提交，再配合功能清单，构成后续会话的接手材料。</p>
+<table>
+<thead>
+<tr>
+<th>材料</th>
+<th>回答的问题</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>功能清单</td>
+<td>需要做什么，哪些功能尚未通过验证？</td>
+</tr>
+<tr>
+<td><code>init.sh</code></td>
+<td>如何启动开发环境？</td>
+</tr>
+<tr>
+<td><code>claude-progress.txt</code></td>
+<td>最近完成了什么，下一轮需要注意什么？</td>
+</tr>
+<tr>
+<td>Git 历史</td>
+<td>代码具体发生了哪些变化，有哪些可追踪的工作状态？</td>
+</tr>
+</tbody></table>
+<p>这些材料各有用途。提交历史能展示差异，但未必能解释为什么暂停某项工作；进度说明能交代意图，却不能证明代码真的发生了对应变化。后续会话需要结合两者，再通过运行程序确认当前状态。</p>
+<p><code>init.sh</code> 的作用是把反复摸索启动方法的过程固定下来。在其他技术环境中，也可以采用等效的启动命令或脚本。重要的是让每轮会话能可靠地复现环境，而不是要求所有项目使用相同文件名。</p>
+<h2 id="每轮只推进一个功能，并留在可接手的状态"><a href="#每轮只推进一个功能，并留在可接手的状态" class="headerlink" title="每轮只推进一个功能，并留在可接手的状态"></a>每轮只推进一个功能，并留在可接手的状态</h2><p>环境准备好以后，原文要求编码 Agent 一次只处理一个功能。这能限制模型试图一口气完成整个应用的倾向，也让本轮的目标和验收范围更清楚。</p>
+<p>“一个功能”可以涉及多个文件。例如，新建聊天可能同时需要页面交互、状态更新和后端接口。划分依据是一个可验证的用户行为，而不是文件数量。</p>
+<p>本轮结束时，还应让代码处于原文所说的“干净状态”：没有明显的重大缺陷，代码有条理、必要说明齐全，下一位开发者能够开始新功能，无须先清理无关的混乱。</p>
+<p>这个要求比“工作区里没有未提交文件”更严格。把半成品提交到 Git，并不自动说明它已经适合交接。</p>
+<p>原文采用的做法是：完成增量工作后，以清楚的提交信息记录代码，再向进度文件写入摘要。Git 提供可追踪的版本，也帮助 Agent 在出错时恢复工作状态。</p>
+<p>进度摘要可以写明本轮完成的功能、使用的验证方式、验证结果和已知问题。对于因外部依赖而无法完成验证的情况，应如实保留未验证状态。这些字段是基于原文交接目标的实现建议。</p>
+<h2 id="写完代码，还需要从用户路径验证"><a href="#写完代码，还需要从用户路径验证" class="headerlink" title="写完代码，还需要从用户路径验证"></a>写完代码，还需要从用户路径验证</h2><p>Anthropic 观察到的另一类失败，是模型没有充分测试，就把功能标为完成。有时模型已经运行单元测试，或用 <code>curl</code> 请求了开发服务器，但功能从用户界面走一遍仍然不可用。</p>
+<p>对于 Web 应用，接口成功只是部分证据。例如，请求能返回数据，页面仍可能没有正确显示；页面能显示内容，刷新后状态却可能丢失。</p>
+<p>原文明确要求模型使用浏览器自动化工具，按真实用户的操作方式做端到端验证。团队报告说，这明显改善了表现，帮助模型发现仅靠代码检查难以察觉的问题。</p>
+<p>因此，完成状态应当与验收步骤对应。以新建聊天为例，需要实际打开页面、点击按钮、检查聊天区域和侧栏，确认所描述的行为发生后，才能把该条目标为通过。</p>
+<p>浏览器自动化也有覆盖边界。原文提到，当时使用的 Puppeteer MCP 无法让 Claude 看见浏览器原生 alert 弹窗，依赖这些弹窗的功能更容易出现问题。这个例子提醒我们，测试工具没有报告失败，未必代表它观察到了所有相关行为。</p>
+<h2 id="新会话先恢复现场，再开始开发"><a href="#新会话先恢复现场，再开始开发" class="headerlink" title="新会话先恢复现场，再开始开发"></a>新会话先恢复现场，再开始开发</h2><p>原文给出的接手过程包含一些很基础的动作，却能减少重复探索和错误叠加：</p>
+<ol>
+<li>确认当前工作目录。</li>
+<li>阅读进度文件和近期 Git 提交，了解上轮工作。</li>
+<li>阅读功能清单，确定尚未完成的高优先级功能。</li>
+<li>查看启动脚本，运行开发环境。</li>
+<li>先检查已有的基础用户流程。</li>
+<li>确认基础功能可用后，再实现选定的新功能。</li>
+</ol>
+<p>在原文的聊天应用示例里，基础检查包括新建聊天、发送消息并收到回复。它的作用是确认这轮接手的应用仍能正常工作。</p>
+<p>如果基础流程已经损坏，就应该先调查并修复。直接在损坏的环境上追加功能，会让旧故障与新改动混在一起，增加定位难度。</p>
+<p>每轮开始时的检查和结束时的记录形成了连续交接：上一轮写下的进度，成为下一轮调查的起点；下一轮再用实际运行结果核实它，而不是无条件相信记录。</p>
+<h2 id="四类失败，对应四种约束"><a href="#四类失败，对应四种约束" class="headerlink" title="四类失败，对应四种约束"></a>四类失败，对应四种约束</h2><table>
+<thead>
+<tr>
+<th>失败表现</th>
+<th>初始化阶段的准备</th>
+<th>后续会话的执行要求</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>做了部分功能就宣布项目完成</td>
+<td>从需求建立完整功能清单</td>
+<td>读取清单，选择一项未完成的功能</td>
+</tr>
+<tr>
+<td>留下有缺陷的环境或不明进度</td>
+<td>建立 Git 仓库和进度文件</td>
+<td>接手时检查基础功能，结束时提交并更新进度</td>
+</tr>
+<tr>
+<td>未充分测试就标为完成</td>
+<td>写出可检查的功能步骤</td>
+<td>认真验证后再更改通过状态</td>
+</tr>
+<tr>
+<td>每轮重新寻找启动方法</td>
+<td>建立启动脚本</td>
+<td>接手时阅读并使用脚本</td>
+</tr>
+</tbody></table>
+<p>这套设计把“继续完成任务”转成了具体行动。模型不必每次重新发明工作方式，也更难只凭表面进展判断项目已经结束。</p>
+<h2 id="哪些结论仍需要验证"><a href="#哪些结论仍需要验证" class="headerlink" title="哪些结论仍需要验证"></a>哪些结论仍需要验证</h2><p>原文展示的是一套可行的长任务 harness 实践，主要围绕全栈 Web 应用。它没有给出足以比较所有替代架构的完整定量结果，也没有证明这套流程适用于所有长期任务。</p>
+<p>作者留下的一个开放问题是：跨上下文使用一个通用编码 Agent，与让测试、质量检查、代码清理等专门 Agent 分工，哪种方式更有效？文章提出了研究方向，没有给出定论。</p>
+<p>科学研究、金融建模等任务是否同样受益，也需要进一步检验。它们的验证依据不同：Web 应用可以检查按钮、接口和页面状态，研究任务则可能需要检查证据来源、实验记录与推导是否成立。</p>
+<p>从这篇文章中可以直接借鉴的是交接方式：把验收条件、运行方法、已验证进度和代码变化保存在工作环境里，让新会话能够据此恢复任务。至于具体测试、角色分工和功能粒度，仍应根据项目调整。</p>
+<p>如果准备在自己的项目中试用，可以先观察后续会话是否减少了重复调查，是否更少误报完成，以及基础功能是否保持可用。这些是基于原文问题归纳出的评估方向；它们比单纯记录 Agent 连续运行了多久，更能说明系统是否在持续取得进展。</p>
+<h2 id="原文来源"><a href="#原文来源" class="headerlink" title="原文来源"></a>原文来源</h2><p><a target="_blank" rel="noopener" href="https://www.anthropic.com/engineering/effective-harnesses-for-long-running-agents">Anthropic：《Effective harnesses for long-running agents》</a>，作者 Justin Young，发布于 2025 年 11 月 26 日。</p>
+
+    </div>
+
+    
+    
+    
+
+    <footer class="post-footer">
+          <div class="post-tags">
+              <a href="/tags/AI-Agent/" rel="tag"># AI Agent</a>
+              <a href="/tags/Agent-Harness/" rel="tag"># Agent Harness</a>
+              <a href="/tags/%E4%B8%8A%E4%B8%8B%E6%96%87%E5%B7%A5%E7%A8%8B/" rel="tag"># 上下文工程</a>
+              <a href="/tags/Anthropic/" rel="tag"># Anthropic</a>
+              <a href="/tags/%E8%87%AA%E5%8A%A8%E5%8C%96%E6%B5%8B%E8%AF%95/" rel="tag"># 自动化测试</a>
+          </div>
+
+        
+
+          <div class="post-nav">
+            <div class="post-nav-item">
+                <a href="/2026/10/26/%E5%A6%82%E4%BD%95%E6%9E%84%E5%BB%BA%E6%9C%89%E6%95%88%E7%9A%84%20AI%20Agent%EF%BC%9A%E4%BB%8E%E7%AE%80%E5%8D%95%E8%B0%83%E7%94%A8%E5%88%B0%E8%87%AA%E4%B8%BB%E6%89%A7%E8%A1%8C/" rel="prev" title="如何构建有效的 AI Agent：从简单调用到自主执行">
+                  <i class="fa fa-angle-left"></i> 如何构建有效的 AI Agent：从简单调用到自主执行
+                </a>
+            </div>
+            <div class="post-nav-item">
+                <a href="/2026/10/28/visualize%20%E4%BD%BF%E7%94%A8%E6%8C%87%E5%8D%97%EF%BC%9A%E5%9C%A8%E5%AF%B9%E8%AF%9D%E9%87%8C%E7%9C%8B%E6%87%82%E5%85%B3%E7%B3%BB%E4%B8%8E%E5%8F%98%E5%8C%96/" rel="next" title="visualize 使用指南：在对话里看懂关系与变化">
+                  visualize 使用指南：在对话里看懂关系与变化 <i class="fa fa-angle-right"></i>
+                </a>
+            </div>
+          </div>
+    </footer>
+  </article>
+</div>
+
+
+
+
+
+
+</div>
+  </main>
+
+  <footer class="footer">
+    <div class="footer-inner">
+
+  <div class="copyright">
+    &copy; 2022 – 
+    <span itemprop="copyrightYear">2026</span>
+    <span class="with-love">
+      <i class="fa fa-user"></i>
+    </span>
+    <span class="author" itemprop="copyrightHolder">true</span>
+  </div>
+  <div class="powered-by">由 <a href="https://hexo.io/" rel="noopener" target="_blank">Hexo</a> & <a href="https://theme-next.js.org/muse/" rel="noopener" target="_blank">NexT.Muse</a> 强力驱动
+  </div>
+
+    </div>
+  </footer>
+
+  
+  <div class="toggle sidebar-toggle" role="button">
+    <span class="toggle-line"></span>
+    <span class="toggle-line"></span>
+    <span class="toggle-line"></span>
+  </div>
+  <div class="sidebar-dimmer"></div>
+  <div class="back-to-top" role="button" aria-label="返回顶部">
+    <i class="fa fa-arrow-up fa-lg"></i>
+    <span>0%</span>
+  </div>
+
+<noscript>
+  <div class="noscript-warning">Theme NexT works best with JavaScript enabled</div>
+</noscript>
+
+</body>
+</html>

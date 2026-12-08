@@ -137,18 +137,18 @@
   <nav class="site-state">
       <div class="site-state-item site-state-posts">
         <a href="/archives/">
-          <span class="site-state-item-count">38</span>
+          <span class="site-state-item-count">54</span>
           <span class="site-state-item-name">日志</span>
         </a>
       </div>
       <div class="site-state-item site-state-categories">
           <a href="/categories/">
-        <span class="site-state-item-count">17</span>
+        <span class="site-state-item-count">19</span>
         <span class="site-state-item-name">分类</span></a>
       </div>
       <div class="site-state-item site-state-tags">
           <a href="/tags/">
-        <span class="site-state-item-count">123</span>
+        <span class="site-state-item-count">164</span>
         <span class="site-state-item-name">标签</span></a>
       </div>
   </nav>
@@ -174,7 +174,7 @@
   
 
   <article itemscope itemtype="http://schema.org/Article" class="post-content" lang="">
-    <link itemprop="mainEntityOfPage" href="https://xinran282.github.io/2026/10/26/%E5%A6%82%E4%BD%95%E6%9E%84%E5%BB%BA%E6%9C%89%E6%95%88%E7%9A%84%20AI%20Agent%EF%BC%9A%E4%BB%8E%E7%AE%80%E5%8D%95%E8%B0%83%E7%94%A8%E5%88%B0%E8%87%AA%E4%B8%BB%E6%89%A7%E8%A1%8C/">
+    <link itemprop="mainEntityOfPage" href="https://xinran282.github.io/2026/12/03/%E4%BD%A0%E7%9A%84%E9%9B%84%E5%BF%83%EF%BC%8C%E6%89%8D%E6%98%AF%20AI%20%E6%99%BA%E8%83%BD%E4%BD%93%E7%9A%84%E7%93%B6%E9%A2%88/">
 
     <span hidden itemprop="author" itemscope itemtype="http://schema.org/Person">
       <meta itemprop="image" content="/images/avatar.jpg">
@@ -192,7 +192,7 @@
     </span>
       <header class="post-header">
         <h2 class="post-title" itemprop="name headline">
-          <a href="/2026/10/26/%E5%A6%82%E4%BD%95%E6%9E%84%E5%BB%BA%E6%9C%89%E6%95%88%E7%9A%84%20AI%20Agent%EF%BC%9A%E4%BB%8E%E7%AE%80%E5%8D%95%E8%B0%83%E7%94%A8%E5%88%B0%E8%87%AA%E4%B8%BB%E6%89%A7%E8%A1%8C/" class="post-title-link" itemprop="url">如何构建有效的 AI Agent：从简单调用到自主执行</a>
+          <a href="/2026/12/03/%E4%BD%A0%E7%9A%84%E9%9B%84%E5%BF%83%EF%BC%8C%E6%89%8D%E6%98%AF%20AI%20%E6%99%BA%E8%83%BD%E4%BD%93%E7%9A%84%E7%93%B6%E9%A2%88/" class="post-title-link" itemprop="url">你的雄心，才是 AI 智能体的瓶颈</a>
         </h2>
 
         <div class="post-meta-container">
@@ -204,7 +204,7 @@
       <span class="post-meta-item-text">发表于</span>
       
 
-      <time title="创建时间：2026-10-26 15:34:00 / 修改时间：15:37:06" itemprop="dateCreated datePublished" datetime="2026-10-26T15:34:00+08:00">2026-10-26</time>
+      <time title="创建时间：2026-12-03 11:42:49 / 修改时间：11:50:11" itemprop="dateCreated datePublished" datetime="2026-12-03T11:42:49+08:00">2026-12-03</time>
     </span>
     <span class="post-meta-item">
       <span class="post-meta-item-icon">
@@ -213,6 +213,10 @@
       <span class="post-meta-item-text">分类于</span>
         <span itemprop="about" itemscope itemtype="http://schema.org/Thing">
           <a href="/categories/%E4%BA%BA%E5%B7%A5%E6%99%BA%E8%83%BD/" itemprop="url" rel="index"><span itemprop="name">人工智能</span></a>
+        </span>
+          ，
+        <span itemprop="about" itemscope itemtype="http://schema.org/Thing">
+          <a href="/categories/%E4%BA%BA%E5%B7%A5%E6%99%BA%E8%83%BD/%E4%BA%A7%E5%93%81%E5%BC%80%E5%8F%91/" itemprop="url" rel="index"><span itemprop="name">产品开发</span></a>
         </span>
     </span>
 
@@ -226,15 +230,315 @@
     
     
     <div class="post-body" itemprop="articleBody">
-          <p>根据 Anthropic《Building effective agents》整理，解释工作流与 Agent 的区别、五种工作流模式，以及用环境反馈和工具设计提高系统可靠性的方法。</p>
-          <!--noindex-->
-            <div class="post-button">
-              <a class="btn" href="/2026/10/26/%E5%A6%82%E4%BD%95%E6%9E%84%E5%BB%BA%E6%9C%89%E6%95%88%E7%9A%84%20AI%20Agent%EF%BC%9A%E4%BB%8E%E7%AE%80%E5%8D%95%E8%B0%83%E7%94%A8%E5%88%B0%E8%87%AA%E4%B8%BB%E6%89%A7%E8%A1%8C/">
-                阅读全文 &raquo;
-              </a>
-            </div>
-          <!--/noindex-->
-        
+          <blockquote>
+<p>原文：Addy Osmani，<a target="_blank" rel="noopener" href="https://x.com/addyosmani/status/2128026328871952420">Your Ambition is your Agent’s Bottleneck.</a>，发表于 2026 年 12 月 2 日。以下为全文中文翻译，保留作者第一人称及原文观点。原图按原文顺序保留，图表另附中文对照。</p>
+</blockquote>
+<p><img src="/images/agent-ambition/HYghARTagAAW8ET.jpg" alt="原文封面"></p>
+<p>图中文字：你的雄心，是智能体的瓶颈。2 倍、5 倍、10 倍、100 倍，每多一个零，就多一个新瓶颈。</p>
+<p>把你的目标放大到原来的 10 倍、100 倍，今天的模型也许已经能帮你实现，而且比你想象的更容易。你可能正在限制自己。因为你需要突破的，不仅是自己对模型能力的估计，还有模型对自身能力的估计。跨过这两道门槛以后，真正卡住你的，往往不再是它能不能把活干出来，而是如何验证成果、决定取舍，以及砍掉不值得保留的东西。这篇文章主要谈的就是这些事。</p>
+<h2 id="蒸汽机与电动机"><a href="#蒸汽机与电动机" class="headerlink" title="蒸汽机与电动机"></a>蒸汽机与电动机</h2><p>大约从 1900 年起，美国工厂开始用电动机替换蒸汽机。但许多工厂保留了旧布局：传动轴和皮带贯穿厂房及多个楼层，每台机器都得靠近传动轴。生产率并没有明显提高！</p>
+<p>直到 20 世纪 20 年代，工厂才普遍开始围绕电动机重新设计：每台机器配一台电动机，厂房改成单层，布局按工作流程安排。经济史学家 Paul David 在 1990 年的论文《发电机与计算机》（The Dynamo and the Computer）里，用这个例子解释了为什么计算机的贡献也迟迟没有体现在生产率统计中。</p>
+<p><img src="/images/agent-ambition/HYgcqgoaQAA0CLq.jpg" alt="蒸汽机时代与电动机时代的工厂布局"></p>
+<p>图中文字：大约 1900 年，蒸汽机被拆走，电动机装进来；旧传动轴、皮带和楼层布局却保留了下来。</p>
+<p>把新电动机塞进旧蒸汽机所在的厂房，得到的还是老结果。</p>
+<p>通常，人们从中读到的是流程问题。David 的解释也有经济层面的原因：一座还能运转的工厂，推倒重建往往不划算。工厂主并不傻。但我觉得，这对今天的我们还有一层关于勇气的启发，因为现在尝试一种新设计的成本，远低于重建工厂。替换动力来源依然显得顺理成章，彻底重做设计却依然显得不合理。</p>
+<p>每个星期，我都看到团队以同样的方式使用智能体：“我们能提速 3 倍，这件事从 90 天缩短到 30 天。”计划不变，还是那三个功能，只是做得更快。他们交给智能体的，仍是会交给实习生的小任务，然后用它完成这种任务的表现来判断它的能力。</p>
+<p>负责 Alphabet 登月工厂 X 的 Astro Teller 多年来一直在说：提升 10 倍，往往比提升 10% 更容易。提升 10% 仍在原来的框架内，提升 10 倍则需要换个框架。过去，这只是给少数登月项目团队的建议；如今，它应该成为所有产品团队的常态。</p>
+<p>所以我想直说：使用智能体时，把目标定得比你觉得合理的程度再大胆一些。很多时候，今天的模型就能帮你实现目标的 10 倍版、100 倍版，只是你和模型都觉得不行。接下来，我们看看为什么会这样，以及必须补上哪些能力，才能避免最后只是把劣质产出放大了。</p>
+<p>如今，把产出增加 10 倍并不难。但我认为，目标应该是让<strong>经过验证的产出增加 10 倍</strong>。这里的验证，指的是把三件事做好：确认成果正确，判断它值不值得发布，以及在不值得时砍掉它。也可延伸阅读同事 Felix Rieseberg 的文章《如何更有雄心：给使用模型的人类的一份教程》（原文推荐，链接见文末）。</p>
+<h2 id="通常，限制它的是你"><a href="#通常，限制它的是你" class="headerlink" title="通常，限制它的是你"></a>通常，限制它的是你</h2><p>有一种情形，我见过几十次。一个人让智能体做一件很小、没什么风险、边界清楚的事。智能体做得不错，他很满意，又交给它另一件类似的小事。六个月后，他对智能体的评价是：“适合干小活。”你的智能体之所以“只适合干小活”，可能只是因为你从来只让它干小活。</p>
+<p>我们交给智能体的任务太缺乏雄心，常常因此束缚了它。任务的大小，决定了我们能发现的能力上限。如果永远只让它做小事，就不会发现它能否做出更有雄心的功能和产品。不去试着发现，这些能力看起来就像不存在。</p>
+<p><img src="/images/agent-ambition/HYgdotjaQAEechp.png" alt="交给智能体的任务，决定你能发现的能力上限"></p>
+<p>图中文字：从“小任务”到“功能”“产品”“业务”，你交出去的任务，决定了能发现多大的能力。只给小活，就只能发现它“擅长小活”；试一试交给超级智能的那个版本。</p>
+<p>不妨假装你的智能体拥有超级智能。你信不信并不重要，先把那个“交给超级智能来做”的任务版本跑一遍。抱着这个假设去试，它完成的事情往往会让你意外。</p>
+<p>还要留意模型自己的估计。模型从人类那里学会了什么叫工作，所以有时，它只是在复述我们对“这件事需要多久”的记忆。同样的继承，也让它在任务范围上显得保守。有时这是明智的，但很多时候，这只是训练文本里那些谨慎的人留下的惯性。</p>
+<p>你应该把模型往前推，甚至推过它自己声称能到达的位置。需要突破的估计有两份：你的，以及模型的。给智能体更大的目标、明确的边界和清楚的完成标准，不必把每一步都写成剧本。让经过认真设计的检查来帮助判断结果。</p>
+<h2 id="劣质产出也会规模化"><a href="#劣质产出也会规模化" class="headerlink" title="劣质产出也会规模化"></a>劣质产出也会规模化</h2><p>这个话题有一种令人尴尬的对称性：凡是降低“把事情做对”成本的因素，也会降低“把事情做错”的成本。后者降得甚至更多，因为根本没有人在验证。我看到的大量证据表明，制造劣质内容和成果的成本，如今已经降到了两年前的千分之一。</p>
+<p>雄心决定你要追求什么目标，验证则帮助智能体知道自己完成得怎么样。</p>
+<p>其实，这一幕以前就发生过。印刷术发明几十年后，书变得便宜了；同一段时间里，那些言之凿凿的胡说八道也变得便宜了。之后又过了几个世纪，人们才逐渐建立起筛选好书的体系：编辑、可信的出版商，以及后来的同行评审科学出版物。瓶颈从生产转移到了验证。</p>
+<p><img src="/images/agent-ambition/HYgdzgya8AAhK0Q.jpg" alt="产出加速之后，验证成为瓶颈"></p>
+<p>图中文字：印刷机 → 已印刷 → 已验证。书籍在印刷术出现几十年后就变便宜了，建立验证体系却又花了几个世纪。</p>
+<p>对产品团队来说，验证远不止测试通过：</p>
+<p><img src="/images/agent-ambition/HYgUsgEaQAAgtL7.png" alt="产品验证的四个层次，英文原表"></p>
+<p>原表中文对照：</p>
+<table>
+<thead>
+<tr>
+<th>层次</th>
+<th>具体做法</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>自动拦截不合格成果</td>
+<td>测试、评估、类型系统、视觉差异对比、性能预算</td>
+</tr>
+<tr>
+<td>安全地向用户开放</td>
+<td>预览环境、功能开关、分阶段发布、一键停用开关</td>
+</tr>
+<tr>
+<td>真实信号</td>
+<td>可信的遥测数据，以及与真实用户之间的短反馈周期</td>
+</tr>
+<tr>
+<td>先写清楚标准</td>
+<td>开工前就约定什么叫“好”；这往往是团队跳过的部分</td>
+</tr>
+</tbody></table>
+<p>我听到的很多“AI 只会制造垃圾”的抱怨，都来自没有写清楚“好”是什么的组织。没有标准可供核对，模型只能猜。</p>
+<p>假设智能体给你写出了 50 个看起来像模像样的功能。到了这个星期五，你能把其中多少个发到生产环境，并说“这是我的产品，我为它负责”？不会是 50 个。那个数字，才是你真正的交付速度。</p>
+<h2 id="从-2-倍、5-倍，到-10-倍、100-倍"><a href="#从-2-倍、5-倍，到-10-倍、100-倍" class="headerlink" title="从 2 倍、5 倍，到 10 倍、100 倍"></a>从 2 倍、5 倍，到 10 倍、100 倍</h2><p>有人问我怎样才能更有雄心，我会让他选一个倍数。这个倍数不是生产率宣言，而是一个问题：如果开发成本降到原来的二分之一、五分之一、十分之一、百分之一，我会做什么？用倍数思考的好处是，不同倍数会在不同的地方撞上限制。</p>
+<p><img src="/images/agent-ambition/HYgd-VRaEAAQml3.jpg" alt="从 2 倍到 100 倍，目标与瓶颈的变化"></p>
+<p>图中文字：每个倍数对应的瓶颈，依次是 2 倍时的工具、5 倍时的流程、10 倍时的验证、100 倍时的决策。</p>
+<p>把实现 2 倍的做法再加把劲，并不能让你达到 5 倍。你必须改变一些东西。而必须改变的东西，恰好提示了真正的瓶颈在哪里。</p>
+<p><img src="/images/agent-ambition/HYgU7EvaIAAYfgh.png" alt="雄心阶梯，英文原表"></p>
+<p>原表中文对照：</p>
+<table>
+<thead>
+<tr>
+<th>倍数</th>
+<th>实际在做什么</th>
+<th>必须改变什么</th>
+<th>瓶颈移向哪里</th>
+<th>应该问的问题</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>2 倍</td>
+<td>更快地做同样的事，由智能体完成你原本会做的工作</td>
+<td>工具</td>
+<td>从敲代码到审查</td>
+<td>“哪些工作可以交出去？”</td>
+</tr>
+<tr>
+<td>5 倍</td>
+<td>换一种方式做事：多条工作流并行，不等交接</td>
+<td>流程</td>
+<td>从审查到协调</td>
+<td>“我究竟在等什么？”</td>
+</tr>
+<tr>
+<td>10 倍</td>
+<td>做不同的事：接下来做十个功能而非三个，几周走完一季度的路线图</td>
+<td>验证方式</td>
+<td>从协调到检查</td>
+<td>“如果开发只花十分之一的成本，我们会做什么？”</td>
+</tr>
+<tr>
+<td>100 倍</td>
+<td>提出不同的问题：用二十次实验代替一次争论，尝试没把握的产品，探索下一个产品</td>
+<td>决策方式</td>
+<td>从检查到判断与品位</td>
+<td>“如果尝试几乎免费，我们会试什么？”</td>
+</tr>
+</tbody></table>
+<p>“瓶颈移向哪里”这一列，几乎就是未来几年软件行业的路线图。其中两行与 Felix 的框架呼应：2 倍，也就是更快地做同样的事，对应他所说的 Speed；100 倍，也就是提出不同的问题，接近他所说的 Range。</p>
+<p>每增加一个零，都有一个新瓶颈等着你去找。雄心，就是不断寻找瓶颈的习惯。</p>
+<p>从上表可以得出几点：</p>
+<ul>
+<li>我接触的大多数人处在 2 倍阶段，却以为自己已经到了 10 倍。这不是批评。2 倍的提升是真实而重要的，每个人都从这里起步。但如果团队把 2 倍当成 10 倍，就不会建设支撑 10 倍产出的验证能力，最后反而会得出“AI 只会制造垃圾”的结论。</li>
+<li>从你能验证的最难版本开始。台阶可以跳，检查不能跳。直接启动二十个实验，却没有协调办法，团队会被协调问题拖垮。追求 10 倍产出，却没有自动验证，团队会被审查问题拖垮。</li>
+<li>更高的两个档位属于产品层面的变化。2 倍和 5 倍，只是多了一双更快的手。到了 10 倍，计划会改变；到了 100 倍，公司会改变。这是产品问题，不只是工程问题。</li>
+</ul>
+<h2 id="为什么不能明天就完成？"><a href="#为什么不能明天就完成？" class="headerlink" title="为什么不能明天就完成？"></a>为什么不能明天就完成？</h2><p>人们谈论雄心时，往往只是给原来的工期打一个“像样”的折扣：“用了 AI，这件事可以从 90 天缩短到 30 天。”大家点头。这听起来很有雄心，但通常只是在围绕人类敲代码设计的方法上，把效率提高了 3 倍。没人追问：为什么不能三天做完？</p>
+<p>估期是对过去的回忆。你听过的所有“这件事要多久”，都是一串关于过去需要几个迭代的故事，而那些迭代又建立在人类敲代码的速度上。即使实现成本下降了，你的估计也不会自动更新，只会打个折。</p>
+<p>这里有个练习，适用于任何一项估期：把时间除以 30。三个月变成三天，三周变成明天。先别承诺这个日期，而是问自己：“要在这个日期前完成，需要哪些条件成立？”把答案都写下来，你会发现它们大致分为三类：</p>
+<p><img src="/images/agent-ambition/HYgVFTkbcAAIiaT.png" alt="三类约束，英文原表"></p>
+<table>
+<thead>
+<tr>
+<th>类别</th>
+<th>常见说法</th>
+<th>如何处理</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>真实约束</td>
+<td>“法务必须审查。”“迁移要跑 40 小时。”“企业客户需要提前两周收到通知。”</td>
+<td>这才是实际计划。今天就并行启动，不要等开发完成。</td>
+</tr>
+<tr>
+<td>沿袭下来的约束</td>
+<td>“我们一向先做设计评审。”“QA 需要一周。”“这是一个迭代的工作量。”“智能体说要一周。”</td>
+<td>逐项质疑。很多安排是按人类速度制定的，条件改变后就不再必要。</td>
+</tr>
+<tr>
+<td>验证方面的约束</td>
+<td>“我们不知道怎样确认它有效。”“没人能一天审完这么多东西。”</td>
+<td>在这里投入。这才是提速的真正上限。</td>
+</tr>
+</tbody></table>
+<p>举个很普通的例子：为企业客户增加单点登录（SSO）。项目原本排了一个季度。除以 30 后，你会发现，开发本身并非限制：智能体一天就能做出一个与测试身份提供商（IdP）对接、可以运行的集成。真正的限制，是安全审查，以及和企业客户 IT 管理员的协调。今天就可以开始这些事。</p>
+<p>那个假定必须存在的限制，是两轮设计文档流程；它原本服务于一个难以快速做出原型的功能。缺少的验证，则是针对真实 IdP 沙箱的自动化测试。最终可能需要两周而非三天，但肯定不必是一个季度，而且你现在知道原因了。</p>
+<p>帝国大厦大约用了十三个月建成，钢结构每周能升高好几层。这不是某种超人般的工程奇迹，而是整个项目都围绕速度来设计：材料按需要精确安排到场，构件预先切好、便于快速装配，各工种相互协调，避免彼此等待。速度是计划的属性，不是人的属性。</p>
+<p><img src="/images/agent-ambition/HYgeGXTbwAAgG4O.png" alt="速度来自计划，而不只是执行速度"></p>
+<p>图中文字：钢材按时到场，每周建起好几层。帝国大厦约十三个月建成，材料在需要时抵达。</p>
+<p>有几点要说明。首先，不要把这个日期当作承诺，把它当作实验。先低调试一试“明天完成”的版本。至少，它会让你看清那三周究竟花在哪里，这已经比大多数估期能带来的东西更有用。其次，速度之所以重要，是因为它带来的结果：如果你一天就能发布，而不是等一个月，你就能多得到一个月真实用户的反馈，而不是多猜一个月。</p>
+<p>速度本身不是目的。它让你更早拿到证据，从而更早决定保留什么、砍掉什么。</p>
+<h2 id="产品雄心之一：清掉那些已经达成共识的待办事项"><a href="#产品雄心之一：清掉那些已经达成共识的待办事项" class="headerlink" title="产品雄心之一：清掉那些已经达成共识的待办事项"></a>产品雄心之一：清掉那些已经达成共识的待办事项</h2><p>所有产品团队都有待办列表。那是一份已经明确需求、估过工期、达成共识，并排好优先级的清单。换句话说，这些事你们已经决定值得做，却一直没做。过去是产能不够，而现在产能已经变了。</p>
+<p>与其问“接下来能做哪三项”，不如问：“要在一个月内把优先级最高的五十项交付，需要什么？”认真想一想，就会发现许多障碍：五十次代码审查，含糊的需求，比如“改善新手引导”，相互冲突的要求，以及无法一下子消化五十项变化的客户。没有哪一项叫作“把代码写出来”。</p>
+<p><img src="/images/agent-ambition/HYgeNnnaoAAOJR4.png" alt="把常规工作交给验证，把判断留给重要问题"></p>
+<p>图中文字：按风险与验证难度整理待办事项。低风险、易验证的批量处理；低风险、难验证的小范围发布后观察；高风险、易验证的审查证据；高风险、难验证的投入人的时间。</p>
+<p>试着在优先级之外，再按风险和验证难度来整理待办事项。</p>
+<p><img src="/images/agent-ambition/HYgVLenaUAATz-A.png" alt="风险与验证难度矩阵，英文原表"></p>
+<table>
+<thead>
+<tr>
+<th>风险</th>
+<th>容易验证</th>
+<th>难以验证</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>低风险</td>
+<td>批量处理：体验小毛病、文案修改、无障碍问题、小幅性能优化。由智能体实现，自动检查把关，通过功能开关发布，不必开会。</td>
+<td>向一小部分用户小范围发布，观察结果，再决定保留或回滚。</td>
+</tr>
+<tr>
+<td>高风险</td>
+<td>由智能体实现，再由你亲自审查证据，如测试、影子运行和指标。</td>
+<td>真正需要产品判断的事：定价、核心用户体验，以及用户托付给你的事项。把人的时间花在这里。</td>
+</tr>
+</tbody></table>
+<p>待办列表里的很多事情都在左上角。团队常常几年都顾不上，因为它们太小，小到似乎不值得拿到迭代规划会上讨论。许多公司靠每年一次的“集中修复周”补偿。但有了智能体和可靠的验证，你可以把它变成每晚的习惯。</p>
+<p>目的不是为了凑数而发布五十项改动，而是让好的验证机制承担那四十五项常规工作，把你的判断力留给真正需要它的五项。</p>
+<h2 id="产品雄心之二：做二十次实验，别只争论一次"><a href="#产品雄心之二：做二十次实验，别只争论一次" class="headerlink" title="产品雄心之二：做二十次实验，别只争论一次"></a>产品雄心之二：做二十次实验，别只争论一次</h2><p>这种场景我们都经历过：开会决定新的新手引导体验，桌上有三个方案。设计师画了两个线框图，一位高层坚信第三个方案。三周里开了四次会，最终选出一个，下个迭代再把它做出来。至于另外两个会不会更好，永远没人知道。</p>
+<p>如果做一个版本需要一个迭代，这种方式还有道理。如果只需要一个下午，道理就少多了。当开发时间小于开会时间，就别开那个会。</p>
+<p>这个事实可能令人难堪：曾在 Amazon 和 Microsoft 负责个性化工作的 Ronny Kohavi 说，Amazon 测试过的改动中，超过一半并没有推动它们想推动的指标。而且这些改动已经经过优先级筛选。Booking.com 把这种谦逊融入了产品文化。按他们工程师的说法，任意时刻都有一千多个测试正在运行。</p>
+<p>但我们不都是 Booking.com。过去，这足以成为理由。如今，当开发时间不再是限制，真正站得住脚的反对意见是：“你可能没有足够流量，同时做二十个 A&#x2F;B 测试。”这当然没错，那就别同时做二十个 A&#x2F;B 测试。用漏斗式筛选，在各阶段采用成本更低的测试：</p>
+<ol>
+<li>做出十个真正的原型，不只是线框图。要有真实代码、可用界面和真实的后端交互，在沙箱里运行。</li>
+<li>自己把十个原型都用上一天。大概率会淘汰五个，而且理由可能是看线框图时完全想不到的。</li>
+<li>对剩下的每个原型，各找五位真实用户测试。Jakob Nielsen 的经典经验仍有用：五位用户就能发现大部分可用性问题，不过他始终更重视低成本迭代，而不是“五”这个数字本身。</li>
+<li>对最后两三个方案，做假门测试，或面向小群体的测试，跟踪早期指标。假门测试是先用入口衡量用户兴趣，而不立即完整交付该功能。</li>
+<li>用你现有的流量，把最后留下的一个方案与当前版本做 A&#x2F;B 测试。</li>
+</ol>
+<p><img src="/images/agent-ambition/HYgeaPLbMAATQGc.png" alt="从原型到 A&#x2F;B 测试的实验漏斗"></p>
+<p>图中文字：做出 10 个原型 → 内部试用后剩 5 个 → 2～3 个进入小群体测试 → 1 个进入 A&#x2F;B 测试。大多数想法在内部试用和五人用户测试阶段被淘汰。</p>
+<p>大部分想法会在漏斗上部，也就是内部试用和五人用户测试阶段被淘汰。你的工作不再只是写规格说明，而是设计测试漏斗，设定阈值和成功标准。原型就是规格说明，学习记录就是产品需求文档。</p>
+<h2 id="产品雄心之三：把没把握的东西做出来"><a href="#产品雄心之三：把没把握的东西做出来" class="headerlink" title="产品雄心之三：把没把握的东西做出来"></a>产品雄心之三：把没把握的东西做出来</h2><p>产品组织通常会留着一张“以后也许会做”的功能清单：要不要开放公共 API？要不要做移动应用？三个竞争对手都接入了 Slack，我们要不要跟上？</p>
+<p>这些问题在规划文档里躺上几个月，甚至几年。过去，探索的成本几乎等于正式投入的成本，所以我们靠争论和类比来决策：“竞品 X 有，我们也该有。”靠的是类比，不是数据。他们是在为自己的用户全力下注。</p>
+<p>如今，探索的成本几乎降到了零。先按一个合理猜测做出来，用功能开关控制，给提出过需求的用户试试，一周后你就知道了。</p>
+<p>开发变便宜，也意味着获取答案变便宜。但真正的反对意见在这里：开发便宜，不代表维护便宜。每增加一个功能，你也在增加客服工单、文档、边界情况、安全暴露面，以及又一个可能被用户忽略的东西。产品开发昂贵的情况变少了，维护昂贵却很常见。如果一个组织把所有“做起来便宜”的东西都做出来，很快就会堆满功能、混乱，以及让人无法理解的产品。</p>
+<p>代码便宜，承诺可不便宜。</p>
+<p>下面这条路径，把“为了学习而开发”和“准备长期维护而开发”明确区分开：</p>
+<ul>
+<li>先写指标：“上线 30 天后，如果提出需求的用户里有 15% 每周都在活跃使用，我们就保留它。”在上线之前，写下来，标上日期。</li>
+<li>定好终止日期：“如果到某日还没决定保留，就砍掉。”默认结果就是终止。提前设计好退出机制，砍掉也会很便宜。</li>
+<li>把影响范围压小：加功能开关，只开放给特定用户群，明确标注“实验性”。</li>
+<li>为及时砍掉实验而庆祝。Teller 领导的 X 实验室以鼓励员工尽早否决自己的想法而闻名，和许多公司暗地里对此皱眉的做法不同。如果终止实验会影响职业前途，就没人真的愿意做实验。</li>
+</ul>
+<h2 id="产品雄心之四：下一个产品，下一门生意"><a href="#产品雄心之四：下一个产品，下一门生意" class="headerlink" title="产品雄心之四：下一个产品，下一门生意"></a>产品雄心之四：下一个产品，下一门生意</h2><p>1985 年，Intel 陷入困境。它赖以起家的核心业务，存储芯片，正在变成同质化商品，陷入无利可图的恶性循环。Andy Grove 问 Gordon Moore 一个后来成为管理学经典的问题：如果我们被解雇，董事会请来一个新 CEO，他会怎么做？Moore 立刻回答：退出存储器业务。Grove 接着说，大意是：“那我们为什么不起身走出房间，再走回来，自己把这件事做了？”</p>
+<p>Intel 就这样转向了微处理器业务。这就是 100 倍的问题：如果一个新团队今天进入你的市场，它会做什么？不是再加一个功能，而是从今天重新开始，会做出什么新产品？</p>
+<p><img src="/images/agent-ambition/HYgekgkbEAASg2b.png" alt="从新团队的视角重新构想产品"></p>
+<p>图中文字：走出去，再走回来，问问自己：一个新团队会做什么？</p>
+<p>看看那些实际上已经像产品的内部工具。Slack 最初是一家经营不善的游戏工作室内部的聊天工具，Basecamp 最初是一家网页设计公司的项目管理工具。再看看客户绕着你的产品搭出来的替代办法：每周一导出的 CSV，用 Zapier 串起来的自动化流程，或者让实习生在你的产品和另一个产品之间手工搬数据。每个凑合用的办法，都是有人真正需要、却只做了一半的产品。</p>
+<p>也想想，什么样的创业公司会把你挤出市场。假设你今天创业，会怎样介绍一家足以让现有公司失去生意的新公司？它团队很小，AI 智能体从一开始就是核心。再想想，它的早期原型会是什么样。不是战略幻灯片，而是一两名工程师花几周做出的、真正能运行的代码。</p>
+<p>把它与你的产品放在一起比较，看看能学到什么。如果你发现别人确实能做出更好的产品，那可能就是你今年最重要的发现。自己发现，总比看着别人发布时才发现强。趁别人还没动手，先做出那家会取代你的公司。</p>
+<p>当然，这里也很容易自欺。那些昂贵的部分仍然难做：分发、信任、销售、支持，以及无数关于“什么不该做”的判断。开发从来不是唯一的难点，如今它只是其中小得多的一部分。现在，你不必先融资，或成立一个新部门，才有机会探索某个新想法是否值得投入那些昂贵的资源。</p>
+<h2 id="真正挡住-10-倍、100-倍提升的是什么"><a href="#真正挡住-10-倍、100-倍提升的是什么" class="headerlink" title="真正挡住 10 倍、100 倍提升的是什么"></a>真正挡住 10 倍、100 倍提升的是什么</h2><p>开发越便宜，限制就越会转向验证成果、判断哪些值得发布，以及砍掉不值得的东西。智能体可以协助这三件事，但判断责任仍在人。这就是开头说的工厂车间：电动机转起来了，布局却没动，接下来你就会撞上这些墙。</p>
+<p><img src="/images/agent-ambition/HYgVTVxa8AAW9nq.png" alt="开发之后的五类瓶颈，英文原表"></p>
+<table>
+<thead>
+<tr>
+<th>约束</th>
+<th>为什么智能体不能直接解决</th>
+<th>应对办法</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>客户的注意力</td>
+<td>人能消化的东西有限。十倍功能不等于十倍价值，常常反而更低。</td>
+<td>按完整、连贯的版本发布，不要不断零碎轰炸。让智能体也做打磨和删减。</td>
+</tr>
+<tr>
+<td>决策节奏</td>
+<td>如果组织按季度决策，开发提速只会让更多成品等待批准。</td>
+<td>让决策贴近实际工作，事先约定淘汰标准，让实验结果决定。</td>
+</tr>
+<tr>
+<td>公司其他部门</td>
+<td>工程提速十倍，客服、文档、销售、法务仍是原速，只会把瓶颈往后移。</td>
+<td>带着这些职能一起走。智能体可以伴随功能起草文档、客服快捷回复和业务支持材料。</td>
+</tr>
+<tr>
+<td>工作冲突</td>
+<td>二十条并行工作流修改同一处内容，会互相踩脚。</td>
+<td>明确负责人和接口，持续做集成检查，别等到最后。</td>
+</tr>
+<tr>
+<td>品位与取舍</td>
+<td>知道什么不该做，并不会变容易，只会更有价值。</td>
+<td>把省下来的时间，用在只有人能做的决策上。</td>
+</tr>
+</tbody></table>
+<p>精益制造对第二行描述的东西，有个很贴切的词：“库存”。东西做好了，却还没交付，放着不动，直到过期，这可不是什么好事。很多走上这条路的团队，很快会发现自己其实是在经营仓库。</p>
+<p><img src="/images/agent-ambition/HYgez_Vb0AA1EQu.png" alt="产出越快，待决策的库存可能越多"></p>
+<p>图中文字：已经完成，却没有交付的工作，就是库存。</p>
+<p>我想得最多的是最后一行。过去，开发昂贵，资源稀缺替我们做了许多决定。不是什么都做，理所当然。现在，我们不能再依赖稀缺来维持克制，需要新的办法强迫自己保持纪律，而这些办法最终都依赖于人的判断，以及敢于使用判断的勇气。</p>
+<p>你选择不做什么，也在定义你的产品。</p>
+<h2 id="每增加一个零，都要有相应的本事"><a href="#每增加一个零，都要有相应的本事" class="headerlink" title="每增加一个零，都要有相应的本事"></a>每增加一个零，都要有相应的本事</h2><p><img src="/images/agent-ambition/HYgVZINagAAUlFb.png" alt="进入下一阶段的前提与判断标准，英文原表"></p>
+<table>
+<thead>
+<tr>
+<th>下一阶段</th>
+<th>前提条件</th>
+<th>怎样算真正到达</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>2 倍</td>
+<td>写清任务，本地测试，审查代码差异。</td>
+<td>对定义明确的简单任务，你能信任智能体提交的改动。</td>
+</tr>
+<tr>
+<td>5 倍</td>
+<td>每个智能体分支都有持续集成，每次改动都有预览环境；小型 PR、多个并行环境，并根据测试输出、截图、数据等证据审查。</td>
+<td>能从容地同时做三到五件事，之后几乎不需要回滚。</td>
+</tr>
+<tr>
+<td>10 倍</td>
+<td>自动评估和防护，包括评估集、视觉回归、性能预算、契约测试；功能开关、分阶段发布，以及书面的产品质量成功标准。</td>
+<td>大部分改动不必逐行人工审查即可合并，回滚率也没有上升。</td>
+</tr>
+<tr>
+<td>100 倍</td>
+<td>建立实验流程，预先设定开关、用户群、可信指标、阈值和终止日期；按周而非按季度决策，常态化淘汰功能。</td>
+<td>实验达到预设阈值后，不再有人争论结果。</td>
+</tr>
+</tbody></table>
+<p>每种约束跟踪一个信号：用回滚率观察验证能力，用从证据出现到作出决定的时间观察决策能力，用未达标实验中实际按时终止的比例观察淘汰能力。</p>
+<p>回滚率是你的劣质产出仪表，要先盯住它。</p>
+<p><img src="/images/agent-ambition/HYgfJm-awAAWY1W.jpg" alt="跳过检查与建立检查，两种情况下的回滚率示意"></p>
+<p>图中文字：从 2 倍走向 100 倍，跳过检查的回滚率不断上升，建立检查的回滚率则保持平稳。一次增加一个零，同时盯住回滚率。这是示意图，没有给出实际测量数值。</p>
+<p>如果你正试图再加一个零，回滚率却在上升，就退回一个档位，把跳过的检查补齐。提升的速度，不能超过验证能力跟上的速度。</p>
+<h2 id="留一份“不可能清单”"><a href="#留一份“不可能清单”" class="headerlink" title="留一份“不可能清单”"></a>留一份“不可能清单”</h2><p>在代码仓库里保留一个 <code>IMPOSSIBLE.md</code>，记录智能体尝试过却失败的事情，包括任务、提示词、上下文，以及哪项检查没有通过。当有人问“AI 真的能跨过这一步吗”，最好的回答，就是拿出这份清单，以及它如何随时间变化。</p>
+<p>模型每隔几个月就在变。如果有人笃定地说“这个智能体做不了 X”，三个月后，他很可能就错了。下次重跑“不可能清单”时，试着提供更好的输入和更好的检查，因为许多所谓的不可能，只是需求没有说清楚。</p>
+<p>这份清单让你和模型各自的能力估计，都接受实际结果的检验。随着模型和检查方法进步，重新运行这些任务，让你的雄心随结果一起增长。</p>
+<p>下面是我会用来推动团队重新思考计划的提示词：</p>
+<p><img src="/images/agent-ambition/HYgbRZJbcAA0XrI.png" alt="重新审视路线图的提示词原图"></p>
+<p>图中文字翻译：</p>
+<blockquote>
+<p>这是我们下季度的路线图：[路线图]。这是排好优先级的待办列表：[待办列表]。</p>
+<p>假设现在的开发成本降到了原来的十分之一，但我们的审查能力、用户注意力和决策流程都没有改变。认真对待这个前提，你会怎样重写路线图？我们可以尝试哪些原本不在路线图上的事情？</p>
+<p>把每项估期除以 30。要达到这个工期，需要什么条件成立？请分为真实约束、沿袭下来的约束和验证缺口。哪些决策我们还在争论，其实应该直接测试？最便宜的测试是什么，成功标准和终止日期分别是什么？要以这个速度安全发布，需要补上什么？哪些事情应该停止？不要为了迁就我们现在的节奏而把答案打折。</p>
+<p>假如你今天用最新的 AI 工具创办一家两人公司，目标就是争取我们产品的客户，你会从哪里开始？你会刻意不做什么？我们的用户如今忍受着哪些问题，而你会消除它们？其中哪些东西我们两周内就能自己做出来，又有什么会阻止我们？</p>
+</blockquote>
+<h2 id="挪动机器"><a href="#挪动机器" class="headerlink" title="挪动机器"></a>挪动机器</h2><p>尽快选一个项目，最好是你因为它看起来太大而一直拖着的那个。把原来的估期除以一个数，比如 30。然后问：要赶上那个日期，哪些条件必须成立？把所有障碍写下来。</p>
+<p>今天就开始处理。有些步骤之所以存在，只是因为过去开发很慢。试着去掉它们再做项目。剩下的障碍，可能是你还没有建立的检查机制，先把这些做好。然后把目标交给智能体，同时给它边界、明确的完成标准，以及检查自身工作的方法。看看它能走多远。</p>
+<p>如果成功了，就试更大的！如果失败了，就弄清楚原因。</p>
+<p>可能是目标模糊，可能是检查缺失，也可能模型目前确实做不到。能修的修掉，其余记进 <code>IMPOSSIBLE.md</code>，下一个模型出来再试。持续关注回滚率、作出决定需要多久，以及该终止的东西有没有按时终止。如果回滚开始增加，就先修好检查，再考虑增加一个零。</p>
+<p>电动机帮到了工厂，但许多工厂仍沿用围绕旧传动轴设计的布局。要真正发挥电动机的作用，就得挪动机器。</p>
+<p>你的计划，很可能是在开发还很昂贵的时候制定的。在让智能体把它执行得更快之前，先问自己：如果今天重新规划，我还会制定同样的计划吗？如果不会，就从这里开始。</p>
+<p>我知道，自己是在一家 AI 实验室工作的视角下写这篇文章，而大多数人必须考虑 token 预算。我不是建议你把预算烧光。先从现有计划里挑一个有雄心的任务，选那个最能让你了解智能体到底能做什么的任务，然后开始。</p>
+<p><img src="/images/agent-ambition/HYg8-c4bcAAYTQJ.png" alt="原文文末配图"></p>
+<p>图中文字：“完全由人类撰写”；AI 1%、AI 辅助 0%、人类 99%。Pangram 的分析认为该文本由人类撰写。此图是作者附在英文原文末尾的检测截图，不是对本中文译文的检测或声明。</p>
+<h2 id="来源与延伸阅读"><a href="#来源与延伸阅读" class="headerlink" title="来源与延伸阅读"></a>来源与延伸阅读</h2><ul>
+<li>原文：Addy Osmani，<a target="_blank" rel="noopener" href="https://x.com/addyosmani/status/2128026328871952420">Your Ambition is your Agent’s Bottleneck.</a>。译文依据用户提供的正文，以及公开镜像中对应文章的正文与原图整理。</li>
+<li>原文推荐的延伸阅读（未作为本文独立核验来源）：Felix Rieseberg，<a target="_blank" rel="noopener" href="https://felixrieseberg.com/how-to-be-more-ambitious-a-tutorial-for-humans-with-models/">How to be more ambitious: A tutorial for humans with models</a>。</li>
+</ul>
+<p>原图版权归原作者及相应权利人所有。正文中的数字、历史类比和经验判断均保留原作者表述；SSO、IdP 和假门测试的中文释义为翻译时补充。</p>
+
       
     </div>
 
@@ -260,7 +564,7 @@
   
 
   <article itemscope itemtype="http://schema.org/Article" class="post-content" lang="">
-    <link itemprop="mainEntityOfPage" href="https://xinran282.github.io/2026/10/22/Claude%20Code%20%E5%9B%A2%E9%98%9F%E5%A6%82%E4%BD%95%E5%AE%A1%E6%9F%A5%20AI%20%E7%94%9F%E6%88%90%E7%9A%84%E4%BB%A3%E7%A0%81/">
+    <link itemprop="mainEntityOfPage" href="https://xinran282.github.io/2026/12/01/24%20%E6%9D%A1%20AI%20%E6%8F%90%E7%A4%BA%E8%AF%8D%EF%BC%9A%E9%9C%80%E6%B1%82%E5%AF%B9%E9%BD%90%E3%80%81%E8%87%AA%E5%8A%A8%E5%8C%96%E4%BA%A4%E6%8E%A5%E4%B8%8E%E4%BB%A3%E7%A0%81%E9%AA%8C%E6%94%B6/">
 
     <span hidden itemprop="author" itemscope itemtype="http://schema.org/Person">
       <meta itemprop="image" content="/images/avatar.jpg">
@@ -278,7 +582,7 @@
     </span>
       <header class="post-header">
         <h2 class="post-title" itemprop="name headline">
-          <a href="/2026/10/22/Claude%20Code%20%E5%9B%A2%E9%98%9F%E5%A6%82%E4%BD%95%E5%AE%A1%E6%9F%A5%20AI%20%E7%94%9F%E6%88%90%E7%9A%84%E4%BB%A3%E7%A0%81/" class="post-title-link" itemprop="url">Claude Code 团队如何审查 AI 生成的代码</a>
+          <a href="/2026/12/01/24%20%E6%9D%A1%20AI%20%E6%8F%90%E7%A4%BA%E8%AF%8D%EF%BC%9A%E9%9C%80%E6%B1%82%E5%AF%B9%E9%BD%90%E3%80%81%E8%87%AA%E5%8A%A8%E5%8C%96%E4%BA%A4%E6%8E%A5%E4%B8%8E%E4%BB%A3%E7%A0%81%E9%AA%8C%E6%94%B6/" class="post-title-link" itemprop="url">土豆姐的24条提示词</a>
         </h2>
 
         <div class="post-meta-container">
@@ -290,7 +594,151 @@
       <span class="post-meta-item-text">发表于</span>
       
 
-      <time title="创建时间：2026-10-22 17:24:16 / 修改时间：17:27:25" itemprop="dateCreated datePublished" datetime="2026-10-22T17:24:16+08:00">2026-10-22</time>
+      <time title="创建时间：2026-12-01 15:03:17 / 修改时间：15:08:40" itemprop="dateCreated datePublished" datetime="2026-12-01T15:03:17+08:00">2026-12-01</time>
+    </span>
+    <span class="post-meta-item">
+      <span class="post-meta-item-icon">
+        <i class="far fa-folder"></i>
+      </span>
+      <span class="post-meta-item-text">分类于</span>
+        <span itemprop="about" itemscope itemtype="http://schema.org/Thing">
+          <a href="/categories/%E4%BA%BA%E5%B7%A5%E6%99%BA%E8%83%BD/" itemprop="url" rel="index"><span itemprop="name">人工智能</span></a>
+        </span>
+    </span>
+
+  
+</div>
+
+        </div>
+      </header>
+
+    
+    
+    
+    <div class="post-body" itemprop="articleBody">
+          <p>把任务交给 AI 时，最常需要补上的信息是：到底要解决什么问题、怎样算完成，以及遇到什么情况应该停下来。下面这 24 条话术按场景整理，适合日常办公、自动化交接和 AI 编程。挑当前需要的一条，连同任务背景一起复制即可，不必一次塞进所有要求。</p>
+<p>这些话术整理自所提供的《扒完土豆姐一年 210 条帖和 8 篇长文，我整理出 22 条拿来就能用的 AI 提示词》：保留原文的 22 个编号，另把文中两段补充话术单列为第 23、24 条。这里做了少量措辞调整，方便独立使用；它们是整理版，不作为“土豆姐”的逐字原话引用。</p>
+<h2 id="怎么挑一条开始用"><a href="#怎么挑一条开始用" class="headerlink" title="怎么挑一条开始用"></a>怎么挑一条开始用</h2><p>需求还没想清楚，先用第 5 条，让 AI 复述目标。跨领域做事时接上第 6 条，补齐描述问题的词汇。要把重复工作交出去，按第 10 至 13 条顺序走。写代码时，第 17 条适合修 Bug，第 19 条适合处理连续失败，第 20 条用来减少同类错误反复出现。</p>
+<p>例如，网页的搜索框输入后要等两秒才显示结果，可以先描述触发步骤、测试数据规模和期望延迟，再贴第 17 条。修好后如果还需要提速，再用第 1 条做性能探索。这样 AI 既知道问题在哪里，也知道该交什么证据。</p>
+<p>“提速 100 倍”和“删掉一半代码”是探索方向，是否采纳要看测量与功能回归结果。随机测试能增加发现边界问题的机会，不能保证问题永不复发。第 18 条则刻意缩小到实证排错：架构评审、安全分析中，也可能存在尚未运行复现但需要认真处理的问题。</p>
+<h2 id="一、性能、代码瘦身与逻辑排雷"><a href="#一、性能、代码瘦身与逻辑排雷" class="headerlink" title="一、性能、代码瘦身与逻辑排雷"></a>一、性能、代码瘦身与逻辑排雷</h2><p>这组话术适合已有明确问题的项目。先提供代码范围、现有行为和可运行环境，避免 AI 为了凑数字扩大改动。</p>
+<h3 id="01｜性能优化：寻找数量级提升"><a href="#01｜性能优化：寻找数量级提升" class="headerlink" title="01｜性能优化：寻找数量级提升"></a>01｜性能优化：寻找数量级提升</h3><figure class="highlight text"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">把这段逻辑提速 100 倍。不要只做边角微调，从数据结构、计算路径或整体架构上找能带来数量级提升的方案。</span><br></pre></td></tr></table></figure>
+
+<h3 id="02｜代码瘦身：先列清理方案"><a href="#02｜代码瘦身：先列清理方案" class="headerlink" title="02｜代码瘦身：先列清理方案"></a>02｜代码瘦身：先列清理方案</h3><figure class="highlight text"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">在不破坏任何现有功能的前提下，尝试删掉一半代码。找出所有死逻辑、重复封装和多余抽象，先做减法，列出清理方案。</span><br></pre></td></tr></table></figure>
+
+<h3 id="03｜历史-Bug：补上随机与边界测试"><a href="#03｜历史-Bug：补上随机与边界测试" class="headerlink" title="03｜历史 Bug：补上随机与边界测试"></a>03｜历史 Bug：补上随机与边界测试</h3><figure class="highlight text"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">翻一遍我们历史上修过的所有 Bug，把每一个修过的坑都变成随机压力规则测试：定好必须成立的底线规矩，让机器自动生成大量极端和随机输入去撞代码，检查同类问题是否会再次出现。</span><br></pre></td></tr></table></figure>
+
+<h3 id="04｜资金、状态与并发：找不变量和反例"><a href="#04｜资金、状态与并发：找不变量和反例" class="headerlink" title="04｜资金、状态与并发：找不变量和反例"></a>04｜资金、状态与并发：找不变量和反例</h3><figure class="highlight text"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">找出这段系统里所有没明说、但必须始终成立的隐藏底线规矩。逐条用严谨的逻辑模型去证明它，或者直接找出能打破这条规矩的反例。</span><br></pre></td></tr></table></figure>
+
+<p>这里的“底线规矩”就是不变量，例如同一笔订单不能扣款两次。建模结论受模型和假设约束，仍需核对模型是否覆盖真实系统。</p>
+<h2 id="二、动手前对齐需求"><a href="#二、动手前对齐需求" class="headerlink" title="二、动手前对齐需求"></a>二、动手前对齐需求</h2><p>这组不局限于代码。写方案、整理资料或制作内容时，也可以先让 AI 说清它理解的目标。</p>
+<h3 id="05｜确认-AI-理解的是同一个问题"><a href="#05｜确认-AI-理解的是同一个问题" class="headerlink" title="05｜确认 AI 理解的是同一个问题"></a>05｜确认 AI 理解的是同一个问题</h3><figure class="highlight text"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">先别急着动手。用你自己的话、用大白话重述一遍：你觉得我想要达成的目标是什么，我实际想解决的问题又是什么？</span><br></pre></td></tr></table></figure>
+
+<h3 id="06｜跨行做事：先补专业词汇和盲区"><a href="#06｜跨行做事：先补专业词汇和盲区" class="headerlink" title="06｜跨行做事：先补专业词汇和盲区"></a>06｜跨行做事：先补专业词汇和盲区</h3><figure class="highlight text"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br></pre></td><td class="code"><pre><span class="line">我缺乏描述这件事的专业词汇，只能凭感觉说个大概。</span><br><span class="line"></span><br><span class="line">请先从我给的材料出发，列出 8 到 12 个最能改变最终做法的行业专业术语，每个词用一句大白话解释清楚。</span><br><span class="line"></span><br><span class="line">再从两三个解决过类似难题的相邻行业里借用成熟概念，并说明哪些类比会失效。</span><br><span class="line"></span><br><span class="line">最后点出我漏掉但必须关心的盲区，用这些专业词帮我重写一遍需求。</span><br><span class="line"></span><br><span class="line">我的描述：</span><br><span class="line">【填写需求或粘贴材料】</span><br></pre></td></tr></table></figure>
+
+<h3 id="07｜提升任务深度：找一手材料和客观标准"><a href="#07｜提升任务深度：找一手材料和客观标准" class="headerlink" title="07｜提升任务深度：找一手材料和客观标准"></a>07｜提升任务深度：找一手材料和客观标准</h3><figure class="highlight text"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br></pre></td><td class="code"><pre><span class="line">我想要这个任务更深的版本，而不是更大的版本。在帮我重写提示词之前，先回答四个问题：</span><br><span class="line"></span><br><span class="line">1. 这个领域的顶级行家遇到这件事，会做哪件我根本没提的事？</span><br><span class="line">2. 他们会从哪份最原始的一手材料下手，而不是看别人消化过的二手总结？</span><br><span class="line">3. 他们具体会用什么方法和工具？</span><br><span class="line">4. 除了你和我之外，有什么客观证据能证明这件事做对了？</span><br><span class="line"></span><br><span class="line">回答完之后，直接按这四点帮我重写提示词。凡是靠做实验能定输赢的细节，直接让执行方跑测试、拿结果推荐；只有纯偏好类的选择留给我拍板。</span><br><span class="line"></span><br><span class="line">原始任务：</span><br><span class="line">【填写任务】</span><br></pre></td></tr></table></figure>
+
+<h3 id="08｜听不懂时：让-AI-重新说人话"><a href="#08｜听不懂时：让-AI-重新说人话" class="headerlink" title="08｜听不懂时：让 AI 重新说人话"></a>08｜听不懂时：让 AI 重新说人话</h3><figure class="highlight text"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">把你刚才那段话重新说一遍。别用专业黑话，也别绕弯子，像一个正常人跟另一个人说话那样，把重点简明扼要讲清楚。</span><br></pre></td></tr></table></figure>
+
+<h3 id="09｜切回任务：快速同步进度"><a href="#09｜切回任务：快速同步进度" class="headerlink" title="09｜切回任务：快速同步进度"></a>09｜切回任务：快速同步进度</h3><figure class="highlight text"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">把从我上一条消息之后发生的所有事情，用高管简报的方式给我快速同步一遍。如果有需要我拍板的待办，直接给出足够我做决定的背景信息；你自己能搞定的事别列出来烦我。</span><br></pre></td></tr></table></figure>
+
+<h2 id="三、四步交接重复工作"><a href="#三、四步交接重复工作" class="headerlink" title="三、四步交接重复工作"></a>三、四步交接重复工作</h2><p>先定义结果，再说明旧做法。第 10 至 13 条可以在同一个对话里依次使用，尤其适合预约处理、信息汇总和定期报告。话术里的“全权负责”表达的是交接意图，工具权限、外部发送和付款等动作仍需按实际授权执行。</p>
+<h3 id="10｜反向采访：先把目标聊清楚"><a href="#10｜反向采访：先把目标聊清楚" class="headerlink" title="10｜反向采访：先把目标聊清楚"></a>10｜反向采访：先把目标聊清楚</h3><figure class="highlight text"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br></pre></td><td class="code"><pre><span class="line">我想把一件长期重复的事交给你全权负责，但我现在还说不太清最终目标该怎么定义。请你像助理一样通过提问来采访我，帮我把想要的结果彻底聊清楚，直到我们定出一个让我满意的目标。</span><br><span class="line"></span><br><span class="line">这件事是：</span><br><span class="line">【简单描述重复工作】</span><br></pre></td></tr></table></figure>
+
+<h3 id="11｜交接旧做法：先核对，不执行"><a href="#11｜交接旧做法：先核对，不执行" class="headerlink" title="11｜交接旧做法：先核对，不执行"></a>11｜交接旧做法：先核对，不执行</h3><figure class="highlight text"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br></pre></td><td class="code"><pre><span class="line">平时我自己为了达成这个目标，一般是这样做的：</span><br><span class="line"></span><br><span class="line">【描述步骤、常用软件、信息来源和验收方法】</span><br><span class="line"></span><br><span class="line">我希望你思考怎么把整件事彻底接过去。在你正式开始干活之前，先用最简单的大白话重述一遍你理解的目标和全流程，让我核对修改。</span><br><span class="line"></span><br><span class="line">现在先不要执行，我们先把流程对齐。</span><br></pre></td></tr></table></figure>
+
+<h3 id="12｜补隐性经验：逐个问，再模拟"><a href="#12｜补隐性经验：逐个问，再模拟" class="headerlink" title="12｜补隐性经验：逐个问，再模拟"></a>12｜补隐性经验：逐个问，再模拟</h3><figure class="highlight text"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br></pre></td><td class="code"><pre><span class="line">帮我找找我刚才漏讲了哪些关键细节。请围绕这四个方面向我提问：</span><br><span class="line"></span><br><span class="line">1. 我平时靠什么做判断。</span><br><span class="line">2. 信息具体从哪里拿。</span><br><span class="line">3. 怎么检查活干对了没有。</span><br><span class="line">4. 遇到什么情况必须停下来找我确认。</span><br><span class="line"></span><br><span class="line">记住每次只问一个问题。全部问完后，再拿几个真实场景和我模拟走一遍，让我给你反馈，确认没问题我们再正式自动化。</span><br></pre></td></tr></table></figure>
+
+<h3 id="13｜改进流程：找可省略和可固化的步骤"><a href="#13｜改进流程：找可省略和可固化的步骤" class="headerlink" title="13｜改进流程：找可省略和可固化的步骤"></a>13｜改进流程：找可省略和可固化的步骤</h3><figure class="highlight text"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br></pre></td><td class="code"><pre><span class="line">对照我最初想要的结果，重新审视一遍我们刚才对齐的流程。如果你发现有更直接、更省事的做法，直接提出来改进。</span><br><span class="line"></span><br><span class="line">顺便告诉我，里面有哪些反复手工搬运的步骤，可以干脆写成固定的小脚本或工作流，以后更稳也更省算力。</span><br></pre></td></tr></table></figure>
+
+<h2 id="四、用原型和代码骨架做选择"><a href="#四、用原型和代码骨架做选择" class="headerlink" title="四、用原型和代码骨架做选择"></a>四、用原型和代码骨架做选择</h2><p>原型适合回答交互、性能和技术可行性问题。跨模块改动则先看接口与状态归属，避免实现写了很多，才发现模块边界划错了。</p>
+<h3 id="14｜功能选型：比较多个可运行原型"><a href="#14｜功能选型：比较多个可运行原型" class="headerlink" title="14｜功能选型：比较多个可运行原型"></a>14｜功能选型：比较多个可运行原型</h3><figure class="highlight text"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br></pre></td><td class="code"><pre><span class="line">不要只给一套方案就开干。请针对这个功能先做出两三个不同思路的可运行小原型。</span><br><span class="line"></span><br><span class="line">凡是靠做实验就能验证清楚的开放问题，自己跑原型找答案，不要停下来问我。</span><br><span class="line"></span><br><span class="line">每个方案都跑起来，并给我对比录屏、截图和实测数据，方便我直接选择。</span><br></pre></td></tr></table></figure>
+
+<h3 id="15｜跨模块大改：先比较两种骨架"><a href="#15｜跨模块大改：先比较两种骨架" class="headerlink" title="15｜跨模块大改：先比较两种骨架"></a>15｜跨模块大改：先比较两种骨架</h3><figure class="highlight text"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br></pre></td><td class="code"><pre><span class="line">在写具体实现代码之前，先顺着调用链摸清这次改动会牵连到的所有模块。</span><br><span class="line"></span><br><span class="line">然后画出两种不同的结构设计，只写核心数据类型、对外接口和模块边界，最后按三条标准二选一：</span><br><span class="line"></span><br><span class="line">1. 每份状态只有一个主人。</span><br><span class="line">2. 每件事只有一种标准做法。</span><br><span class="line">3. 调用方需要知道的细节最少。</span><br><span class="line"></span><br><span class="line">如果写到一半发现到处都在打补丁或强行绕过类型检查，重新审视并调整结构，不要在有问题的骨架上硬补。</span><br></pre></td></tr></table></figure>
+
+<h3 id="16｜大型迁移：拆小步，保持行为一致"><a href="#16｜大型迁移：拆小步，保持行为一致" class="headerlink" title="16｜大型迁移：拆小步，保持行为一致"></a>16｜大型迁移：拆小步，保持行为一致</h3><figure class="highlight text"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br></pre></td><td class="code"><pre><span class="line">把这个大型迁移拆成一批小而独立、每一步都能单独验证的小改动。每一步都必须配好界面或行为回归检查。</span><br><span class="line"></span><br><span class="line">最关键的一条硬要求：迁移完成后，最终表现必须和原来一模一样，哪怕原来就有的旧 Bug 也先原样保留，绝不要在迁移过程中顺手修改业务逻辑。</span><br></pre></td></tr></table></figure>
+
+<p>保留旧 Bug 是为了隔离迁移与业务修复的影响。已知安全漏洞或正在造成损失的问题应单独安排修复，不能用这条要求无限期搁置。</p>
+<h2 id="五、要求运行证据"><a href="#五、要求运行证据" class="headerlink" title="五、要求运行证据"></a>五、要求运行证据</h2><p>让 AI 报告它实际运行了什么、看到了什么。无法运行的部分应写明缺少的环境或数据，不能把推断写成已经通过验收。</p>
+<h3 id="17｜修-Bug：先复现，再交前后证据"><a href="#17｜修-Bug：先复现，再交前后证据" class="headerlink" title="17｜修 Bug：先复现，再交前后证据"></a>17｜修 Bug：先复现，再交前后证据</h3><figure class="highlight text"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br></pre></td><td class="code"><pre><span class="line">一切以实测结果为准，不要靠推理脑补。先实际运行程序，按真实使用路径把这个 Bug 稳定复现出来。</span><br><span class="line"></span><br><span class="line">如果确认能复现再动手修复，最后必须同时交给我三样证据才算完成：</span><br><span class="line"></span><br><span class="line">1. 修之前的失败测试或报错记录。</span><br><span class="line">2. 修之后的通过记录。</span><br><span class="line">3. 修改前后的实测对比录屏或运行日志。</span><br></pre></td></tr></table></figure>
+
+<h3 id="18｜实证排错：只报告验证过的问题"><a href="#18｜实证排错：只报告验证过的问题" class="headerlink" title="18｜实证排错：只报告验证过的问题"></a>18｜实证排错：只报告验证过的问题</h3><figure class="highlight text"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br></pre></td><td class="code"><pre><span class="line">试着把这次改动搞崩。你指出的每一条问题，都必须附上针对真实代码的运行实锤，比如一个跑失败的测试、一段复现脚本或实际报错输出。</span><br><span class="line"></span><br><span class="line">凡是你没实际运行验证过的猜测，包括命名风格、结构偏好和假设未来可能发生的风险，全部删掉不要写。</span><br><span class="line"></span><br><span class="line">如果确实没查出问题，直接说没有发现。没查出问题也是完全合法的结果。</span><br></pre></td></tr></table></figure>
+
+<h3 id="19｜两次失败：验证共同前提"><a href="#19｜两次失败：验证共同前提" class="headerlink" title="19｜两次失败：验证共同前提"></a>19｜两次失败：验证共同前提</h3><figure class="highlight text"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br></pre></td><td class="code"><pre><span class="line">基于同一个思路连续两次修复都没过检查，立刻停手，不要再写第三次补丁。</span><br><span class="line"></span><br><span class="line">先用一句话把前两次修复共同默认的前提写下来，然后设计一个最直接的实验或观测，去验证这个前提本身是不是错的。</span><br><span class="line"></span><br><span class="line">在前提被实测证实之前，禁止继续改代码。</span><br></pre></td></tr></table></figure>
+
+<h2 id="六、减少重复错误，写清楚文档"><a href="#六、减少重复错误，写清楚文档" class="headerlink" title="六、减少重复错误，写清楚文档"></a>六、减少重复错误，写清楚文档</h2><p>文字提醒可以记录判断，但反复出现、又能被机器识别的错误，适合进一步变成类型约束、自动检查或行为测试。</p>
+<h3 id="20｜翻旧账：把重复错误变成检查"><a href="#20｜翻旧账：把重复错误变成检查" class="headerlink" title="20｜翻旧账：把重复错误变成检查"></a>20｜翻旧账：把重复错误变成检查</h3><figure class="highlight text"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br></pre></td><td class="code"><pre><span class="line">请翻阅我最近的聊天记录、代码评审意见和历史提交，把 AI 在这个项目里反复犯的同类错误整理出来。</span><br><span class="line"></span><br><span class="line">每一类重复出现两次以上的坑，都按从硬到软的顺序想办法堵住：</span><br><span class="line"></span><br><span class="line">1. 优先靠调整架构消除。</span><br><span class="line">2. 其次用强类型限制。</span><br><span class="line">3. 再其次写自动检查规则，报错里直接写明正确的替代写法。</span><br><span class="line">4. 然后是行为测试。</span><br><span class="line">5. 文字规则放到最后。</span><br><span class="line"></span><br><span class="line">每一条新加的检查规则，必须拿历史上真踩过的旧错误代码跑一遍，证明它能拦住错误才算验收通过。</span><br></pre></td></tr></table></figure>
+
+<p>使用前提供或授权访问相应记录；工具看不到的聊天与提交，不能凭空补全。</p>
+<h3 id="21｜清理临时补丁和无用注释"><a href="#21｜清理临时补丁和无用注释" class="headerlink" title="21｜清理临时补丁和无用注释"></a>21｜清理临时补丁和无用注释</h3><figure class="highlight text"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br></pre></td><td class="code"><pre><span class="line">扫描这个仓库里所有解释临时变通方案的注释、无用废话注释以及强行关闭检查的标记。</span><br><span class="line"></span><br><span class="line">给我一份清理计划：哪些是掩盖设计问题的临时补丁、应该通过重构解决，哪些废话注释可以直接删掉。</span><br><span class="line"></span><br><span class="line">能转成自动检查规则、禁止以后再出现的，直接一并给出来。</span><br></pre></td></tr></table></figure>
+
+<p>清理时保留源码本身无法说明的背景，例如外部协议限制、兼容性原因和历史决策。是否有注释，不能单独作为代码好坏的判断标准。</p>
+<h3 id="22｜去掉套话，允许直接反对"><a href="#22｜去掉套话，允许直接反对" class="headerlink" title="22｜去掉套话，允许直接反对"></a>22｜去掉套话，允许直接反对</h3><figure class="highlight text"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br></pre></td><td class="code"><pre><span class="line">重写这段文字，彻底去掉 AI 味：</span><br><span class="line"></span><br><span class="line">- 删掉破折号。</span><br><span class="line">- 不要用“不仅是……更是……”这类排比套话。</span><br><span class="line">- 删掉客套开场和客服式结尾。</span><br><span class="line">- 把空洞抽象的大词全部换成具体的动作和数字，不要编造数字。</span><br><span class="line">- 最后逐句检查，凡是能原封不动贴进另一个项目文档里的废话，一律删掉。</span><br><span class="line"></span><br><span class="line">另外请记住：拒绝和反对完全可以接受。如果你觉得某个方案或需求站不住脚，直接指出问题，不要为了顺着我而硬夸。</span><br><span class="line"></span><br><span class="line">待修改文字：</span><br><span class="line">【粘贴文字】</span><br></pre></td></tr></table></figure>
+
+<h2 id="七、两条补充话术"><a href="#七、两条补充话术" class="headerlink" title="七、两条补充话术"></a>七、两条补充话术</h2><h3 id="23｜把别人的经验用到自己身上"><a href="#23｜把别人的经验用到自己身上" class="headerlink" title="23｜把别人的经验用到自己身上"></a>23｜把别人的经验用到自己身上</h3><figure class="highlight text"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">通读上面这段分享，结合你对我工作和日常生活的了解，挑出几个我立刻就能用上的具体改进点子。</span><br></pre></td></tr></table></figure>
+
+<p>如果是新对话，先补一段自己的工作、现有工具和时间限制，让建议有具体落点。</p>
+<h3 id="24｜查老代码的真实来历"><a href="#24｜查老代码的真实来历" class="headerlink" title="24｜查老代码的真实来历"></a>24｜查老代码的真实来历</h3><figure class="highlight text"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br></pre></td><td class="code"><pre><span class="line">不要看代码猜原因，去翻真实的提交记录、历史改动讨论和相关文档，回答为什么这里要这么写。</span><br><span class="line"></span><br><span class="line">直接引用原作者的话，把你自己的推测明确标成推测，记录里查不到的地方老实说查不到。</span><br></pre></td></tr></table></figure>
+
+<h2 id="来源与整理说明"><a href="#来源与整理说明" class="headerlink" title="来源与整理说明"></a>来源与整理说明</h2><p>来源为所提供文章《扒完土豆姐一年 210 条帖和 8 篇长文，我整理出 22 条拿来就能用的 AI 提示词》全文。原文没有附可追溯的帖子与长文链接，因此本文只整理话术，不转述其中关于粉丝、收藏数、使用效果和作者习惯的未核实说法。</p>
+<p>使用建议、适用边界与示例为本次整理补充。复制时替换 <code>【】</code> 中的内容，保留与你当前任务有关的条件即可。</p>
+
+      
+    </div>
+
+    
+    
+    
+
+    <footer class="post-footer">
+        <div class="post-eof"></div>
+      
+    </footer>
+  </article>
+</div>
+
+
+
+
+    
+
+
+<div class="post-block">
+  
+  
+
+  <article itemscope itemtype="http://schema.org/Article" class="post-content" lang="">
+    <link itemprop="mainEntityOfPage" href="https://xinran282.github.io/2026/11/25/PR%20%E6%8F%90%E4%BA%A4%E4%B9%8B%E5%90%8E%EF%BC%8C%E5%A6%82%E4%BD%95%E7%94%A8%20Claude%20Code%20%E6%8E%A5%E6%89%8B%E5%90%8E%E7%BB%AD%E5%B7%A5%E4%BD%9C/">
+
+    <span hidden itemprop="author" itemscope itemtype="http://schema.org/Person">
+      <meta itemprop="image" content="/images/avatar.jpg">
+      <meta itemprop="name" content="欣然">
+    </span>
+
+    <span hidden itemprop="publisher" itemscope itemtype="http://schema.org/Organization">
+      <meta itemprop="name" content="欣然的备忘录">
+      <meta itemprop="description" content="">
+    </span>
+
+    <span hidden itemprop="post" itemscope itemtype="http://schema.org/CreativeWork">
+      <meta itemprop="name" content=" | 欣然的备忘录">
+      <meta itemprop="description" content="">
+    </span>
+      <header class="post-header">
+        <h2 class="post-title" itemprop="name headline">
+          <a href="/2026/11/25/PR%20%E6%8F%90%E4%BA%A4%E4%B9%8B%E5%90%8E%EF%BC%8C%E5%A6%82%E4%BD%95%E7%94%A8%20Claude%20Code%20%E6%8E%A5%E6%89%8B%E5%90%8E%E7%BB%AD%E5%B7%A5%E4%BD%9C/" class="post-title-link" itemprop="url">PR 提交之后，如何用 Claude Code 接手后续工作</a>
+        </h2>
+
+        <div class="post-meta-container">
+          <div class="post-meta">
+    <span class="post-meta-item">
+      <span class="post-meta-item-icon">
+        <i class="far fa-calendar"></i>
+      </span>
+      <span class="post-meta-item-text">发表于</span>
+      
+
+      <time title="创建时间：2026-11-25 14:08:06 / 修改时间：14:22:44" itemprop="dateCreated datePublished" datetime="2026-11-25T14:08:06+08:00">2026-11-25</time>
     </span>
     <span class="post-meta-item">
       <span class="post-meta-item-icon">
@@ -312,103 +760,491 @@
     
     
     <div class="post-body" itemprop="articleBody">
-          <p>当 AI 写代码的速度超过人逐行阅读的速度，团队该怎样保证质量？Claude Code 团队的做法是：让自动验证和 AI 审查覆盖大部分常规问题，按变更风险安排人工审批，再用渐进发布和快速回滚处理漏网之鱼。</p>
-<p>他们优化的是每次变更消耗的人工时间，同时要求回滚和事故不能增加。这个时间账既包括审查，也包括出了问题后的修复；少看几分钟代码，却多花几小时救火，不能算提高效率。</p>
-<p>本文根据 Addy Osmani、Morgan Westlee Lunt 和 Qing Wang 于 2026 年 10 月 15 日发表的 <a target="_blank" rel="noopener" href="https://claude.dev/blog/solving-code-review-at-anthropic/">《How the Claude Code team does code review》</a> 整理。文中的运行数据来自团队自述，不能直接当作其他团队采用同一流程后的效果承诺。</p>
-<h2 id="代码增长之后，审查要回答什么问题"><a href="#代码增长之后，审查要回答什么问题" class="headerlink" title="代码增长之后，审查要回答什么问题"></a>代码增长之后，审查要回答什么问题</h2><p>原文称，Claude 编写了 Claude Code 自身约 90% 的代码。2026 年 6 月到 9 月，Claude Code 代码库合并的拉取请求（PR）数量增长超过一倍，需要回滚的 PR 占比下降超过 40%。这是回滚占比的变化，不能读成回滚次数减少了 40%。</p>
-<p>另一个数字来自 Anthropic 的 monorepo：每日落地的变更从当年 5 月约 2,500 个增至 9 月超过 30,000 个。Claude Code 使用独立仓库，这个数字只能说明公司整体面临的规模压力。</p>
-<p>在这种速度下，“有没有人读过每一行”很难完整衡量审查质量。团队转而问：这次变更可能怎样出错，哪种检查最适合发现它？</p>
-<p>这个问题也改变了审查的时机。审查从提交 PR 后等待同事的一个环节，逐渐前移到编写过程。等人开始看时，代码通常已经经过至少一轮 Claude 审查和修复。</p>
-<h2 id="从本地验证到上线，检查分布在整条路径上"><a href="#从本地验证到上线，检查分布在整条路径上" class="headerlink" title="从本地验证到上线，检查分布在整条路径上"></a>从本地验证到上线，检查分布在整条路径上</h2><p>各层检查都有遗漏。团队把它们串起来，并为上线后的恢复保留手段。</p>
+          <p>PR 提交后，CI 失败、评审意见和合并冲突会把开发者一次次拉回旧任务。Claude Code 的 <code>/ship</code> 和 <code>/steward</code> 可以接手其中范围明确的维护，让作者把时间留给需求与设计判断。</p>
+<p>这套做法适合需要持续跟进 PR 的开发者。先注意一个直接影响使用的条件：<strong>原生 Windows 不会启动本地 watch（持续跟进）</strong>；<code>/ship</code> 可以创建并审查 PR，但不能据此判断后续维护已经开始。官方文档还要求在终端中的 Claude Code CLI 运行，会话和机器需要保持工作状态。</p>
+<p>Addy Osmani 的 <a target="_blank" rel="noopener" href="https://claude.dev/blog/the-work-after-you-open-a-pr/">原文</a> 从个人命令讲到团队审批策略。实际采用时，可以先跑通自己的 PR，再把反复出现的经验写进仓库，最后考虑团队自动化。</p>
+<h2 id="先把审查和维护分开"><a href="#先把审查和维护分开" class="headerlink" title="先把审查和维护分开"></a>先把审查和维护分开</h2><p>几个名字相似的入口，承担的工作并不相同：</p>
 <table>
 <thead>
 <tr>
-<th>阶段</th>
-<th>主要动作</th>
-<th>作用</th>
+<th>入口</th>
+<th>做什么</th>
+<th>在哪里运行</th>
 </tr>
 </thead>
 <tbody><tr>
-<td>提交 PR 前</td>
-<td>运行测试、构建、lint，由新上下文中的另一个 agent 审查 diff</td>
-<td>先消化常规错误，提供可检查的结果</td>
+<td><code>/code-review</code></td>
+<td>检查代码的正确性问题</td>
+<td>当前会话</td>
 </tr>
 <tr>
-<td>PR 阶段</td>
-<td>必需 CI、AI 代码审查、独立安全审查</td>
-<td>检查行为、系统影响和安全问题</td>
+<td><code>/ship</code></td>
+<td>创建 PR、审查并持续跟进</td>
+<td>本地 CLI 会话</td>
 </tr>
 <tr>
-<td>审批阶段</td>
-<td>分类器判断风险，敏感路径设硬规则</td>
-<td>决定是否需要人工，以及需要几人</td>
+<td><code>/steward</code></td>
+<td>跟进已有 PR，跳过初始审查</td>
+<td>本地 CLI 会话</td>
 </tr>
 <tr>
-<td>合并阶段</td>
-<td>合并队列在最新主分支上重新检查</td>
-<td>发现多个变更组合后的冲突</td>
-</tr>
-<tr>
-<td>发布阶段</td>
-<td>功能开关、内部试用、分渠道发布</td>
-<td>限制问题影响的范围</td>
-</tr>
-<tr>
-<td>上线之后</td>
-<td>作者和值班工程师观察，关闭开关、修复或回滚</td>
-<td>尽快发现并恢复异常</td>
+<td>Claude Ship</td>
+<td>由团队配置审查、维护和审批服务</td>
+<td>默认在 Anthropic 云端</td>
 </tr>
 </tbody></table>
-<h3 id="先要求-agent-给出验证结果"><a href="#先要求-agent-给出验证结果" class="headerlink" title="先要求 agent 给出验证结果"></a>先要求 agent 给出验证结果</h3><p>团队会给 Claude 能实际运行的检查，例如测试、构建，或用于比对设计的界面截图，并要求展示输出。这样，完成声明就有了可核验的依据。</p>
-<p>随后，由另一个处于新上下文中的 agent 审查 diff。原文还提到，一些工程师会在提交前运行查 bug、简化改动和端到端验证的内部技能；界面变更还会核对设计规范。</p>
-<p>反复出现的审查意见，会被写回工具和规则。适合机械判断的问题加入 lint；项目背景与约定写入 <code>CLAUDE.md</code>；某个模块的审查重点写入 <code>REVIEW.md</code>。</p>
-<p>这两类文档各有用途。<code>CLAUDE.md</code> 介绍技术栈、目标和约定，保持简短，复杂内容链接到其他文档。由代码负责人维护的 <code>REVIEW.md</code> 则说明本模块怎样才算出错：文档可能陈述失实，配置可能把请求路由到错误位置。它还应限制琐碎意见，列明可跳过的路径，要求审查意见给出文件和行号证据。</p>
-<h3 id="让-AI-审查意见也接受核验"><a href="#让-AI-审查意见也接受核验" class="headerlink" title="让 AI 审查意见也接受核验"></a>让 AI 审查意见也接受核验</h3><p>每个 PR 都会先经过 Claude 审查。审查会结合仓库和 PR 声明的意图，判断改动是否解决问题、是否适合现有系统，以及是否破坏其他功能。修 bug 时，还要检查是否触及根因。</p>
-<p>多个 agent 会并行找问题，再由另一组 agent 对发现进行核验和投票。只有达到认可门槛的发现才会发布。纯风格、诊断类或清理类意见会被过滤，保留下来的意见按严重程度排列，并标注 Important、Nit 或 Pre-existing，避免把原有问题算到本次改动头上。</p>
-<p>团队报告，研究预览推出后，收到实质性审查意见的内部 PR 占比从 16% 升至 54%。这个指标说明更多 PR 得到了具体反馈，单凭它还无法判断发现的准确率或实际减少的事故数量。</p>
-<p>每条发现都要处理：修复，或者给出理由后关闭讨论。安全审查单独执行。代码审查或安全审查中还有未关闭的发现时，PR 就不能合并。允许说明理由后关闭，也给误报留下了处理出口。</p>
-<p>CI 则承担确定性的检查：lint、类型、多平台测试、构建和打包。PR 模板要求说明如何测试、如何撤销；Claude 可以填写，但发起变更的人需要确认。</p>
-<h2 id="人工审批按风险分配，责任落到具体的人"><a href="#人工审批按风险分配，责任落到具体的人" class="headerlink" title="人工审批按风险分配，责任落到具体的人"></a>人工审批按风险分配，责任落到具体的人</h2><p>团队的目标是让多数 PR 在最多一名人类参与的情况下合并，这个人可以是作者。具体审批数量取决于变更风险。</p>
+<p>尤其要分清本地 <code>/steward</code> 与云端 PR Steward：前者以你的身份运行、消耗你的额度；后者由管理员启用，以 <code>claude[bot]</code> 身份工作。个人试用本地命令，不需要先让管理员部署整套服务。</p>
+<p>先在当前分支运行 <code>/code-review</code>，观察它找对了什么、漏掉了什么。原文指出，本地审查读取 <code>CLAUDE.md</code>，不读取 <code>REVIEW.md</code>；规则放错文件，审查结果可能没有变化。</p>
+<h2 id="一次完整试用应该怎么做"><a href="#一次完整试用应该怎么做" class="headerlink" title="一次完整试用应该怎么做"></a>一次完整试用应该怎么做</h2><p>以 GitHub 上自己创建的 PR 为例：先查看 <code>git status</code>，确认哪些文件会进入提交；在终端登录 GitHub CLI，给 watch 留出独立 checkout。下一项工作放到另一个 worktree，避免切走它正在维护的分支。</p>
+<p>在 Claude Code 提示符里按需要选择命令：</p>
+<figure class="highlight text"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br></pre></td><td class="code"><pre><span class="line">/ship          # 创建或跟进 PR，先做审查</span><br><span class="line">/steward 41    # 只维护自己已有的 PR 41</span><br><span class="line">/ship stop     # 结束持续跟进</span><br></pre></td></tr></table></figure>
+
+<p><code>/ship</code> 可能提交工作区修改、推送分支并创建 PR。提交范围类似 <code>git add -A</code>，包括未忽略的新文件；执行前应检查文件内容，不能只依赖按文件名识别秘密。官方文档说明，它会给出可按 Esc 取消的提示，等待几秒后继续，不会等你明确点击确认。公开仓库不会自动提交未提交的修改，应先自行提交。</p>
+<p>审查结束后，watch 会修复它判断有效的问题，处理失败检查、冲突和评审意见。在 GitHub PR 上，最长运行七天，合并或关闭后结束。需要无人值守时使用 auto mode；其他交互权限模式可能停在提示处，bypass-permissions 模式则不会启动 watch。</p>
+<p>这部分行为有版本差异。例如官方文档标明，v2.1.331 调整了已有 PR 的提交行为。因此，首次使用应对照 <a target="_blank" rel="noopener" href="https://code.claude.com/docs/en/ship-command">命令文档</a> 的前置条件与提交规则，不能把“没有创建新 PR”理解成“不会推送任何内容”。</p>
+<p><code>/steward</code> 不补做初始审查；watch 无法启动时，它也不会转去做审查。原文建议把失败检查、反复冲突交给它，把 API 重设计和需求扩展留给作者。针对同一问题，原文给出的重试边界是最多推送三次修复，再汇报尝试过的方案。</p>
+<h2 id="自动维护仍然使用你的执行权限"><a href="#自动维护仍然使用你的执行权限" class="headerlink" title="自动维护仍然使用你的执行权限"></a>自动维护仍然使用你的执行权限</h2><p>watch 会合入基础分支、执行测试，并使用你的 Git 与 GitHub 身份。能向相关分支写入代码的人，就可能影响随后在你机器上运行的程序。因此，应只在信任相关协作者的仓库里使用。</p>
+<p>无人值守时，Claude Code 会阻止直接合并、批准和强制推送等命令，但这些限制不覆盖一切：测试脚本仍使用你的凭据，交互消息也可能改变当前轮次的限制。已有 auto-merge 时，一次修复足以让 GitHub 的合并条件成立。</p>
+<p>watch 的部分 Git 操作会跳过仓库 Git hooks。必须执行的检查应放到 CI 和分支规则中。首次运行前用 <code>/ship terms</code> 查看限制，并留在机器旁观察用量与实际修改；本地持续运行会消耗你的套餐额度或 API 用量。</p>
+<h2 id="重复出现的经验，才值得写成规则"><a href="#重复出现的经验，才值得写成规则" class="headerlink" title="重复出现的经验，才值得写成规则"></a>重复出现的经验，才值得写成规则</h2><p>跑过几个 PR 后，记录那些反复需要解释的事情：查询必须带租户范围，应用怎样启动，哪个检查容易偶发失败。规则要放进实际执行者会读取的文件。</p>
 <table>
 <thead>
 <tr>
-<th>风险</th>
-<th>原文中的例子</th>
-<th>人工审批要求</th>
+<th>需要记录的内容</th>
+<th>文件</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>代码约定、本地审查应关注的问题</td>
+<td><code>CLAUDE.md</code></td>
+</tr>
+<tr>
+<td>云端 Code Review 的审查规则</td>
+<td><code>REVIEW.md</code></td>
+</tr>
+<tr>
+<td>启动应用、走通改动、报告验证结果</td>
+<td><code>.claude/skills/verify/SKILL.md</code></td>
+</tr>
+<tr>
+<td>如何维护 PR、推送前运行什么检查</td>
+<td><code>.claude/skills/steward/SKILL.md</code></td>
+</tr>
+</tbody></table>
+<p>比如两次评审都发现查询缺少租户检查，就可以写成明确规则。原文作者团队要求，同一模式至少在两个 PR 出现，才考虑纳入规则，再由人审查新增规则的 PR。过期规则也要删除。</p>
+<p>验证步骤应能直接执行：使用什么启动命令，怎样判断服务就绪，用哪个测试账号，操作哪个流程，最后报告看到了什么。先实际跑通几次，避免把不稳定步骤固化下来。</p>
+<p>本地 watch 读取当前 checkout 中的 steward skill；云端 PR Steward 读取默认分支。规则本地有效，不代表云端已经生效。这类文件会影响代理行为，修改时应像 CI 配置一样审查。</p>
+<h2 id="团队推广，先观察审批结果"><a href="#团队推广，先观察审批结果" class="headerlink" title="团队推广，先观察审批结果"></a>团队推广，先观察审批结果</h2><p>个人流程稳定后，再与管理员商量小范围试点：一个仓库、少数参与者、明确预算，保留默认分支保护和人工复核。PR Steward 负责维护，本身不负责批准或合并。</p>
+<p>原文建议让 Claude Approvals 先运行在 <code>observe</code> 模式，记录“如果执行策略，会怎样判断”。一两周后回看真实 PR，重点检查那些策略认为可以通过、人工却要求修改的案例，再决定是否启用批准或强制检查。</p>
+<p>这里有两点会直接影响决策。第一，观察模式不等于免费：策略引用 Code Review 或分类器时，仍可能启动收费任务。第二，Claude 的批准会计入 GitHub approval；如果分支只要求一次批准，再配合 auto-merge，就可能不再等待另一位人类操作。</p>
+<p>认证、计费、CI 等需要独立复核的路径，应明确要求非作者的人类批准，并把审批策略与 GitHub 分支规则一起检查。完整 YAML 和高级覆盖规则可回到原文查阅，不宜未经试点就直接照搬。</p>
+<p>从一次本地审查开始，记录误报与遗漏，再尝试一条范围明确的维护任务。代理可以减少重复跟进，但调用它的人仍要对改动负责；测试、扫描器和既有评审机制继续保留。</p>
+<h2 id="参考资料"><a href="#参考资料" class="headerlink" title="参考资料"></a>参考资料</h2><ul>
+<li>Addy Osmani：<a target="_blank" rel="noopener" href="https://claude.dev/blog/the-work-after-you-open-a-pr/">A practical guide to shipping with Claude Code</a></li>
+<li>Claude Code 官方文档：<a target="_blank" rel="noopener" href="https://code.claude.com/docs/en/ship-command">Get a pull request ready with &#x2F;ship and &#x2F;steward</a></li>
+</ul>
+
+      
+    </div>
+
+    
+    
+    
+
+    <footer class="post-footer">
+        <div class="post-eof"></div>
+      
+    </footer>
+  </article>
+</div>
+
+
+
+
+    
+
+
+<div class="post-block">
+  
+  
+
+  <article itemscope itemtype="http://schema.org/Article" class="post-content" lang="">
+    <link itemprop="mainEntityOfPage" href="https://xinran282.github.io/2026/11/24/Pstack%20%E6%8F%92%E4%BB%B6%E6%8A%80%E8%83%BD%E8%AF%A6%E8%A7%A3%EF%BC%9A%E4%BB%8E%E4%BB%BB%E5%8A%A1%E8%B7%AF%E7%94%B1%E5%88%B0%E8%BF%90%E8%A1%8C%E9%AA%8C%E8%AF%81%E4%B8%8E%E8%87%AA%E5%8A%A8%E4%BA%A4%E4%BB%98/">
+
+    <span hidden itemprop="author" itemscope itemtype="http://schema.org/Person">
+      <meta itemprop="image" content="/images/avatar.jpg">
+      <meta itemprop="name" content="欣然">
+    </span>
+
+    <span hidden itemprop="publisher" itemscope itemtype="http://schema.org/Organization">
+      <meta itemprop="name" content="欣然的备忘录">
+      <meta itemprop="description" content="">
+    </span>
+
+    <span hidden itemprop="post" itemscope itemtype="http://schema.org/CreativeWork">
+      <meta itemprop="name" content=" | 欣然的备忘录">
+      <meta itemprop="description" content="">
+    </span>
+      <header class="post-header">
+        <h2 class="post-title" itemprop="name headline">
+          <a href="/2026/11/24/Pstack%20%E6%8F%92%E4%BB%B6%E6%8A%80%E8%83%BD%E8%AF%A6%E8%A7%A3%EF%BC%9A%E4%BB%8E%E4%BB%BB%E5%8A%A1%E8%B7%AF%E7%94%B1%E5%88%B0%E8%BF%90%E8%A1%8C%E9%AA%8C%E8%AF%81%E4%B8%8E%E8%87%AA%E5%8A%A8%E4%BA%A4%E4%BB%98/" class="post-title-link" itemprop="url">Pstack 插件技能详解：从任务路由到运行验证与自动交付</a>
+        </h2>
+
+        <div class="post-meta-container">
+          <div class="post-meta">
+    <span class="post-meta-item">
+      <span class="post-meta-item-icon">
+        <i class="far fa-calendar"></i>
+      </span>
+      <span class="post-meta-item-text">发表于</span>
+      
+
+      <time title="创建时间：2026-11-24 09:21:13 / 修改时间：09:30:29" itemprop="dateCreated datePublished" datetime="2026-11-24T09:21:13+08:00">2026-11-24</time>
+    </span>
+    <span class="post-meta-item">
+      <span class="post-meta-item-icon">
+        <i class="far fa-folder"></i>
+      </span>
+      <span class="post-meta-item-text">分类于</span>
+        <span itemprop="about" itemscope itemtype="http://schema.org/Thing">
+          <a href="/categories/AI-%E5%B7%A5%E7%A8%8B/" itemprop="url" rel="index"><span itemprop="name">AI 工程</span></a>
+        </span>
+    </span>
+
+  
+</div>
+
+        </div>
+      </header>
+
+    
+    
+    
+    <div class="post-body" itemprop="articleBody">
+          <p>基于 Cursor 官方仓库，逐项分析 Pstack 的 35 个工作流技能、24 个工程原则和 22 个任务剧本，解释加载机制、多模型协作、TLA+ 状态检查、验证技能生成与自动交付边界。</p>
+          <!--noindex-->
+            <div class="post-button">
+              <a class="btn" href="/2026/11/24/Pstack%20%E6%8F%92%E4%BB%B6%E6%8A%80%E8%83%BD%E8%AF%A6%E8%A7%A3%EF%BC%9A%E4%BB%8E%E4%BB%BB%E5%8A%A1%E8%B7%AF%E7%94%B1%E5%88%B0%E8%BF%90%E8%A1%8C%E9%AA%8C%E8%AF%81%E4%B8%8E%E8%87%AA%E5%8A%A8%E4%BA%A4%E4%BB%98/">
+                阅读全文 &raquo;
+              </a>
+            </div>
+          <!--/noindex-->
+        
+      
+    </div>
+
+    
+    
+    
+
+    <footer class="post-footer">
+        <div class="post-eof"></div>
+      
+    </footer>
+  </article>
+</div>
+
+
+
+
+    
+
+
+<div class="post-block">
+  
+  
+
+  <article itemscope itemtype="http://schema.org/Article" class="post-content" lang="">
+    <link itemprop="mainEntityOfPage" href="https://xinran282.github.io/2026/11/23/Lauren%20Tan%20%E6%BC%94%E8%AE%B2%E8%A6%81%E7%82%B9%EF%BC%9A%E8%AE%A9%20AI%20%E4%BB%A3%E7%A0%81%E8%B4%A8%E9%87%8F%E8%B7%9F%E4%B8%8A%E4%BA%A7%E5%87%BA%E9%80%9F%E5%BA%A6/">
+
+    <span hidden itemprop="author" itemscope itemtype="http://schema.org/Person">
+      <meta itemprop="image" content="/images/avatar.jpg">
+      <meta itemprop="name" content="欣然">
+    </span>
+
+    <span hidden itemprop="publisher" itemscope itemtype="http://schema.org/Organization">
+      <meta itemprop="name" content="欣然的备忘录">
+      <meta itemprop="description" content="">
+    </span>
+
+    <span hidden itemprop="post" itemscope itemtype="http://schema.org/CreativeWork">
+      <meta itemprop="name" content=" | 欣然的备忘录">
+      <meta itemprop="description" content="">
+    </span>
+      <header class="post-header">
+        <h2 class="post-title" itemprop="name headline">
+          <a href="/2026/11/23/Lauren%20Tan%20%E6%BC%94%E8%AE%B2%E8%A6%81%E7%82%B9%EF%BC%9A%E8%AE%A9%20AI%20%E4%BB%A3%E7%A0%81%E8%B4%A8%E9%87%8F%E8%B7%9F%E4%B8%8A%E4%BA%A7%E5%87%BA%E9%80%9F%E5%BA%A6/" class="post-title-link" itemprop="url">Lauren Tan 演讲要点：让 AI 代码质量跟上产出速度</a>
+        </h2>
+
+        <div class="post-meta-container">
+          <div class="post-meta">
+    <span class="post-meta-item">
+      <span class="post-meta-item-icon">
+        <i class="far fa-calendar"></i>
+      </span>
+      <span class="post-meta-item-text">发表于</span>
+      
+
+      <time title="创建时间：2026-11-23 11:17:54 / 修改时间：11:20:13" itemprop="dateCreated datePublished" datetime="2026-11-23T11:17:54+08:00">2026-11-23</time>
+    </span>
+    <span class="post-meta-item">
+      <span class="post-meta-item-icon">
+        <i class="far fa-folder"></i>
+      </span>
+      <span class="post-meta-item-text">分类于</span>
+        <span itemprop="about" itemscope itemtype="http://schema.org/Thing">
+          <a href="/categories/%E8%BD%AF%E4%BB%B6%E5%B7%A5%E7%A8%8B/" itemprop="url" rel="index"><span itemprop="name">软件工程</span></a>
+        </span>
+    </span>
+
+  
+</div>
+
+        </div>
+      </header>
+
+    
+    
+    
+    <div class="post-body" itemprop="articleBody">
+          <p>解读 Lauren Tan《All Code Is Slop (Except Mine)》：把纠错变成架构约束和自动检查，用功能地图、运行证据与状态图验证行为，并介绍相关公开 skill。</p>
+          <!--noindex-->
+            <div class="post-button">
+              <a class="btn" href="/2026/11/23/Lauren%20Tan%20%E6%BC%94%E8%AE%B2%E8%A6%81%E7%82%B9%EF%BC%9A%E8%AE%A9%20AI%20%E4%BB%A3%E7%A0%81%E8%B4%A8%E9%87%8F%E8%B7%9F%E4%B8%8A%E4%BA%A7%E5%87%BA%E9%80%9F%E5%BA%A6/">
+                阅读全文 &raquo;
+              </a>
+            </div>
+          <!--/noindex-->
+        
+      
+    </div>
+
+    
+    
+    
+
+    <footer class="post-footer">
+        <div class="post-eof"></div>
+      
+    </footer>
+  </article>
+</div>
+
+
+
+
+    
+
+
+<div class="post-block">
+  
+  
+
+  <article itemscope itemtype="http://schema.org/Article" class="post-content" lang="">
+    <link itemprop="mainEntityOfPage" href="https://xinran282.github.io/2026/11/20/%E5%A4%9A%E6%99%BA%E8%83%BD%E4%BD%93%E7%B3%BB%E7%BB%9F%E6%80%8E%E4%B9%88%E6%90%AD%EF%BC%9A%E7%94%A8%E4%B8%80%E4%B8%AA%E6%99%9A%E9%A4%90%E4%BE%8B%E5%AD%90%E8%AE%B2%E6%B8%85%E4%B8%89%E7%A7%8D%E5%8D%8F%E4%BD%9C%E6%A8%A1%E5%BC%8F/">
+
+    <span hidden itemprop="author" itemscope itemtype="http://schema.org/Person">
+      <meta itemprop="image" content="/images/avatar.jpg">
+      <meta itemprop="name" content="欣然">
+    </span>
+
+    <span hidden itemprop="publisher" itemscope itemtype="http://schema.org/Organization">
+      <meta itemprop="name" content="欣然的备忘录">
+      <meta itemprop="description" content="">
+    </span>
+
+    <span hidden itemprop="post" itemscope itemtype="http://schema.org/CreativeWork">
+      <meta itemprop="name" content=" | 欣然的备忘录">
+      <meta itemprop="description" content="">
+    </span>
+      <header class="post-header">
+        <h2 class="post-title" itemprop="name headline">
+          <a href="/2026/11/20/%E5%A4%9A%E6%99%BA%E8%83%BD%E4%BD%93%E7%B3%BB%E7%BB%9F%E6%80%8E%E4%B9%88%E6%90%AD%EF%BC%9A%E7%94%A8%E4%B8%80%E4%B8%AA%E6%99%9A%E9%A4%90%E4%BE%8B%E5%AD%90%E8%AE%B2%E6%B8%85%E4%B8%89%E7%A7%8D%E5%8D%8F%E4%BD%9C%E6%A8%A1%E5%BC%8F/" class="post-title-link" itemprop="url">多智能体系统怎么搭：用一个晚餐例子讲清三种协作模式</a>
+        </h2>
+
+        <div class="post-meta-container">
+          <div class="post-meta">
+    <span class="post-meta-item">
+      <span class="post-meta-item-icon">
+        <i class="far fa-calendar"></i>
+      </span>
+      <span class="post-meta-item-text">发表于</span>
+      
+
+      <time title="创建时间：2026-11-20 14:16:22 / 修改时间：14:18:25" itemprop="dateCreated datePublished" datetime="2026-11-20T14:16:22+08:00">2026-11-20</time>
+    </span>
+    <span class="post-meta-item">
+      <span class="post-meta-item-icon">
+        <i class="far fa-folder"></i>
+      </span>
+      <span class="post-meta-item-text">分类于</span>
+        <span itemprop="about" itemscope itemtype="http://schema.org/Thing">
+          <a href="/categories/%E4%BA%BA%E5%B7%A5%E6%99%BA%E8%83%BD/" itemprop="url" rel="index"><span itemprop="name">人工智能</span></a>
+        </span>
+    </span>
+
+  
+</div>
+
+        </div>
+      </header>
+
+    
+    
+    
+    <div class="post-body" itemprop="articleBody">
+          <p>用晚餐推荐解释流水线、调度者和黑板三种多智能体模式，并结合 Stormwise 的预警实验，讨论数据交接、循环、预算和自动评估中的常见问题。</p>
+          <!--noindex-->
+            <div class="post-button">
+              <a class="btn" href="/2026/11/20/%E5%A4%9A%E6%99%BA%E8%83%BD%E4%BD%93%E7%B3%BB%E7%BB%9F%E6%80%8E%E4%B9%88%E6%90%AD%EF%BC%9A%E7%94%A8%E4%B8%80%E4%B8%AA%E6%99%9A%E9%A4%90%E4%BE%8B%E5%AD%90%E8%AE%B2%E6%B8%85%E4%B8%89%E7%A7%8D%E5%8D%8F%E4%BD%9C%E6%A8%A1%E5%BC%8F/">
+                阅读全文 &raquo;
+              </a>
+            </div>
+          <!--/noindex-->
+        
+      
+    </div>
+
+    
+    
+    
+
+    <footer class="post-footer">
+        <div class="post-eof"></div>
+      
+    </footer>
+  </article>
+</div>
+
+
+
+
+    
+
+
+<div class="post-block">
+  
+  
+
+  <article itemscope itemtype="http://schema.org/Article" class="post-content" lang="">
+    <link itemprop="mainEntityOfPage" href="https://xinran282.github.io/2026/11/18/Claude%20Code%20%E5%9B%A2%E9%98%9F%E5%A6%82%E4%BD%95%E5%81%9A%E4%BB%A3%E7%A0%81%E5%AE%A1%E6%9F%A5%EF%BC%9A%E6%8C%81%E7%BB%AD%E9%AA%8C%E8%AF%81%E3%80%81%E9%A3%8E%E9%99%A9%E5%88%86%E7%BA%A7%E4%B8%8E%E5%BF%AB%E9%80%9F%E5%9B%9E%E6%BB%9A/">
+
+    <span hidden itemprop="author" itemscope itemtype="http://schema.org/Person">
+      <meta itemprop="image" content="/images/avatar.jpg">
+      <meta itemprop="name" content="欣然">
+    </span>
+
+    <span hidden itemprop="publisher" itemscope itemtype="http://schema.org/Organization">
+      <meta itemprop="name" content="欣然的备忘录">
+      <meta itemprop="description" content="">
+    </span>
+
+    <span hidden itemprop="post" itemscope itemtype="http://schema.org/CreativeWork">
+      <meta itemprop="name" content=" | 欣然的备忘录">
+      <meta itemprop="description" content="">
+    </span>
+      <header class="post-header">
+        <h2 class="post-title" itemprop="name headline">
+          <a href="/2026/11/18/Claude%20Code%20%E5%9B%A2%E9%98%9F%E5%A6%82%E4%BD%95%E5%81%9A%E4%BB%A3%E7%A0%81%E5%AE%A1%E6%9F%A5%EF%BC%9A%E6%8C%81%E7%BB%AD%E9%AA%8C%E8%AF%81%E3%80%81%E9%A3%8E%E9%99%A9%E5%88%86%E7%BA%A7%E4%B8%8E%E5%BF%AB%E9%80%9F%E5%9B%9E%E6%BB%9A/" class="post-title-link" itemprop="url">Claude Code 团队如何做代码审查：持续验证、风险分级与快速回滚</a>
+        </h2>
+
+        <div class="post-meta-container">
+          <div class="post-meta">
+    <span class="post-meta-item">
+      <span class="post-meta-item-icon">
+        <i class="far fa-calendar"></i>
+      </span>
+      <span class="post-meta-item-text">发表于</span>
+      
+
+      <time title="创建时间：2026-11-18 15:19:51 / 修改时间：15:21:35" itemprop="dateCreated datePublished" datetime="2026-11-18T15:19:51+08:00">2026-11-18</time>
+    </span>
+    <span class="post-meta-item">
+      <span class="post-meta-item-icon">
+        <i class="far fa-folder"></i>
+      </span>
+      <span class="post-meta-item-text">分类于</span>
+        <span itemprop="about" itemscope itemtype="http://schema.org/Thing">
+          <a href="/categories/%E8%BD%AF%E4%BB%B6%E5%B7%A5%E7%A8%8B/" itemprop="url" rel="index"><span itemprop="name">软件工程</span></a>
+        </span>
+    </span>
+
+  
+</div>
+
+        </div>
+      </header>
+
+    
+    
+    
+    <div class="post-body" itemprop="articleBody">
+          <p>代码由智能体大量生成之后，人工逐行阅读很容易成为交付瓶颈。Claude Code 团队的做法是把审查分散到开发、合并和发布的全过程：机器负责大部分代码阅读，人根据风险参与决策，发布后仍保留明确的责任人和快速恢复手段。</p>
+<p>他们衡量这套流程的标准很实际：每次变更消耗的人工时间能否下降，同时不增加回滚和事故。少花时间审批，如果换来更多时间救火，就没有节省成本。</p>
+<p>在 2026 年 10 月发布的文章中，团队报告：6 月至 9 月，Claude Code 代码库合并的拉取请求（PR）数量增长超过一倍，需要撤销的 PR 占比下降超过 40%。这是团队对自身流程的观察，不能单凭这组数据断定某个审查工具带来了全部改善。</p>
+<h2 id="审查从提交-PR-之前开始"><a href="#审查从提交-PR-之前开始" class="headerlink" title="审查从提交 PR 之前开始"></a>审查从提交 PR 之前开始</h2><p>传统流程往往是写完代码、打开 PR，再等同事检查。Claude Code 团队把不少检查提前到了本地开发阶段。</p>
+<p>工程师会给 Claude 可以执行的验证方式，例如测试、构建命令，或用来对照设计的截图，并要求它展示执行结果。随后，让另一个拥有全新上下文的智能体审阅 diff，避免审查完全沿用编写者的思路。</p>
+<p>不少成员还会运行内部技能，分别查找缺陷、简化改动、验证端到端行为；界面变更还要对照设计规范。这里的基础是可检查的证据：跑了什么、结果是什么，读者能据此判断验证覆盖了哪些行为。</p>
+<p>反复出现的问题则被写回规则或工具中。能用 lint 规则解决的，就不必每次重新解释。项目说明与审查说明也各有用途：</p>
+<table>
+<thead>
+<tr>
+<th>文件</th>
+<th>主要内容</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>CLAUDE.md</code></td>
+<td>技术栈、项目约定、目标与非目标；保持简短，需要时链接到其他文档</td>
+</tr>
+<tr>
+<td><code>REVIEW.md</code></td>
+<td>某个模块最怕出现的失败、跳过哪些路径、如何限制琐碎意见，以及问题应提供什么证据</td>
+</tr>
+</tbody></table>
+<p>原文给出的例子很具体：文档的失败可能是“说了假话”，配置的失败可能是“把请求路由错了”。这样的描述比泛泛要求“关注质量”更容易指导审查。团队还会单独检查审查器是否真的遵守了 <code>REVIEW.md</code>。</p>
+<h2 id="一个-PR-要经过哪些检查"><a href="#一个-PR-要经过哪些检查" class="headerlink" title="一个 PR 要经过哪些检查"></a>一个 PR 要经过哪些检查</h2><p>每个 PR 在交给人之前都会接受 Claude 审查。审查器结合整个仓库和 PR 声明的意图阅读改动，检查它是否解决了问题、是否适合现有系统，以及是否破坏其他行为。修复缺陷时，还会追问是否处理了根因。</p>
+<p>多个智能体并行查找问题，另一组智能体再验证候选发现。只有获得足够认可的发现才会发布。团队会过滤只涉及风格、诊断信息或清理工作的候选项，并把留下的意见按严重程度排列，区分重要问题、细枝末节和已有问题，避免把旧缺陷算到当前作者头上。</p>
+<p>每条发现都必须得到回应：修复，或者说明理由后关闭讨论。独立的自动安全审查也有同样的约束；缺陷审查或安全审查中仍有未关闭的问题，PR 就不能合并。</p>
+<p>这些语义检查之外，lint、类型检查、跨平台测试、构建和打包仍是硬性门槛。PR 模板还要求说明如何测试、如何撤销，由发起变更的人确认。合并队列则在最新主分支上应用改动后重新运行检查，降低两个分别通过的 PR 合并后发生冲突或回归的风险。</p>
+<p>这条路径可以概括为：</p>
+<blockquote>
+<p>本地验证与独立审查 → PR 自动审查、安全审查和 CI → 按风险决定人工批准 → 合并队列 → 内部试用与分阶段发布 → 监测和恢复。</p>
+</blockquote>
+<p>每一层都有遗漏的可能，后续环节负责补上前面没有发现的问题。</p>
+<h2 id="人工批准的数量随风险变化"><a href="#人工批准的数量随风险变化" class="headerlink" title="人工批准的数量随风险变化"></a>人工批准的数量随风险变化</h2><p>文案修改和自动更新器的改动，出错代价不同。团队按变更内容分级，而不是给所有 PR 分配同样的人工审查。</p>
+<table>
+<thead>
+<tr>
+<th>风险等级</th>
+<th>原文示例</th>
+<th>人工批准要求</th>
 </tr>
 </thead>
 <tbody><tr>
 <td>低</td>
-<td>文档、文案、仅供内部使用的功能、藏在功能开关后的新增行为</td>
-<td>自动审查和安全检查通过后，可不要求人工审批</td>
+<td>文档、文案、仅内部使用的功能、受功能开关保护的增量变更</td>
+<td>满足适用条件且自动审查与安全检查通过后，可不要求人工批准</td>
 </tr>
 <tr>
 <td>中</td>
-<td>常规产品变更，以及缓存、自动更新器、系统提示等敏感区域的改动</td>
+<td>普通产品改动，以及缓存、自动更新器、系统提示词等敏感区域的改动</td>
 <td>一人</td>
 </tr>
 <tr>
 <td>高</td>
-<td>最高风险代码，以及明确要求双人审批的路径</td>
+<td>风险最高的代码，以及明确规定需要双人批准的路径</td>
 <td>两人</td>
 </tr>
 </tbody></table>
-<p>分类器读取变更并确定风险等级。第二个分类器还会检查：即使所属等级允许减少人工，这次具体改动是否仍需要另一个人参与。代码负责人指定的敏感路径和 CI 工作流文件，始终需要人工。</p>
-<p>这套较宽松的审批路径只开放给仓库信任名单内的作者，主要是负责该仓库的团队成员；其他作者需要第二个人批准。Agent 的批准不能占用要求由人完成的审批名额。</p>
-<p>如果代码由 agent 编写，指挥它的人可以计入所需的人工审查人数，也承担变更责任。审批对应的是某一个具体提交。出现系统无法担保的新提交，例如 agent 后续推送或人工解决合并冲突后，需要重新批准。</p>
-<p>因此，低风险 PR 可以没有人工审批，并不代表这次变更没有人负责。</p>
-<p>人仍要判断是否值得做、范围是否合适，审查高风险代码和会被后续开发沿用的架构选择，并阅读测试输出、截图及审查发现。若说不清现有检查会漏掉什么，就应安排一次实质审查。</p>
-<h2 id="AI-之间反复修改，也会拖垮流程"><a href="#AI-之间反复修改，也会拖垮流程" class="headerlink" title="AI 之间反复修改，也会拖垮流程"></a>AI 之间反复修改，也会拖垮流程</h2><p>自动审查有一种容易低估的成本：作者 agent 会认真执行那些人类看一眼就会忽略的琐碎建议。每次修改又产生新提交，触发下一轮审查。</p>
-<p>原文记录，一个 CLI PR 曾在一夜之间经历超过 50 轮审查和修复，最后由作者叫停。团队用 <code>git blame</code> 检查反复被指出的代码，发现约 59% 在审查器第一轮运行时就已存在。后续轮次往往是在原有代码里继续挖出零星问题。</p>
-<p>团队此前习惯默认多跑几轮，因为每一轮似乎都能找到东西。对高风险改动，这可能有价值；推广到每个 PR，就容易让审查迟迟无法结束。</p>
-<p>他们调整了规则：</p>
-<ul>
-<li>三轮之后，请作者退一步重新考虑实现方案。</li>
-<li>前几轮过后，只重新审查新增的 diff。</li>
-<li>指出一类错误，让作者一次修正同类实例。</li>
-<li>不重复发布已经提出的发现。</li>
-</ul>
-<p>调整前后的内部数据如下：</p>
+<p>分类器读取变更并选择风险等级，第二个分类器再判断这次具体改动是否仍需额外的人参与。敏感路径和 CI 工作流文件等还受强制人工要求约束。</p>
+<p>较宽松的路径只适用于仓库信任名单中的作者，主要是负责该仓库的团队。其他作者仍需第二个人批准。智能体的批准不能充当任何必需的人工批准；在智能体编写的 PR 中，指挥它的人可以算作一名所需的人工审查者，也必须承担相应责任。</p>
+<p>批准还绑定到具体提交。若新增了系统无法为其担保的提交，例如智能体后续推送或手工解决冲突，原有批准就需要重新取得。</p>
+<p>这里需要区分内部流程和产品能力：原文说明，对外的 Code Review 产品发布审查发现，并不代替人作出批准决定。允许部分低风险变更仅凭自动检查合并，是团队内部仓库采用的额外策略。</p>
+<h2 id="自动审查也需要知道何时停止"><a href="#自动审查也需要知道何时停止" class="headerlink" title="自动审查也需要知道何时停止"></a>自动审查也需要知道何时停止</h2><p>智能体编写、智能体审查，很容易形成反复修改的循环。团队曾遇到一个 CLI PR 在一夜之间经历超过 50 轮审查和修复，最后由作者叫停。</p>
+<p>追踪被反复指出的代码后，他们发现，约 59% 从审查器第一轮检查时就已经存在。后续轮次常常是在继续挖掘此前没报出的旧问题。</p>
+<p>于是团队调整了复审方式：三轮之后要求作者退一步重新考虑方案；前几轮之后只审新增 diff；一次指出一类缺陷，让作者检查同类实例；已经发布的发现不再重复。已有代码中的缺陷则另有夜间扫描处理。</p>
+<p>原文报告了调整前后的内部数据：</p>
 <table>
 <thead>
 <tr>
@@ -418,46 +1254,35 @@
 </tr>
 </thead>
 <tbody><tr>
-<td>一轮审查和修复后通过的比例</td>
+<td>一轮审查及修复后通过的比例</td>
 <td>65%</td>
 <td>78%</td>
 </tr>
 <tr>
-<td>需要至少五轮的比例</td>
+<td>需要五轮或更多的比例</td>
 <td>8.9%</td>
 <td>1.5%</td>
 </tr>
 <tr>
-<td>平均通过所需审查次数</td>
+<td>通过所需的平均审查次数</td>
 <td>2.08</td>
 <td>1.32</td>
 </tr>
 </tbody></table>
-<p>这些是流程调整前后的观察结果。原文没有提供足以把全部改善归因于某一条规则的实验细节。它给出的工程提醒仍然明确：除了发现问题的能力，还要衡量审查需要多少轮才能结束。</p>
-<h2 id="用真实事故校准审查器"><a href="#用真实事故校准审查器" class="headerlink" title="用真实事故校准审查器"></a>用真实事故校准审查器</h2><p>想让审查器找到更多 bug，很容易走向“多报一些总没错”。但误报也消耗人工时间，甚至会诱导作者把正确代码改坏。</p>
-<p>团队把过去造成事故的 PR，以及对应的后续修复和回滚，整理成评测集。熟悉代码的工程师确认 bug 和位置后，审查器每天在这套案例上运行。提示词、工具或模型发生变化时，也要用这些案例衡量效果。</p>
-<p>噪声则通过人们如何回应审查意见来观察：修复了、认为判断错误、说明行为符合预期，还是觉得不值得改。团队还会让审查器检查已知没有问题的 PR，统计它是否提出了会导致有害修改的建议。</p>
-<p>他们写下的优先级是先抓到真实 bug，再减少审查轮次。两者要一起看：为了少跑一轮漏掉严重错误，或者为了多找一个小问题反复折腾，都可能增加总成本。</p>
-<p>原有代码的检查也有单独安排。审查 agent 每晚会扫描既有代码，减少把历史问题都挤到当前 PR 中处理的压力。</p>
-<h2 id="快速恢复，是减少人工审批的前提之一"><a href="#快速恢复，是减少人工审批的前提之一" class="headerlink" title="快速恢复，是减少人工审批的前提之一"></a>快速恢复，是减少人工审批的前提之一</h2><p>合并队列会把 PR 应用到最新主分支后重新运行检查，防止两个各自通过的变更组合后破坏主分支。</p>
-<p>新行为通常先放在功能开关后，供 Anthropic 员工使用，再进入公开发布。公开版本先到 latest 渠道，stable 渠道随后跟进。功能开关可以无需重新部署就关闭；小变更也更容易定位和回滚。</p>
-<p>作者和值班工程师仍然需要观察问题。团队有每周轮换的值班机制，事故复盘会问哪一层原本应该发现这个问题。</p>
-<p>这里也有尚未补齐的部分。原文明确说，他们还没有在回滚率或事故指标上升时自动收紧审批的熔断机制；在让更多代码进入零人工合并路径之前，工程师希望补上它。</p>
-<p>这说明，减少审批依赖持续观察和恢复能力。只有一个会评论 PR 的 AI，还不足以支撑原文描述的整套流程。</p>
-<h2 id="少读日常-diff-后，团队怎样理解代码"><a href="#少读日常-diff-后，团队怎样理解代码" class="headerlink" title="少读日常 diff 后，团队怎样理解代码"></a>少读日常 diff 后，团队怎样理解代码</h2><p>代码审查还承担知识传播的作用。少读同事的 diff，团队会不会逐渐不了解代码库？</p>
-<p>原文没有给出正式的知识传递制度。团队成员需要理解某个模块时，会让 Claude 针对那一部分生成解释，有人还会要求制作可视化讲解。公开的 Slack 工作频道则让其他人能看到正在开发的内容，并尽早提出方向上的异议。</p>
-<p>这是他们目前的实践，尚不能据此判断它能否长期补足架构知识传承。可以借鉴的具体做法是：围绕即将修改的模块主动学习，同时让产品方向和设计讨论尽早发生。代码写得很快，也允许团队在发现方向不对时关闭或重做 PR。</p>
-<h2 id="其他团队可以从哪里开始"><a href="#其他团队可以从哪里开始" class="headerlink" title="其他团队可以从哪里开始"></a>其他团队可以从哪里开始</h2><p>原文建议先把基础检查建立起来，再依据证据逐步放宽审批。实际采用时，可以按以下顺序推进：</p>
-<ol>
-<li>把测试、构建、lint 等验证命令写清楚，让 agent 提供运行结果。PR 模板加入测试方法、风险和撤销方式。</li>
-<li>在一个仓库试用 AI 审查和独立安全审查，持续修订简短的 <code>REVIEW.md</code>。重复出现的问题转成规则或自动检查。</li>
-<li>限制审查轮次，后续重点检查新 diff。对已确认正确的变更也做评测，观察误报是否会诱发有害修改。</li>
-<li>明确风险等级，用 <code>CODEOWNERS</code> 和分支保护守住认证、计费、CI、发布流程及安装器等敏感路径，保留必要的人工审批。</li>
-<li>建立合并队列、功能开关和渐进发布能力，确认能快速撤销，再考虑放宽低风险变更的审批。</li>
-</ol>
-<p>判断流程是否有效，需要同时看人工审批数的中位数和第 95 百分位、人工评论数量、等待人的时间，以及回滚和事故指标。过去的事故还要持续进入评测集，检查审查器的下一次调整究竟有没有用。</p>
-<p>最后还需区分产品与内部实践：按原文发表时的说明，公开的 Code Review 产品发布审查发现，不替人批准 PR。低风险变更依赖自动检查合并，是 Claude Code 团队内部仓库在风险规则和责任机制下的进一步实践。</p>
-<p>对准备采用这套方法的团队，更实际的起点是检查现有验证究竟能发现什么、漏掉什么，以及遗漏发生后多久能恢复。这些答案清楚了，减少多少人工审批才有依据。</p>
+<p>减少误报也影响交付效率。人可能几秒钟就能略过无关紧要的建议，智能体却可能认真修改，再触发一次提交和审查。因此，团队同时关注真实缺陷的检出能力和通过所需轮次。</p>
+<h2 id="用真实事故改进审查器"><a href="#用真实事故改进审查器" class="headerlink" title="用真实事故改进审查器"></a>用真实事故改进审查器</h2><p>审查器自身也需要评估。团队收集曾经引发事故的 PR，以及后续修复和撤销记录，由熟悉代码的工程师确认缺陷及其位置，再组成每天运行的评测集。</p>
+<p>修改提示词、工具或模型之后，都要在这套案例上重新打分。线上遗漏由此进入下一次审查器改进的验证范围。</p>
+<p>团队还根据作者如何回应评论来观察噪声：接受并修复、判断为误报、说明行为有意如此，或认为不值得修改。他们也会在已知干净的 PR 上运行审查器，检查它是否提出可能诱导有害修改的建议。</p>
+<p>发布之后，新行为通常先藏在功能开关后，供内部员工使用；公开发布先进入 <code>latest</code> 通道，<code>stable</code> 随后跟进。问题出现时，可以关闭开关、追加修复或撤销变更。作者和值班工程师共同关注回归，事故复盘则追问本应由哪一层发现问题。</p>
+<p>这套机制也还有缺口：原文明确说，团队当时尚无根据回滚率、事故率自动收紧批准要求的熔断机制。进一步扩大零人工合并范围之前，他们希望补上这一环。</p>
+<h2 id="人仍然负责方向、证据和后果"><a href="#人仍然负责方向、证据和后果" class="headerlink" title="人仍然负责方向、证据和后果"></a>人仍然负责方向、证据和后果</h2><p>人工投入更多集中在是否值得做、范围是否合适、架构是否会形成错误范式，以及高风险代码是否安全。审查者还得阅读验证证据，并判断现有检查会漏掉什么；如果说不清，就应该进行真正的审查，而不是快速点一下批准。</p>
+<p>代码审查原本还承担传播知识的作用。减少人工阅读 diff 后，团队会按需让 Claude 为即将修改的模块生成讲解，有时制作可视化材料。公开工作频道也帮助成员了解彼此正在做什么。不过，团队承认这方面尚无正式流程，不能把自动生成讲解当作知识共享已经解决的证据。</p>
+<p>每次上线仍有具体的人负责。小型或中型变更引发问题，通常由提交它的人修复，因为他掌握最多上下文；事故复盘关注系统如何漏检。小改动、功能开关和快速撤销，让这份责任更容易落实。</p>
+<h2 id="普通团队可以从哪里开始"><a href="#普通团队可以从哪里开始" class="headerlink" title="普通团队可以从哪里开始"></a>普通团队可以从哪里开始</h2><p>原文建议先选择一个仓库试用 AI 审查，花几周调整 <code>REVIEW.md</code>，再扩大范围。比直接开放自动合并更早需要准备好的，是可执行验证、必须通过的 CI，以及 PR 中明确的测试、风险和撤销说明。</p>
+<p>风险规则应先严格，再根据证据放宽。认证、计费、CI、发布流程和安装器等敏感区域，可以通过 CODEOWNERS 和分支保护保留人工要求。必需的人工批准不能由机器人顶替，新增提交也应重新审视原有批准。</p>
+<p>随后再逐步补齐合并队列、分阶段发布、监测和便捷回滚，把真实事故纳入评测。衡量成效时同时看审批等待、人工评论与批准次数，以及回滚和事故：只有前者下降、后者没有恶化，减少人工审查才有实际收益。</p>
+<p>对于准备采用这套流程的团队，最先要回答的问题是：这次变更可能怎样出错，谁或哪项检查能发现，漏过之后又能多快恢复。回答越具体，人工审查该放在哪里就越清楚。</p>
+<h2 id="来源"><a href="#来源" class="headerlink" title="来源"></a>来源</h2><p>本文根据 Addy Osmani、Morgan Westlee Lunt、Qing Wang 于 2026 年 10 月 15 日发表的 <a target="_blank" rel="noopener" href="https://claude.dev/blog/solving-code-review-at-anthropic/">How the Claude Code team does code review</a> 整理。文中流程与数据均来自该团队的原文自述。</p>
 
       
     </div>
@@ -484,7 +1309,7 @@
   
 
   <article itemscope itemtype="http://schema.org/Article" class="post-content" lang="">
-    <link itemprop="mainEntityOfPage" href="https://xinran282.github.io/2026/10/19/ai-memory%EF%BC%9A%E8%AE%A9%E7%BC%96%E7%A0%81%20Agent%20%E5%85%B1%E4%BA%AB%E9%A1%B9%E7%9B%AE%E8%AE%B0%E5%BF%86%E4%B8%8E%E4%BB%BB%E5%8A%A1%E4%BA%A4%E6%8E%A5/">
+    <link itemprop="mainEntityOfPage" href="https://xinran282.github.io/2026/11/17/%E6%8B%86%E8%A7%A3%20OMP%20%E7%9A%84%E6%8F%90%E7%A4%BA%E8%AF%8D%E5%B0%81%E8%A3%85%EF%BC%9A%E7%B3%BB%E7%BB%9F%E6%8C%87%E4%BB%A4%E3%80%81%E5%B7%A5%E5%85%B7%E5%8D%8F%E8%AE%AE%E4%B8%8E%E4%B8%8A%E4%B8%8B%E6%96%87%E5%A6%82%E4%BD%95%E8%BF%9B%E5%85%A5%E6%A8%A1%E5%9E%8B/">
 
     <span hidden itemprop="author" itemscope itemtype="http://schema.org/Person">
       <meta itemprop="image" content="/images/avatar.jpg">
@@ -502,218 +1327,7 @@
     </span>
       <header class="post-header">
         <h2 class="post-title" itemprop="name headline">
-          <a href="/2026/10/19/ai-memory%EF%BC%9A%E8%AE%A9%E7%BC%96%E7%A0%81%20Agent%20%E5%85%B1%E4%BA%AB%E9%A1%B9%E7%9B%AE%E8%AE%B0%E5%BF%86%E4%B8%8E%E4%BB%BB%E5%8A%A1%E4%BA%A4%E6%8E%A5/" class="post-title-link" itemprop="url">ai-memory：让编码 Agent 共享项目记忆与任务交接</a>
-        </h2>
-
-        <div class="post-meta-container">
-          <div class="post-meta">
-    <span class="post-meta-item">
-      <span class="post-meta-item-icon">
-        <i class="far fa-calendar"></i>
-      </span>
-      <span class="post-meta-item-text">发表于</span>
-
-      <time title="创建时间：2026-10-19 20:02:43" itemprop="dateCreated datePublished" datetime="2026-10-19T20:02:43+08:00">2026-10-19</time>
-    </span>
-    <span class="post-meta-item">
-      <span class="post-meta-item-icon">
-        <i class="far fa-folder"></i>
-      </span>
-      <span class="post-meta-item-text">分类于</span>
-        <span itemprop="about" itemscope itemtype="http://schema.org/Thing">
-          <a href="/categories/AI-%E5%B7%A5%E7%A8%8B/" itemprop="url" rel="index"><span itemprop="name">AI 工程</span></a>
-        </span>
-    </span>
-
-  
-</div>
-
-        </div>
-      </header>
-
-    
-    
-    
-    <div class="post-body" itemprop="articleBody">
-          <p>用 Claude Code 查了半天问题，换一个编码助手后，又得解释项目结构、失败过的方案和接下来要做什么。即使各个工具都有记忆功能，这些信息也未必能跟着你一起换过去。</p>
-<p><a target="_blank" rel="noopener" href="https://github.com/akitaonrails/ai-memory">ai-memory</a> 为这类场景提供了一套自托管的共享记忆服务：通过客户端的生命周期 hooks 采集工作记录，整理成 Git 管理的 Markdown wiki，再让编码 Agent 通过 MCP 等接口检索。项目知识可以跨工具、跨机器复用，未完成任务则通过交接记录延续。</p>
-<p>它最值得关注的设计是：wiki 页面是知识的权威来源，SQLite 承担检索等索引工作；默认核心路径无需调用 LLM，也不要求配置云端 API key。更深入的会话接续和模型辅助整理，则有各自的启用条件。</p>
-<p>本文依据 2026 年 10 月 19 日核对的仓库文档，固定参考提交为 <a target="_blank" rel="noopener" href="https://github.com/akitaonrails/ai-memory/tree/b18f22a7c2f3068575c70d37f13d167fed3476bb"><code>b18f22a</code></a>。以下是文档解读，未在本机安装或实测；主分支描述的能力也需要与实际安装版本对照。</p>
-<h2 id="一、它保存哪些信息"><a href="#一、它保存哪些信息" class="headerlink" title="一、它保存哪些信息"></a>一、它保存哪些信息</h2><p>理解 ai-memory，可以先分清项目规则、经验和任务状态。</p>
-<table>
-<thead>
-<tr>
-<th>信息</th>
-<th>示例</th>
-<th>应怎样使用</th>
-</tr>
-</thead>
-<tbody><tr>
-<td>项目指令</td>
-<td>测试命令、代码规范、禁止改动的目录</td>
-<td>继续由项目指令文件明确约束</td>
-</tr>
-<tr>
-<td>项目知识</td>
-<td>模块职责、架构决策、已确认的坑</td>
-<td>整理成可检索、可维护的 wiki 页面</td>
-</tr>
-<tr>
-<td>任务交接</td>
-<td>做到了哪里、试过什么、还有哪些疑问</td>
-<td>传给接手的下一次会话</td>
-</tr>
-<tr>
-<td>原生会话历史</td>
-<td>某次讨论和工具调用的具体细节</td>
-<td>在支持的受管启动流程中按需补读</td>
-</tr>
-</tbody></table>
-<p>假设你在处理数据库迁移：已经发现旧版本不支持某个语法，排除了一个方案，还剩回滚测试没跑。下一位 Agent 既需要知道数据库版本这个长期事实，也需要知道本次任务停在哪里。</p>
-<p>ai-memory 同时处理这两类信息。项目知识可以让团队检索，个人交接则保留所属人的边界。交接采用有所有者、单次认领的协议，避免同一条记录被重复领取。</p>
-<p>这些记录仍然属于历史资料。当前用户要求、项目指令和工作区实际代码决定本次任务应该怎么做；旧记忆中的命令不能自动变成新的执行授权。</p>
-<h2 id="二、从工作记录到下一次会话"><a href="#二、从工作记录到下一次会话" class="headerlink" title="二、从工作记录到下一次会话"></a>二、从工作记录到下一次会话</h2><p>仓库把基本流程概括为：</p>
-<figure class="highlight text"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br></pre></td><td class="code"><pre><span class="line">生命周期 hooks 采集</span><br><span class="line">        ↓</span><br><span class="line">服务端清理、分类并保存观察记录</span><br><span class="line">        ↓</span><br><span class="line">会话结束时生成 Markdown 页面与交接</span><br><span class="line">        ↓</span><br><span class="line">下一次会话获得有限摘要，并按需检索</span><br></pre></td></tr></table></figure>
-
-<p>Hooks 是客户端在会话开始、用户提交提示、工具调用等时点触发的接入点。ai-memory 利用这些事件记录工作过程，减少用户手动要求“记住这件事”的负担。具体能采到哪些事件，取决于客户端的 hooks 能力和安装配置。</p>
-<p>服务端会对输入做清理，再将记录纳入存储。在真正的会话结束事件到来时，默认可以用规则生成会话摘要页面和交接，不需要先调用一个模型来写总结。配置 LLM 后，系统还能进一步整理出概念、决策、注意事项等页面。</p>
-<p>读回时也不会把整个知识库塞进提示词。系统通过交接、受配置控制的项目简报提供有长度预算的上下文，Agent 再检索或打开相关页面。这样能控制启动时的上下文用量，但也意味着：信息保存成功，并不保证每次任务都能自动拿到全部细节。</p>
-<h2 id="三、Markdown-wiki-为什么重要"><a href="#三、Markdown-wiki-为什么重要" class="headerlink" title="三、Markdown wiki 为什么重要"></a>三、Markdown wiki 为什么重要</h2><p>ai-memory 用一个 Rust 二进制提供 MCP&#x2F;HTTP 服务，管理一个数据目录。文档列出的主要布局如下：</p>
-<figure class="highlight text"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br></pre></td><td class="code"><pre><span class="line">&lt;data_dir&gt;/</span><br><span class="line">├── wiki/     Markdown 知识页面，使用 Git 管理版本</span><br><span class="line">├── raw/      受管工作流的脱敏转录片段</span><br><span class="line">├── db/       SQLite 索引及运行状态</span><br><span class="line">├── models/   模型相关文件</span><br><span class="line">└── logs/     运行日志</span><br></pre></td></tr></table></figure>
-
-<p>wiki 是知识页面的权威来源。你可以直接阅读、搜索或编辑这些文件，用 Git 查看修改历史，也可以用熟悉的 Markdown 工具维护它们。</p>
-<p>检索层在页面之上组合全文搜索、实体匹配和链接邻居等结果；启用向量能力时，还可以加入向量检索。各路结果通过排序融合合并，因此系统不依赖一套必须另行维护的向量数据库才能工作。</p>
-<p>这里有个容易误解的地方：页面索引可以从 wiki 重建，不代表整个数据库都只是可随手丢弃的缓存。SQLite 还保存会话、观察记录、交接和审计等状态。备份可阅读的知识页面与备份完整服务，范围不同。</p>
-<h2 id="四、共享记忆与完整接续相差多远"><a href="#四、共享记忆与完整接续相差多远" class="headerlink" title="四、共享记忆与完整接续相差多远"></a>四、共享记忆与完整接续相差多远</h2><p>只接入 hooks 和 MCP，已经可以共享知识、检索旧经验和传递交接。直接启动原来的编码助手，会继续使用这些已有接入能力。</p>
-<p>如果希望同一条工作线在不同客户端之间继续，仓库还提供可选的 <code>ai-memory run</code> 启动器：</p>
-<figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br></pre></td><td class="code"><pre><span class="line"><span class="built_in">cd</span> /path/to/project</span><br><span class="line">ai-memory run claude</span><br><span class="line"></span><br><span class="line"><span class="comment"># 退出 Claude Code 后，在同一工作目录接着做</span></span><br><span class="line">ai-memory run codex</span><br><span class="line"></span><br><span class="line"><span class="comment"># 之后再回到 Claude Code</span></span><br><span class="line">ai-memory run claude</span><br></pre></td></tr></table></figure>
-
-<p>启动器维护逻辑工作流与各客户端原生会话之间的对应关系。同一种客户端可以恢复其原生会话；切换客户端时，则提供可移交的工作流上下文。</p>
-<p>在同一台机器上，如果上一客户端的会话存储可读且适配器支持，启动器还能把可见历史转换成私有的临时 Markdown 文件，供接手的 Agent 补查摘要没覆盖的细节。文档明确说明，这个临时文件的路径和正文不会发送给远程 ai-memory 服务端，也不包含隐藏推理。</p>
-<p>这项能力有实际边界：原生历史接续需要 3.1.0 或更新的主机客户端；如果历史文件不在本机、不可读或超过安全读取限制，就退回到可移交的工作流记录与交接。换机器后仍能使用服务端保存的共享知识，但不能假定另一台机器上的原生聊天历史也会自动出现。</p>
-<h2 id="五、“无需-LLM”具体意味着什么"><a href="#五、“无需-LLM”具体意味着什么" class="headerlink" title="五、“无需 LLM”具体意味着什么"></a>五、“无需 LLM”具体意味着什么</h2><p>默认采集、规则化摘要、搜索和交接可以不调用 LLM。对于已有 Agent 的用户，这意味着记忆服务的核心流程无需额外配置一个云端大模型账号；编码助手自身的模型调用费用仍按原来的方式产生。</p>
-<p>可选能力需要分开看：</p>
-<table>
-<thead>
-<tr>
-<th>能力</th>
-<th>作用与条件</th>
-</tr>
-</thead>
-<tbody><tr>
-<td>LLM 整理</td>
-<td>将会话材料整理成更丰富的知识页面，需要配置相应提供方</td>
-</tr>
-<tr>
-<td>向量检索</td>
-<td>补充语义召回，数据流向取决于使用的嵌入提供方</td>
-</tr>
-<tr>
-<td>LLM 重排序</td>
-<td>将查询及受限的标题、片段交给模型重新排序，需显式开启</td>
-</tr>
-<tr>
-<td>“dream” 后台整理</td>
-<td>空闲时合并整理冷记忆，属于默认关闭的可选功能</td>
-</tr>
-</tbody></table>
-<p>配置 LLM 也会改变维护行为。当前架构文档写明：配置提供方后，自动改进调度器会审阅新结束的会话，经过验证的提案默认可自动批准。管理员可以关闭调度，或设置 <code>require_approval = true</code>，让提案等待人工审核。</p>
-<p>因此，试用时可以先观察无需 LLM 的采集和检索是否够用，再决定哪些整理工作值得交给模型。</p>
-<h2 id="六、接入之前，先看支持层级"><a href="#六、接入之前，先看支持层级" class="headerlink" title="六、接入之前，先看支持层级"></a>六、接入之前，先看支持层级</h2><p>“支持某个 Agent”可能意味着 MCP 查询可用，也可能意味着采集、启动注入和受管会话恢复都已接通。这些能力不能互相替代。</p>
-<table>
-<thead>
-<tr>
-<th>接入层级</th>
-<th>能做什么</th>
-<th>需要核对什么</th>
-</tr>
-</thead>
-<tbody><tr>
-<td>MCP-only</td>
-<td>Agent 可以调用记忆工具</td>
-<td>不代表自动采集工作过程或注入交接</td>
-</tr>
-<tr>
-<td>Hooks-only</td>
-<td>可以采集部分生命周期事件</td>
-<td>不代表同时提供 MCP 检索接入</td>
-</tr>
-<tr>
-<td>MCP 与 hooks</td>
-<td>同时具备查询和采集入口</td>
-<td>启动注入、会话结束等事件仍有客户端差异</td>
-</tr>
-<tr>
-<td>Managed workstreams</td>
-<td>通过 <code>ai-memory run</code> 管理接续</td>
-<td>只覆盖文档列出的客户端与版本</td>
-</tr>
-</tbody></table>
-<p>仓库列出了二十多种客户端的接入方式，Claude Code、Codex、Cursor、Gemini CLI、OpenCode、OMP 等都在其中。选择时应查看<a target="_blank" rel="noopener" href="https://github.com/akitaonrails/ai-memory/blob/b18f22a7c2f3068575c70d37f13d167fed3476bb/docs/support-matrix.md">完整支持矩阵</a>，尤其是会话结束和交接注入的限制。</p>
-<p>平台方面，Linux、macOS 和 WSL2 标为支持；原生 Windows 仍标为实验性。Windows 用户应根据编码助手实际运行在 Windows 还是 WSL2 中，选择相应安装路径。</p>
-<h2 id="七、怎样判断它是否适合自己的项目"><a href="#七、怎样判断它是否适合自己的项目" class="headerlink" title="七、怎样判断它是否适合自己的项目"></a>七、怎样判断它是否适合自己的项目</h2><p>ai-memory 比较适合反复遇到交接成本的人：同一仓库会轮换使用多个编码助手，工作在不同机器间切换，或团队希望共享排错和架构经验。</p>
-<p>如果项目规模很小、一直使用同一个助手，现有项目指令和少量手写笔记已经够用，那么再维护服务、客户端接入和数据备份，未必划算。</p>
-<p>决定试用后，可以先按<a target="_blank" rel="noopener" href="https://github.com/akitaonrails/ai-memory/blob/b18f22a7c2f3068575c70d37f13d167fed3476bb/docs/install.md">安装文档</a>完成安装，再检查接入计划：</p>
-<figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br></pre></td><td class="code"><pre><span class="line"><span class="comment"># 查看 setup 准备配置哪些客户端，不应用修改</span></span><br><span class="line">ai-memory setup --plan</span><br><span class="line"></span><br><span class="line"><span class="comment"># 实际配置数据目录、后台运行方式与选中的客户端</span></span><br><span class="line">ai-memory setup</span><br></pre></td></tr></table></figure>
-
-<p>文档说明，<code>setup</code> 会展示计划并要求选择；配置后需要重启客户端。一次有用的试验可以很小：完成一段排错工作，结束会话，然后换一个已接入的 Agent，检查它能否准确说出已排除的方案、未完成事项和对应依据。</p>
-<p>比起问“你记住了吗”，这种具体任务更容易检验系统是否真的减少了重复解释。</p>
-<h2 id="八、团队共享时，数据边界要一起设计"><a href="#八、团队共享时，数据边界要一起设计" class="headerlink" title="八、团队共享时，数据边界要一起设计"></a>八、团队共享时，数据边界要一起设计</h2><p>跨机器使用通常是把客户端连到同一个服务端，数据最终保存在服务端所在机器。项目知识可以按项目共享，个人交接和用户归属则有单独的规则；一个数据目录只能由一个服务端管理。</p>
-<p>仓库提供输入清理、采集排除规则和认证能力，但脱敏属于尽力处理，不能保证识别所有敏感内容。配置云端 LLM 或嵌入提供方后，相应材料可能离开自托管服务端。团队应把这些配置与采集范围一起确认。</p>
-<p>记忆也需要维护。旧决策会失效，失败方案可能因为依赖升级重新可用。Git 版本历史便于追踪变化，却不等于任何删除都可无限期撤销；清理、保留与备份应按实际配置检查。</p>
-<p>我更看重 ai-memory 把经验变成可检查页面的做法。遇到错误记忆时，能找到原文、纠正页面，再验证下一次检索是否改正，比单纯增加历史记录更有用。是否采用它，最终可以用一个标准衡量：下一次接手项目时，重复解释有没有减少，错误的历史结论有没有被及时纠正。</p>
-<h2 id="参考资料"><a href="#参考资料" class="headerlink" title="参考资料"></a>参考资料</h2><ul>
-<li><a target="_blank" rel="noopener" href="https://github.com/akitaonrails/ai-memory/tree/b18f22a7c2f3068575c70d37f13d167fed3476bb">ai-memory 仓库与 README</a>：项目定位、安装入口与默认路径。</li>
-<li><a target="_blank" rel="noopener" href="https://github.com/akitaonrails/ai-memory/blob/b18f22a7c2f3068575c70d37f13d167fed3476bb/docs/ARCHITECTURE.md">架构说明</a>：采集、页面整理、检索和自动改进。</li>
-<li><a target="_blank" rel="noopener" href="https://github.com/akitaonrails/ai-memory/blob/b18f22a7c2f3068575c70d37f13d167fed3476bb/docs/managed-workstreams.md">受管跨客户端工作流</a>：<code>ai-memory run</code>、原生历史补读与限制。</li>
-<li><a target="_blank" rel="noopener" href="https://github.com/akitaonrails/ai-memory/blob/b18f22a7c2f3068575c70d37f13d167fed3476bb/DATA_HANDLING.md">数据处理说明</a>：存储、外部数据路径和保留行为。</li>
-</ul>
-<p>以上资料位于同一固定提交。对于保留、删除和模型配置，README 的概述与专项文档存在口径差异，本文未将“全部永不删除”或某一种嵌入后端当作统一默认承诺；实际部署应以所装版本的配置和专项说明为准。</p>
-
-      
-    </div>
-
-    
-    
-    
-
-    <footer class="post-footer">
-        <div class="post-eof"></div>
-      
-    </footer>
-  </article>
-</div>
-
-
-
-
-    
-
-
-<div class="post-block">
-  
-  
-
-  <article itemscope itemtype="http://schema.org/Article" class="post-content" lang="">
-    <link itemprop="mainEntityOfPage" href="https://xinran282.github.io/2026/10/15/Claude%20Code%E3%80%81Codex%20%E4%B8%8E%20OMP%20%E7%9A%84%20Memory%20%E6%9C%BA%E5%88%B6%E5%AF%B9%E6%AF%94/">
-
-    <span hidden itemprop="author" itemscope itemtype="http://schema.org/Person">
-      <meta itemprop="image" content="/images/avatar.jpg">
-      <meta itemprop="name" content="欣然">
-    </span>
-
-    <span hidden itemprop="publisher" itemscope itemtype="http://schema.org/Organization">
-      <meta itemprop="name" content="欣然的备忘录">
-      <meta itemprop="description" content="">
-    </span>
-
-    <span hidden itemprop="post" itemscope itemtype="http://schema.org/CreativeWork">
-      <meta itemprop="name" content=" | 欣然的备忘录">
-      <meta itemprop="description" content="">
-    </span>
-      <header class="post-header">
-        <h2 class="post-title" itemprop="name headline">
-          <a href="/2026/10/15/Claude%20Code%E3%80%81Codex%20%E4%B8%8E%20OMP%20%E7%9A%84%20Memory%20%E6%9C%BA%E5%88%B6%E5%AF%B9%E6%AF%94/" class="post-title-link" itemprop="url">Claude Code、Codex 与 OMP 的 Memory 机制对比</a>
+          <a href="/2026/11/17/%E6%8B%86%E8%A7%A3%20OMP%20%E7%9A%84%E6%8F%90%E7%A4%BA%E8%AF%8D%E5%B0%81%E8%A3%85%EF%BC%9A%E7%B3%BB%E7%BB%9F%E6%8C%87%E4%BB%A4%E3%80%81%E5%B7%A5%E5%85%B7%E5%8D%8F%E8%AE%AE%E4%B8%8E%E4%B8%8A%E4%B8%8B%E6%96%87%E5%A6%82%E4%BD%95%E8%BF%9B%E5%85%A5%E6%A8%A1%E5%9E%8B/" class="post-title-link" itemprop="url">拆解 OMP 的提示词封装：系统指令、工具协议与上下文如何进入模型</a>
         </h2>
 
         <div class="post-meta-container">
@@ -725,864 +1339,7 @@
       <span class="post-meta-item-text">发表于</span>
       
 
-      <time title="创建时间：2026-10-15 15:04:20 / 修改时间：15:07:14" itemprop="dateCreated datePublished" datetime="2026-10-15T15:04:20+08:00">2026-10-15</time>
-    </span>
-    <span class="post-meta-item">
-      <span class="post-meta-item-icon">
-        <i class="far fa-folder"></i>
-      </span>
-      <span class="post-meta-item-text">分类于</span>
-        <span itemprop="about" itemscope itemtype="http://schema.org/Thing">
-          <a href="/categories/AI-%E5%B7%A5%E7%A8%8B/" itemprop="url" rel="index"><span itemprop="name">AI 工程</span></a>
-        </span>
-    </span>
-
-  
-</div>
-
-        </div>
-      </header>
-
-    
-    
-    
-    <div class="post-body" itemprop="articleBody">
-          <p>用编码助手做长期项目，最容易产生的疑问是：昨天已经纠正过的事，为什么今天还要说一遍？</p>
-<p>Claude Code、Codex 和 OMP 都有跨会话记忆，但写入和读回的方式不同。Claude Code 主要让模型在工作过程中维护 Markdown 笔记；Codex 从符合条件的历史会话中后台提炼记忆；OMP 则允许选择不同后端，既能做会话摘要，也能使用带检索工具的记忆库。</p>
-<p>这会直接影响使用感受：Claude 的笔记容易查看和修改，Codex 的记忆可能延迟生成，OMP 的能力和维护成本则取决于启用的后端。<strong>比较之前，要先区分项目规则、长期记忆和上下文压缩。</strong></p>
-<p>本文的 Claude 指 Claude Code，OMP 指 <a target="_blank" rel="noopener" href="https://github.com/can1357/oh-my-pi">Oh My Pi</a>。资料核对日期为 2026 年 10 月 15 日；Claude 与 Codex 依据官方文档，OMP 的实现细节依据文末固定提交的项目文档。OMP 主分支文档描述的功能，不保证已包含在每个已安装版本中。</p>
-<h2 id="一、哪些东西算-Memory"><a href="#一、哪些东西算-Memory" class="headerlink" title="一、哪些东西算 Memory"></a>一、哪些东西算 Memory</h2><p>编码助手使用的上下文至少有四类，解决的问题各不相同。</p>
-<table>
-<thead>
-<tr>
-<th>类型</th>
-<th>回答的问题</th>
-<th>典型载体</th>
-</tr>
-</thead>
-<tbody><tr>
-<td>项目指令</td>
-<td>每次进入项目都应遵守什么？</td>
-<td>CLAUDE.md、AGENTS.md、路径规则</td>
-</tr>
-<tr>
-<td>当前会话状态</td>
-<td>这次任务做到哪一步？</td>
-<td>对话、工具结果、任务计划</td>
-</tr>
-<tr>
-<td>上下文压缩</td>
-<td>对话太长后，怎样继续当前任务？</td>
-<td>压缩摘要、保留的近期消息</td>
-</tr>
-<tr>
-<td>跨会话记忆</td>
-<td>下次开新任务，哪些经验值得带过去？</td>
-<td>笔记、提炼后的摘要、可检索记忆库</td>
-</tr>
-</tbody></table>
-<p>比如，“提交前运行哪个测试命令”适合放进项目指令；“客户刚确认下周才能切换接口”适合成为有时效的项目记忆；“这次已经改了哪些文件”主要属于会话状态。</p>
-<p>压缩后的摘要可以帮助当前任务继续，却不等于新会话一定会读到它。保存完整聊天记录，也不等于系统已经把有用信息提炼出来。Prompt cache 缓存的是可复用的输入计算，同样不能代替跨会话记忆。</p>
-<p>下面主要比较最后一类，同时说明它与项目指令如何配合。</p>
-<h2 id="二、先看差异最大的几个维度"><a href="#二、先看差异最大的几个维度" class="headerlink" title="二、先看差异最大的几个维度"></a>二、先看差异最大的几个维度</h2><table>
-<thead>
-<tr>
-<th>维度</th>
-<th>Claude Code Auto memory</th>
-<th>Codex 本地 Memories</th>
-<th>OMP</th>
-</tr>
-</thead>
-<tbody><tr>
-<td>默认状态</td>
-<td>本地会话默认开启，部分运行环境例外</td>
-<td>官方文档说明默认关闭</td>
-<td>默认 <code>memory.backend: off</code></td>
-</tr>
-<tr>
-<td>主要写入方式</td>
-<td>模型在会话中读写笔记</td>
-<td>从符合条件的历史会话后台生成</td>
-<td>local 做后台提炼；其他后端可自动保留或显式写入</td>
-</tr>
-<tr>
-<td>主要存储</td>
-<td>MEMORY.md 索引与专题 Markdown</td>
-<td>Codex home 下的生成文件与支撑材料</td>
-<td>取决于后端：文件、本地 SQLite 或服务端 bank</td>
-</tr>
-<tr>
-<td>新会话如何使用</td>
-<td>启动载入索引，详情按需读取</td>
-<td>将既有记忆注入后续会话</td>
-<td>local 注入摘要；Mnemopi、Hindsight 首轮召回</td>
-</tr>
-<tr>
-<td>常见边界</td>
-<td>默认按 Git 仓库，本机 worktree 共享</td>
-<td>独立的本地 host 记忆库</td>
-<td>作用域随后端和配置变化</td>
-</tr>
-<tr>
-<td>修改方式</td>
-<td>可直接编辑、删除 Markdown</td>
-<td>以 <code>/memories</code> 和设置为主，文件视作生成状态</td>
-<td><code>/memory</code> 加后端工具，删除语义也随后端变化</td>
-</tr>
-</tbody></table>
-<p>不能据此简单排出“谁记性最好”。表格描述的是机制；召回是否准确、有没有记住错误经验，还需要在具体项目里验证。</p>
-<h2 id="三、Claude-Code：模型维护索引和笔记"><a href="#三、Claude-Code：模型维护索引和笔记" class="headerlink" title="三、Claude Code：模型维护索引和笔记"></a>三、Claude Code：模型维护索引和笔记</h2><p>Claude Code 的持久上下文分成两部分。<a target="_blank" rel="noopener" href="https://code.claude.com/docs/en/memory">官方 memory 文档</a>把它们称为指令文件和 Auto memory。</p>
-<p><code>CLAUDE.md</code> 是你或团队维护的规则，可以写构建命令、工作流程和项目约定。Auto memory 则由 Claude 根据工作中的纠正、偏好和项目情况维护。两者都以文本进入上下文，实际的权限限制仍由权限设置或 hooks 等机制负责。</p>
-<h3 id="写入发生在工作过程中"><a href="#写入发生在工作过程中" class="headerlink" title="写入发生在工作过程中"></a>写入发生在工作过程中</h3><p>当前文档把自动记忆分成 <code>user</code>、<code>feedback</code>、<code>project</code> 和 <code>reference</code> 四类，分别记录用户情况、纠正反馈、无法从代码推导的项目背景，以及外部信息入口。</p>
-<p>例如，你明确纠正：“接口迁移还没获批，这周先保持兼容。”这类信息可能对下一次任务有用，又无法从源码直接读出，适合成为项目记忆。Claude 自行判断是否值得保存，并非每次对话都会写笔记。</p>
-<p>文档也要求避免重复保存代码库已经能说明的事实，或 CLAUDE.md 已经写明的内容。这能减少笔记与代码长期分叉的机会。</p>
-<h3 id="启动先加载索引，再按需读详情"><a href="#启动先加载索引，再按需读详情" class="headerlink" title="启动先加载索引，再按需读详情"></a>启动先加载索引，再按需读详情</h3><p>默认目录类似这样：</p>
-<figure class="highlight text"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br></pre></td><td class="code"><pre><span class="line">~/.claude/projects/&lt;project&gt;/memory/</span><br><span class="line">├── MEMORY.md</span><br><span class="line">├── user_role.md</span><br><span class="line">└── feedback_testing.md</span><br></pre></td></tr></table></figure>
-
-<p><code>MEMORY.md</code> 是索引。每次会话启动时，系统加载其前 200 行或前 25KB，以先达到的上限为准；专题文件不会全部自动塞进上下文，Claude 需要时再用文件工具读取。</p>
-<p>因此，“磁盘上已经保存”与“本轮已经读到”之间仍有距离。索引太长，超出部分在下次启动时会被截掉；索引写得不清楚，模型也可能没去打开真正有用的专题文件。</p>
-<p>默认情况下，同一个 Git 仓库的 worktree 和子目录共享自动记忆目录。笔记保存在本机，不会因为仓库同步就自动出现在另一台电脑上。可用 <code>/memory</code> 管理，也可以直接编辑和删除 Markdown。</p>
-<p>这一设计适合希望随时查看“它到底记了什么”的人。维护时要留意索引是否简洁，以及项目事实是否已经过期。</p>
-<h2 id="四、Codex：从历史会话中后台提炼"><a href="#四、Codex：从历史会话中后台提炼" class="headerlink" title="四、Codex：从历史会话中后台提炼"></a>四、Codex：从历史会话中后台提炼</h2><p>把 Codex 的 memory 等同于 <code>AGENTS.md</code>，会漏掉它的本地 Memories 功能。<a target="_blank" rel="noopener" href="https://learn.chatgpt.com/docs/customization/memories">官方文档</a>明确区分了本地 Codex 记忆与 ChatGPT 网页端的记忆，两者使用不同的存储和控制方式。</p>
-<h3 id="AGENTS-md-负责稳定规则"><a href="#AGENTS-md-负责稳定规则" class="headerlink" title="AGENTS.md 负责稳定规则"></a>AGENTS.md 负责稳定规则</h3><p>Codex 启动时会发现全局和项目级指令。项目范围内，从项目根目录到当前工作目录逐层寻找 <code>AGENTS.override.md</code>、<code>AGENTS.md</code> 及配置的备用文件名，再组合成指令上下文。具体优先顺序见 <a target="_blank" rel="noopener" href="https://developers.openai.com/codex/guides/agents-md/">AGENTS.md 官方指南</a>。</p>
-<p>必须长期遵守的团队要求应放在这里，或写进仓库文档。自动记忆适合补充工作经验。</p>
-<h3 id="Memories-不一定在聊天结束后立刻生成"><a href="#Memories-不一定在聊天结束后立刻生成" class="headerlink" title="Memories 不一定在聊天结束后立刻生成"></a>Memories 不一定在聊天结束后立刻生成</h3><p>开启本地 Memories 后，Codex 会从符合条件的历史会话中提炼有用信息，在后台更新。活跃会话、短暂会话等可能被跳过；系统会等待会话闲置，也可能因剩余额度低于阈值而跳过一次生成。</p>
-<p>这解释了一个容易误判的现象：刚结束任务就开新任务，发现它没有记住，不一定是检索出错，也可能是记忆还没有生成。</p>
-<p>配置参考分别提供 <code>memories.extract_model</code> 和 <code>memories.consolidation_model</code>，对应单会话提取与全局整合。<code>generate_memories</code> 控制新会话能否成为生成输入，<code>use_memories</code> 控制后续会话是否使用已有记忆。两者可以分别关闭。</p>
-<p>这里的“全局整合”不能直接理解成“所有项目的每段记忆都会注入每次会话”。官方说明没有承诺这种行为，也不应据此推断每次召回都使用向量数据库。</p>
-<h3 id="文件可检查，控制以设置为主"><a href="#文件可检查，控制以设置为主" class="headerlink" title="文件可检查，控制以设置为主"></a>文件可检查，控制以设置为主</h3><p>主要记忆文件位于 <code>~/.codex/memories/</code>，或自定义 <code>CODEX_HOME</code> 对应的位置，包括摘要、持久条目和历史证据。官方将其视作生成状态：可以检查，但不建议依靠手工改文件作为主要控制方式。</p>
-<p>本地 Memories 默认关闭，可通过设置或配置启用：</p>
-<figure class="highlight toml"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br></pre></td><td class="code"><pre><span class="line"><span class="section">[features]</span></span><br><span class="line"><span class="attr">memories</span> = <span class="literal">true</span></span><br></pre></td></tr></table></figure>
-
-<p>交互会话中的 <code>/memories</code> 可以分别控制当前任务是否使用既有记忆、是否贡献未来记忆。IDE 扩展使用所连接 Codex host 的本地记忆库；不能把它理解成所有设备自动共享同一份记忆。</p>
-<p>对使用者而言，Codex 的特点是把提炼工作放到后台。排查“为什么没记住”时，应先检查功能是否开启、任务是否允许贡献记忆，以及后台生成是否已满足条件。</p>
-<h2 id="五、OMP：先选后端，再谈机制"><a href="#五、OMP：先选后端，再谈机制" class="headerlink" title="五、OMP：先选后端，再谈机制"></a>五、OMP：先选后端，再谈机制</h2><p>OMP 的 <a target="_blank" rel="noopener" href="https://github.com/can1357/oh-my-pi/blob/c2cb79e4c227aa4b22c4ccb933ff72fd88bceba4/docs/memory.md">Autonomous Memory 文档</a>列出 <code>off</code>、<code>local</code>、<code>hindsight</code>、<code>mnemopi</code>、<code>sharpshooter</code> 五种模式。因此，“OMP 使用 SQLite 记忆”只描述了其中一种选择。</p>
-<table>
-<thead>
-<tr>
-<th>后端</th>
-<th>主要机制</th>
-<th>需要关注的边界</th>
-</tr>
-</thead>
-<tbody><tr>
-<td>local</td>
-<td>从持久会话提取，再整合成文件与摘要</td>
-<td>没有结构化 <code>recall</code>、<code>retain</code> 等工具</td>
-</tr>
-<tr>
-<td>Hindsight</td>
-<td>通过服务端 bank 保存、召回和综合记忆</td>
-<td>要配置服务、作用域与服务端数据管理</td>
-</tr>
-<tr>
-<td>Mnemopi</td>
-<td>本地 SQLite，支持检索和按 ID 管理记忆</td>
-<td>本地存储不代表模型调用也一定在本机</td>
-</tr>
-<tr>
-<td>sharpshooter</td>
-<td>按摩擦信号触发的项目决策文件，后台整合</td>
-<td>文档将其概括为架构、产品和风格决策；本文不展开其未核实细节</td>
-</tr>
-</tbody></table>
-<h3 id="local：两阶段生成摘要，也能积累经验条目"><a href="#local：两阶段生成摘要，也能积累经验条目" class="headerlink" title="local：两阶段生成摘要，也能积累经验条目"></a>local：两阶段生成摘要，也能积累经验条目</h3><p>启用方式是：</p>
-<figure class="highlight yaml"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br></pre></td><td class="code"><pre><span class="line"><span class="attr">memory:</span></span><br><span class="line">  <span class="attr">backend:</span> <span class="string">local</span></span><br></pre></td></tr></table></figure>
-
-<p>local 的后台流程在启动时处理符合条件的历史会话。第一阶段逐会话提取决策、约束、已解决的问题和重复流程，第二阶段整合为 <code>MEMORY.md</code>、<code>memory_summary.md</code> 和 <code>skills/</code> 下的操作指南。</p>
-<p>下一次会话会把简短摘要注入系统提示。启用 <code>autolearn.enabled</code> 后，还可用 <code>learn</code> 把明确经验保存到独立的 <code>learned.md</code>，从后续会话开始使用。整合过程不会覆盖这份文件。</p>
-<p>这和 Codex 都有“历史会话提取，再整合”的结构，但不能据此认定内部实现、筛选条件和效果相同。OMP local 还明确把生成操作指南作为输出之一。</p>
-<h3 id="Mnemopi：带自动召回的本地记忆库"><a href="#Mnemopi：带自动召回的本地记忆库" class="headerlink" title="Mnemopi：带自动召回的本地记忆库"></a>Mnemopi：带自动召回的本地记忆库</h3><p><a target="_blank" rel="noopener" href="https://github.com/can1357/oh-my-pi/blob/c2cb79e4c227aa4b22c4ccb933ff72fd88bceba4/docs/mnemosyne-memory-backend.md">Mnemopi 后端</a>在首个模型回合召回相关记忆，自动保留已完成的对话轮次，也提供 <code>retain</code>、<code>recall</code>、<code>reflect</code> 和 <code>memory_edit</code>。</p>
-<p><code>recall</code> 返回的是带 ID 的预览；修改前需要读取完整条目，避免用截断预览覆盖全文。检索可以使用全文路径，也能配置 embedding；多路融合检索、主动关联等是额外开关，不能一概算作默认行为。</p>
-<p>它的作用域尤其值得单独核对：默认 <code>per-project</code> 的 bank 根据当前工作目录的名称和绝对路径哈希生成。换到另一个 worktree，路径不同，就不能照搬 Claude Code 的“同仓库共享”预期。<code>global</code> 和 <code>per-project-tagged</code> 则提供不同的共享方式。</p>
-<p>“本地 SQLite”只说明数据存储位置。配置远程 embedding 或在线记忆模型后，相关处理仍可能访问服务端。</p>
-<h3 id="Hindsight：召回与保留交给服务端-bank"><a href="#Hindsight：召回与保留交给服务端-bank" class="headerlink" title="Hindsight：召回与保留交给服务端 bank"></a>Hindsight：召回与保留交给服务端 bank</h3><p>Hindsight 后端连接一个可访问的服务，服务也可以部署在本机。它支持首轮自动召回、按轮次保留，以及 <code>retain</code>、<code>recall</code>、<code>reflect</code>。默认使用带项目标签的共享 bank 方案；配置为 <code>per-project</code> 时，项目识别会归一到仓库的主 checkout，使关联 worktree 共享项目身份。</p>
-<p>这与 Mnemopi 默认按当前目录路径划分的方式不同。即使都叫“按项目”，也要看项目身份是怎样算出来的。</p>
-<p>删除操作也有差别。Hindsight 的 <code>/memory clear</code> 清理本地会话状态和召回缓存，不删除服务端 bank；Mnemopi 的同名命令会删除当前配置作用域内的数据库。不能只凭命令名称判断数据是否已清空。</p>
-<h2 id="六、同一句纠正，三种记忆路径"><a href="#六、同一句纠正，三种记忆路径" class="headerlink" title="六、同一句纠正，三种记忆路径"></a>六、同一句纠正，三种记忆路径</h2><p>假设你说：“这个项目暂时只能用 Node 22，升级要等客户确认。”</p>
-<p>在 Claude Code 中，Claude 可以在当前会话写下一条项目笔记，加入 MEMORY.md 索引。新会话先看到索引，有需要再打开详情。</p>
-<p>在 Codex 中，这句话可能在该会话满足后台处理条件后被提炼。立即打开新任务，不保证已经可用；如果它是每次构建都必须遵守的约束，应该同时写入 AGENTS.md 或仓库文档。</p>
-<p>在 OMP local 中，它可能经过会话提取与整合后进入摘要，也可以在启用相应功能后用 <code>learn</code> 明确记录。使用 Mnemopi 或 Hindsight 时，则可以显式 <code>retain</code>，以后通过相关性召回读回。</p>
-<p>等客户同意升级，这条记忆就过期了。合适的记录应带上原因和失效条件，例如“升级等待客户确认；获批后重新检查”。只写“永远使用 Node 22”，会把临时限制变成长期错误。</p>
-<p>这也是本文的使用建议：对会影响行动的记忆，重新核对当前仓库和最新用户要求。记忆保留了过去的经验，过去未必仍然适用。</p>
-<h2 id="七、怎样选，怎样维护"><a href="#七、怎样选，怎样维护" class="headerlink" title="七、怎样选，怎样维护"></a>七、怎样选，怎样维护</h2><p>希望查看和修改笔记，尤其常在同一仓库多个 worktree 间工作的，可以重点看 Claude Code 的文件式自动记忆。索引规模和过期条目是维护重点。</p>
-<p>已经使用 Codex，希望从长期任务中自动积累经验，可以开启本地 Memories，同时保留简洁的 AGENTS.md。遇到遗忘时，先检查生成条件和任务级开关。</p>
-<p>需要选择记忆后端、控制 bank 作用域，或希望通过工具更新、失效和召回具体条目，可以考虑 OMP。先决定使用摘要文件还是可检索记忆库，再核对所选后端的共享和清理语义。没有共享需求时，可以从 local 或隔离作用域开始。</p>
-<p>无论使用哪一款，团队必须遵守的要求应留在版本管理中的指令或文档里；自动记忆负责补充经验。判断它是否可靠，最好拿真实任务试一次：记录一条纠正，开启新会话检查能否读回，再修改事实，观察旧记忆能否被及时更新。</p>
-<h2 id="资料来源"><a href="#资料来源" class="headerlink" title="资料来源"></a>资料来源</h2><ul>
-<li><a target="_blank" rel="noopener" href="https://code.claude.com/docs/en/memory">Claude Code：How Claude remembers your project</a>，用于核对指令文件、自动记忆、加载上限、作用域与管理方式。</li>
-<li><a target="_blank" rel="noopener" href="https://learn.chatgpt.com/docs/customization/memories">OpenAI：Memories</a>，用于核对本地 Codex 记忆的生成、存储、开关及与 ChatGPT 网页端的区别。</li>
-<li><a target="_blank" rel="noopener" href="https://developers.openai.com/codex/guides/agents-md/">OpenAI：Custom instructions with AGENTS.md</a>，用于核对 Codex 项目指令发现机制。</li>
-<li><a target="_blank" rel="noopener" href="https://developers.openai.com/codex/config-reference/">OpenAI：Configuration reference</a>，用于核对 <code>features.memories</code>、提取、整合和生成控制参数。</li>
-<li><a target="_blank" rel="noopener" href="https://github.com/can1357/oh-my-pi/blob/c2cb79e4c227aa4b22c4ccb933ff72fd88bceba4/docs/memory.md">OMP：Autonomous Memory</a>，用于核对后端、local 流程和 Hindsight 行为。</li>
-<li><a target="_blank" rel="noopener" href="https://github.com/can1357/oh-my-pi/blob/c2cb79e4c227aa4b22c4ccb933ff72fd88bceba4/docs/mnemosyne-memory-backend.md">OMP：Mnemopi memory backend</a>，用于核对 SQLite 后端、召回、作用域和清理语义。</li>
-</ul>
-<p>本文比较公开文档描述的机制，没有对三款工具进行同任务召回率或长期准确率测试。</p>
-
-      
-    </div>
-
-    
-    
-    
-
-    <footer class="post-footer">
-        <div class="post-eof"></div>
-      
-    </footer>
-  </article>
-</div>
-
-
-
-
-    
-
-
-<div class="post-block">
-  
-  
-
-  <article itemscope itemtype="http://schema.org/Article" class="post-content" lang="">
-    <link itemprop="mainEntityOfPage" href="https://xinran282.github.io/2026/10/09/Open%20Code%20Review%20%E6%8A%8A%E4%B8%8D%E8%AF%A5%E4%BA%A4%E7%BB%99%E6%A8%A1%E5%9E%8B%E7%9A%84%E5%AE%A1%E6%9F%A5%E6%AD%A5%E9%AA%A4%E6%94%B6%E5%9B%9E%E6%9D%A5/">
-
-    <span hidden itemprop="author" itemscope itemtype="http://schema.org/Person">
-      <meta itemprop="image" content="/images/avatar.jpg">
-      <meta itemprop="name" content="欣然">
-    </span>
-
-    <span hidden itemprop="publisher" itemscope itemtype="http://schema.org/Organization">
-      <meta itemprop="name" content="欣然的备忘录">
-      <meta itemprop="description" content="">
-    </span>
-
-    <span hidden itemprop="post" itemscope itemtype="http://schema.org/CreativeWork">
-      <meta itemprop="name" content=" | 欣然的备忘录">
-      <meta itemprop="description" content="">
-    </span>
-      <header class="post-header">
-        <h2 class="post-title" itemprop="name headline">
-          <a href="/2026/10/09/Open%20Code%20Review%20%E6%8A%8A%E4%B8%8D%E8%AF%A5%E4%BA%A4%E7%BB%99%E6%A8%A1%E5%9E%8B%E7%9A%84%E5%AE%A1%E6%9F%A5%E6%AD%A5%E9%AA%A4%E6%94%B6%E5%9B%9E%E6%9D%A5/" class="post-title-link" itemprop="url">Open Code Review 把不该交给模型的审查步骤收回来</a>
-        </h2>
-
-        <div class="post-meta-container">
-          <div class="post-meta">
-    <span class="post-meta-item">
-      <span class="post-meta-item-icon">
-        <i class="far fa-calendar"></i>
-      </span>
-      <span class="post-meta-item-text">发表于</span>
-      
-
-      <time title="创建时间：2026-10-09 15:34:13 / 修改时间：15:35:09" itemprop="dateCreated datePublished" datetime="2026-10-09T15:34:13+08:00">2026-10-09</time>
-    </span>
-    <span class="post-meta-item">
-      <span class="post-meta-item-icon">
-        <i class="far fa-folder"></i>
-      </span>
-      <span class="post-meta-item-text">分类于</span>
-        <span itemprop="about" itemscope itemtype="http://schema.org/Thing">
-          <a href="/categories/%E4%BA%BA%E5%B7%A5%E6%99%BA%E8%83%BD/" itemprop="url" rel="index"><span itemprop="name">人工智能</span></a>
-        </span>
-    </span>
-
-  
-</div>
-
-        </div>
-      </header>
-
-    
-    
-    
-    <div class="post-body" itemprop="articleBody">
-          <p>阿里开源的 Open Code Review 用确定流程卡住选文件、配规则和评论落点，只把查上下文和判断问题留给模型。</p>
-          <!--noindex-->
-            <div class="post-button">
-              <a class="btn" href="/2026/10/09/Open%20Code%20Review%20%E6%8A%8A%E4%B8%8D%E8%AF%A5%E4%BA%A4%E7%BB%99%E6%A8%A1%E5%9E%8B%E7%9A%84%E5%AE%A1%E6%9F%A5%E6%AD%A5%E9%AA%A4%E6%94%B6%E5%9B%9E%E6%9D%A5/">
-                阅读全文 &raquo;
-              </a>
-            </div>
-          <!--/noindex-->
-        
-      
-    </div>
-
-    
-    
-    
-
-    <footer class="post-footer">
-        <div class="post-eof"></div>
-      
-    </footer>
-  </article>
-</div>
-
-
-
-
-    
-
-
-<div class="post-block">
-  
-  
-
-  <article itemscope itemtype="http://schema.org/Article" class="post-content" lang="">
-    <link itemprop="mainEntityOfPage" href="https://xinran282.github.io/2026/10/08/LangSmith%20%E5%85%A5%E9%97%A8-%E7%9C%8B%E6%B8%85%E3%80%81%E8%AF%84%E4%BC%B0%E5%92%8C%E6%94%B9%E8%BF%9B%E4%BD%A0%E7%9A%84%20AI%20%E5%BA%94%E7%94%A8/">
-
-    <span hidden itemprop="author" itemscope itemtype="http://schema.org/Person">
-      <meta itemprop="image" content="/images/avatar.jpg">
-      <meta itemprop="name" content="欣然">
-    </span>
-
-    <span hidden itemprop="publisher" itemscope itemtype="http://schema.org/Organization">
-      <meta itemprop="name" content="欣然的备忘录">
-      <meta itemprop="description" content="">
-    </span>
-
-    <span hidden itemprop="post" itemscope itemtype="http://schema.org/CreativeWork">
-      <meta itemprop="name" content=" | 欣然的备忘录">
-      <meta itemprop="description" content="">
-    </span>
-      <header class="post-header">
-        <h2 class="post-title" itemprop="name headline">
-          <a href="/2026/10/08/LangSmith%20%E5%85%A5%E9%97%A8-%E7%9C%8B%E6%B8%85%E3%80%81%E8%AF%84%E4%BC%B0%E5%92%8C%E6%94%B9%E8%BF%9B%E4%BD%A0%E7%9A%84%20AI%20%E5%BA%94%E7%94%A8/" class="post-title-link" itemprop="url">LangSmith 入门：看清、评估和改进你的 AI 应用</a>
-        </h2>
-
-        <div class="post-meta-container">
-          <div class="post-meta">
-    <span class="post-meta-item">
-      <span class="post-meta-item-icon">
-        <i class="far fa-calendar"></i>
-      </span>
-      <span class="post-meta-item-text">发表于</span>
-      
-
-      <time title="创建时间：2026-10-08 19:41:00 / 修改时间：19:42:13" itemprop="dateCreated datePublished" datetime="2026-10-08T19:41:00+08:00">2026-10-08</time>
-    </span>
-    <span class="post-meta-item">
-      <span class="post-meta-item-icon">
-        <i class="far fa-folder"></i>
-      </span>
-      <span class="post-meta-item-text">分类于</span>
-        <span itemprop="about" itemscope itemtype="http://schema.org/Thing">
-          <a href="/categories/%E4%BA%BA%E5%B7%A5%E6%99%BA%E8%83%BD/" itemprop="url" rel="index"><span itemprop="name">人工智能</span></a>
-        </span>
-    </span>
-
-  
-</div>
-
-        </div>
-      </header>
-
-    
-    
-    
-    <div class="post-body" itemprop="articleBody">
-          <p>从一次客服智能体的错误回答出发，理解 LangSmith 的追踪、评估、提示词管理与微调，以及它和 LangChain、LangGraph 的区别。</p>
-          <!--noindex-->
-            <div class="post-button">
-              <a class="btn" href="/2026/10/08/LangSmith%20%E5%85%A5%E9%97%A8-%E7%9C%8B%E6%B8%85%E3%80%81%E8%AF%84%E4%BC%B0%E5%92%8C%E6%94%B9%E8%BF%9B%E4%BD%A0%E7%9A%84%20AI%20%E5%BA%94%E7%94%A8/">
-                阅读全文 &raquo;
-              </a>
-            </div>
-          <!--/noindex-->
-        
-      
-    </div>
-
-    
-    
-    
-
-    <footer class="post-footer">
-        <div class="post-eof"></div>
-      
-    </footer>
-  </article>
-</div>
-
-
-
-
-    
-
-
-<div class="post-block">
-  
-  
-
-  <article itemscope itemtype="http://schema.org/Article" class="post-content" lang="">
-    <link itemprop="mainEntityOfPage" href="https://xinran282.github.io/2026/09/23/System%201%20%E5%86%B3%E7%AD%96%E5%BC%95%E6%93%8E%EF%BC%9A%E7%BB%99%E8%BD%AF%E4%BB%B6%E7%94%A8%E7%9A%84%E5%BF%AB%E5%88%A4%E6%96%AD/">
-
-    <span hidden itemprop="author" itemscope itemtype="http://schema.org/Person">
-      <meta itemprop="image" content="/images/avatar.jpg">
-      <meta itemprop="name" content="欣然">
-    </span>
-
-    <span hidden itemprop="publisher" itemscope itemtype="http://schema.org/Organization">
-      <meta itemprop="name" content="欣然的备忘录">
-      <meta itemprop="description" content="">
-    </span>
-
-    <span hidden itemprop="post" itemscope itemtype="http://schema.org/CreativeWork">
-      <meta itemprop="name" content=" | 欣然的备忘录">
-      <meta itemprop="description" content="">
-    </span>
-      <header class="post-header">
-        <h2 class="post-title" itemprop="name headline">
-          <a href="/2026/09/23/System%201%20%E5%86%B3%E7%AD%96%E5%BC%95%E6%93%8E%EF%BC%9A%E7%BB%99%E8%BD%AF%E4%BB%B6%E7%94%A8%E7%9A%84%E5%BF%AB%E5%88%A4%E6%96%AD/" class="post-title-link" itemprop="url">System 1 决策引擎：给软件用的快判断</a>
-        </h2>
-
-        <div class="post-meta-container">
-          <div class="post-meta">
-    <span class="post-meta-item">
-      <span class="post-meta-item-icon">
-        <i class="far fa-calendar"></i>
-      </span>
-      <span class="post-meta-item-text">发表于</span>
-      
-
-      <time title="创建时间：2026-09-23 17:07:38 / 修改时间：17:09:32" itemprop="dateCreated datePublished" datetime="2026-09-23T17:07:38+08:00">2026-09-23</time>
-    </span>
-    <span class="post-meta-item">
-      <span class="post-meta-item-icon">
-        <i class="far fa-folder"></i>
-      </span>
-      <span class="post-meta-item-text">分类于</span>
-        <span itemprop="about" itemscope itemtype="http://schema.org/Thing">
-          <a href="/categories/AI/" itemprop="url" rel="index"><span itemprop="name">AI</span></a>
-        </span>
-    </span>
-
-  
-</div>
-
-        </div>
-      </header>
-
-    
-    
-    
-    <div class="post-body" itemprop="articleBody">
-          <p>System 1 决策引擎要解决的不是「写一段像样的回复」，而是：给定当前状态，在你规定好的答案空间里，很快给出一个程序能直接用的判断，并带上概率。</p>
-<p>这个名字借自 Kahneman《思考，快与慢》里的 System 1：快、直觉、不逐步推理。TypeSafe 在文档里写明了借用关系，同时把重点收窄成「快、聚焦的判断」。它不是在复现人类认知科学，只是拿这个对比来说明：模型不做慢思考，也不写解释。</p>
-<p>产品形态已经有两家能对上看。TypeSafe 把这类模型叫 System One，旗舰是 Jev，走 <code>POST /v1/systemone</code>。<a target="_blank" rel="noopener" href="https://github.com/NandhaKishorM/laya">Laya</a> 自称非自回归 System 1 决策引擎，协议故意兼容同一套接口。下面按这个共同形状写，不把某一家的延迟数字当成定律。</p>
-<h2 id="它不是分类器，也不是-Agent"><a href="#它不是分类器，也不是-Agent" class="headerlink" title="它不是分类器，也不是 Agent"></a>它不是分类器，也不是 Agent</h2><p>传统软件把决策写成 if&#x2F;else。规则清楚时这最稳，也最便宜。一碰到邮件正文、工单、对话记录，规则就开始漏。</p>
-<p>常见补法是丢给大模型：「读完这段，用 JSON 告诉我该分给哪个组。」模型会写字。你再解析。字段名会飘，枚举会发明，偶发的一句解释会把解析器弄死。Agent 更进一步，自己决定下一步调什么工具。TypeSafe 把这种架构和「代码掌控流程、模型只在需要常识的地方出现」分开：后者才是它说的 AI-powered software。</p>
-<p>System 1 决策引擎站在中间。它懂自然语言，但输出被钉在你给的选项上：</p>
-<ul>
-<li>这段话该给 billing、technical 还是 account</li>
-<li>客户有多着急，落在你定义的几档上</li>
-<li>「有没有明确要求退款」为真的概率是多少</li>
-</ul>
-<p>它不写回复，不写代码，不生成推理过程。Jev 目前只吃文本：字符串、JSON、文本数组，不吃图、音频、视频。这是 TypeSafe 文档里的限制，不是我的推断。</p>
-<p>和经典分类器的差别在输入侧。分类器通常要你先标一堆数据、固定标签集。这里的问题是运行时用自然语言描述的：<code>instructions</code> 写判断本身，<code>criteria</code> 写选项或量表。标签可以按业务改，不必先训一个新头。代价是：描述写糊了，输出的概率就不好解释；领域一偏，仍然要微调或至少在自己的数据上校准。</p>
-<h2 id="三种原语"><a href="#三种原语" class="headerlink" title="三种原语"></a>三种原语</h2><p>TypeSafe 和 Laya 用同一套问题类型。选哪种，看你的代码接下来要干什么，不看哪一个听起来更「智能」。</p>
-<p><strong>Choice</strong>：从无序集合里挑一个。工单分部门、文档类型、编程语言。返回选中项、每项概率、以及描述分布有多尖的 <code>confidence</code>。列表可能盖不住时，自己加 <code>other</code> 或 <code>none</code>。</p>
-<p><strong>Score</strong>：落在你定义的有序档位上，返回值可以落在两档之间。紧急程度、受挫程度、技能深浅。档位必须能独立读懂，写具体情境，不要只写「低 &#x2F; 中 &#x2F; 高」。</p>
-<p><strong>Noul</strong>：是或否，返回 0 到 1 的 P(true)。有没有要退款、像不像钓鱼、简历有没有写过分布式。Noul 没有单独的 <code>confidence</code>。0.5 表示是和否差不多，不表示「中等强度」。TypeSafe 特意警告：不要用 Noul 去问「这个候选人 Python 强不强」——「强」没定义时，0.5 无法当中级水平用。要程度就用 Score，要是否就写清条件。</p>
-<p>同一份 state 上可以一次问很多道，题与题互相看不见答案。这是设计，不是缺陷。你要的是可拆开检查的信号，不是模型在内部把几件事揉成一句「建议」。</p>
-<p>问题 ID 只给你的代码用，不会送给模型。判断必须完整写在 <code>instructions</code> 里。state 是结构化对象时，用反引号路径指到字段，例如 <code>`ticket.messages[0].text`</code>。</p>
-<h2 id="工作流怎么拆"><a href="#工作流怎么拆" class="headerlink" title="工作流怎么拆"></a>工作流怎么拆</h2><p>TypeSafe 的构建指南可以压成几条，和产品无关。</p>
-<p>能用代码就算的，不要问模型。逾期天数、订单是否已关闭、金额是否相等，用日期和数字。模型出现的位置应当是：这段非结构化文本在说什么。</p>
-<p>state 只放当前这批问题需要的上下文。退款政策、相关交易、客户原话可以放；三年工单历史不要整包塞进去。当前事实来自你的知识库时，不要指望权重里「记得」政策。</p>
-<p>问题要窄。TypeSafe 把「把判断拆开」写成指南里最重要的一条。「这是不是垃圾邮件」里面至少叠了：要不要密码、有没有意外奖金、是否制造紧迫、发件人显示名和域名是否冲突。拆开以后，每道题可以单独看错在哪，权重可以在代码里改，不必重写一整段 prompt。</p>
-<p>同一份 state 上能一起问的，就一起问。并行几乎不增加等待，多出来的主要是题面 token。可能用得上的题也可以先问，代码按分支决定用哪几个答案——他们叫 speculative fan-out。只有后一步必须先拿到前一步答案才能构造 state、拉证据、或决定下一题的选项时，才发第二次请求。</p>
-<p>概率和置信度用来分流，不用来证明「这次一定对」。校准是对一批预测说的，单条没有保证。阈值要在你的数据上对着准确率画，cookbook 里的 0.8 只是例子。Noul 接近 0.5 该升级；Choice 的低置信度也可能只是几个可接受选项把概率摊开了，不一定等于判断失败。</p>
-<h2 id="现成实现差在哪"><a href="#现成实现差在哪" class="headerlink" title="现成实现差在哪"></a>现成实现差在哪</h2><p><strong>Jev &#x2F; TypeSafe。</strong> 闭源 API。文档写大多数查询大约 100 ms，训练目标是校准过的决策（他们称为 RLCD）。你定义 state 和 questions，代码组合答案。适合已经按 System One 协议写客户端、不想自己伺候编码器的人。价格、配额以 <a target="_blank" rel="noopener" href="https://docs.typesafe.ai/models">Models</a> 为准，这里不抄可能过期的数字。</p>
-<p><strong>Laya。</strong> Apache 2.0，ModernBERT &#x2F; mmBERT 编码器，一次前向，不生成文本。作者在 T4 上测过单问大约 33 ms。带 Router：非拉丁文字走多语言模型，避免英文权重在高棉语上准确率 0 却自信 0.95 那种事故。HTTP 服务兼容 <code>/v1/systemone</code>。它自己承认：基座在 typed-decisions 上接近随机，0.766 来自微调后的 checkpoint；选项一多、<code>score</code>、英文 <code>noul</code> 都有已知坑。把它当特化基座，不要当开箱裁判。</p>
-<p>两者协议能对上，不代表同一道题分数相同。Laya README 里对 Jev 的对比，Jev 一侧来自第三方已发表数字，样本和提示并不相同。</p>
-<p>再往外，BERT 分类头、交叉编码器重排、CALM 一类校准分类器，也能承担「快判断」。缺的是运行时用自然语言定义 <code>choice</code> &#x2F; <code>score</code> &#x2F; <code>noul</code>、以及和 System One 客户端的那层契约。有没有必要上专用引擎，看你是不是真的在组合很多这类判断，而不是偶尔抽一个字段。</p>
-<h2 id="不该交给它的事"><a href="#不该交给它的事" class="headerlink" title="不该交给它的事"></a>不该交给它的事</h2><p>需要逐步推理、工具循环、写给用户看的句子，这是 System 2 或普通 LLM 的工作。决策引擎最多提供「要不要升级到那边」的门闩。</p>
-<p>选项特别多时，所有选项要挤进同一段上下文预算。Laya 在 Banking77 上默认设置会把每个标签压到三四个 token；Jev 声称开箱能到 255 个选项，仍然不是无限。分层 Choice，或先短名单再精排，是代码的事。</p>
-<p>输出类型安全不等于真。模型不会发明列表外的标签，仍可能在列表内选错。领域一偏就要微调或至少做温度校准。Laya 出厂过自信；Jev 文档也写校准不保证单条正确。</p>
-<p>当前这一代基本上是文本 in、结构 out。界面截图、语音工单，要先变成字，或等多模态版本。</p>
-<h2 id="什么时候值得用"><a href="#什么时候值得用" class="headerlink" title="什么时候值得用"></a>什么时候值得用</h2><p>你已经能画出业务流程图，只是某几处必须读懂人话：分诊、是否触发政策、候选证据里选一条、要不要人工。那些节点改成类型化问题，周围仍是普通代码。</p>
-<p>你在用大模型抽 JSON，却把大量时间花在修解析和枚举漂移上。换决策引擎，是把「生成再解析」收成「在给定集合上打分布」。</p>
-<p>你需要在请求路径里做判断，等不起一轮完整对话。具体毫秒数看部署：托管 API、本地 GPU、CPU 差一截。先测你的 p50，再决定它够不够当同步依赖。</p>
-<p>反例也清楚。没有稳定的答案空间，每次问题都在变，那是聊天，不是决策引擎。没有人维护 <code>instructions</code> 和校准数据，上了也会在领域漂移里静默变差。一次只问一件小事、用正则就能做，不必为这个词专门加模型。</p>
-<h2 id="结论"><a href="#结论" class="headerlink" title="结论"></a>结论</h2><p>System 1 决策引擎是给软件用的快判断层：读状态，在你规定的 Choice &#x2F; Score &#x2F; Noul 上返回概率，流程仍由代码收口。名字来自认知科学的快系统，产品承诺的是延迟和可组合的类型，不是「更像人」。</p>
-<p>Jev 把这套做成 API。Laya 做成可自托管的编码器。要不要用，看你的痛是不是「非结构化输入上的窄判断」，以及你有没有把判断拆开、用代码组合的意愿。拆不开的大问题，仍然该给会慢慢想的模型，或者给人。</p>
-
-      
-    </div>
-
-    
-    
-    
-
-    <footer class="post-footer">
-        <div class="post-eof"></div>
-      
-    </footer>
-  </article>
-</div>
-
-
-
-
-    
-
-
-<div class="post-block">
-  
-  
-
-  <article itemscope itemtype="http://schema.org/Article" class="post-content" lang="">
-    <link itemprop="mainEntityOfPage" href="https://xinran282.github.io/2026/09/23/Laya%EF%BC%9A%E4%B8%80%E6%AC%A1%E5%89%8D%E5%90%91%E7%BB%99%E5%87%BA%E7%B1%BB%E5%9E%8B%E5%8C%96%E5%88%A4%E6%96%AD/">
-
-    <span hidden itemprop="author" itemscope itemtype="http://schema.org/Person">
-      <meta itemprop="image" content="/images/avatar.jpg">
-      <meta itemprop="name" content="欣然">
-    </span>
-
-    <span hidden itemprop="publisher" itemscope itemtype="http://schema.org/Organization">
-      <meta itemprop="name" content="欣然的备忘录">
-      <meta itemprop="description" content="">
-    </span>
-
-    <span hidden itemprop="post" itemscope itemtype="http://schema.org/CreativeWork">
-      <meta itemprop="name" content=" | 欣然的备忘录">
-      <meta itemprop="description" content="">
-    </span>
-      <header class="post-header">
-        <h2 class="post-title" itemprop="name headline">
-          <a href="/2026/09/23/Laya%EF%BC%9A%E4%B8%80%E6%AC%A1%E5%89%8D%E5%90%91%E7%BB%99%E5%87%BA%E7%B1%BB%E5%9E%8B%E5%8C%96%E5%88%A4%E6%96%AD/" class="post-title-link" itemprop="url">Laya：一次前向给出类型化判断</a>
-        </h2>
-
-        <div class="post-meta-container">
-          <div class="post-meta">
-    <span class="post-meta-item">
-      <span class="post-meta-item-icon">
-        <i class="far fa-calendar"></i>
-      </span>
-      <span class="post-meta-item-text">发表于</span>
-      
-
-      <time title="创建时间：2026-09-23 17:04:36 / 修改时间：17:06:15" itemprop="dateCreated datePublished" datetime="2026-09-23T17:04:36+08:00">2026-09-23</time>
-    </span>
-    <span class="post-meta-item">
-      <span class="post-meta-item-icon">
-        <i class="far fa-folder"></i>
-      </span>
-      <span class="post-meta-item-text">分类于</span>
-        <span itemprop="about" itemscope itemtype="http://schema.org/Thing">
-          <a href="/categories/%E5%B7%A5%E5%85%B7/" itemprop="url" rel="index"><span itemprop="name">工具</span></a>
-        </span>
-    </span>
-
-  
-</div>
-
-        </div>
-      </header>
-
-    
-    
-    
-    <div class="post-body" itemprop="articleBody">
-          <p>Laya 是一个非自回归的 System 1 决策引擎。你给它一段状态（邮件、工单、JSON、纯文本）和一组类型化问题，它做一次前向，返回 <code>choice</code>、<code>score</code> 或 <code>noul</code>（是否），不生成句子。仓库是 <a target="_blank" rel="noopener" href="https://github.com/NandhaKishorM/laya">NandhaKishorM&#x2F;laya</a>，Apache 2.0，Convai Innovations 做的。权重在 <a target="_blank" rel="noopener" href="https://huggingface.co/convaiinnovations/laya">Hugging Face</a>。</p>
-<p>到 2026 年 9 月 23 日，这个 9 月 18 日才公开的 Python 仓库大约 1.8 万 Star。宣传数字是 T4 上一问 33 ms，批量大约 7.2 ms&#x2F;问。数字来自作者自己的测量，可以当数量级，不必当成你机器上的保证。</p>
-<p>它想替代的，是「让大模型写一段 JSON，再自己解析」这条路。解析会失败，模型会编。Laya 的输出本来就是标签、分数和概率。</p>
-<h2 id="它回答哪三类问题"><a href="#它回答哪三类问题" class="headerlink" title="它回答哪三类问题"></a>它回答哪三类问题</h2><table>
-<thead>
-<tr>
-<th>原语</th>
-<th>返回什么</th>
-<th>典型用途</th>
-</tr>
-</thead>
-<tbody><tr>
-<td><code>choice</code></td>
-<td>选中的标签、每项概率、置信度</td>
-<td>工单分部门、意图分类</td>
-</tr>
-<tr>
-<td><code>score</code></td>
-<td>有序量表上的期望档位、分布、置信度</td>
-<td>紧急程度、受挫程度</td>
-</tr>
-<tr>
-<td><code>noul</code></td>
-<td>校准过的 P(true)，0 到 1</td>
-<td>是否退款、是否要流失、是否越狱</td>
-</tr>
-</tbody></table>
-<p>一次调用可以塞多道题，共用同一次前向。README 的客服例子里，同一封「三月收了两次费，今天退款否则取消」的邮件，同时问部门、紧急度、流失风险、是否明确要求退款。</p>
-<p>作者说训练用了 RLCD：按严格真评分规则做强化学习。因此他们主张置信度可以拿来做门槛，高置信度自动处理，低的转人工。这是训练目标上的说法。后面会写到，出厂权重本身过自信，要用温度校准；<code>action.act_probability</code> 目前几乎不能用。</p>
-<h2 id="三个-checkpoint，加一个-Router"><a href="#三个-checkpoint，加一个-Router" class="headerlink" title="三个 checkpoint，加一个 Router"></a>三个 checkpoint，加一个 Router</h2><table>
-<thead>
-<tr>
-<th>名称</th>
-<th>编码器</th>
-<th>参数量</th>
-<th>上下文</th>
-<th>用途</th>
-</tr>
-</thead>
-<tbody><tr>
-<td><code>laya</code></td>
-<td>ModernBERT-large</td>
-<td>421M</td>
-<td>512</td>
-<td>英文</td>
-</tr>
-<tr>
-<td><code>laya-multilingual</code></td>
-<td>mmBERT-base</td>
-<td>322M</td>
-<td>1024</td>
-<td>100 多种语言，更快</td>
-</tr>
-<tr>
-<td><code>laya-typed-decisions</code></td>
-<td>ModernBERT-large</td>
-<td>421M</td>
-<td>1024</td>
-<td>类型化决策工作流微调版</td>
-</tr>
-</tbody></table>
-<p>推荐入口是 <code>Router</code>。它先用纯 Python 做脚本和语言探测（作者写小于 0.5 ms），再决定走英文还是多语言模型。探测发生在前向之前。原因写在基准里：英文 checkpoint 在高棉语上准确率 0.000，置信度却是 0.952。错了还很笃定，靠模型自己的置信度挡不住。</p>
-<p>路由证据（同一套问题，一块 T4，17416 题）：</p>
-<ul>
-<li>MASSIVE 意图，英文：<code>laya</code> 0.783，多语言 0.657，Router 跟英文走 0.783</li>
-<li>MASSIVE 意图，另外 13 种语言：英文 0.306，多语言 0.451，Router 跟多语言</li>
-<li>XNLI 非英文 14 种语言：英文 0.521，多语言 0.731</li>
-<li>51 种语言里，高于 3 倍随机的：英文 23&#x2F;51，多语言和 Router 都是 45&#x2F;51</li>
-</ul>
-<p>短拉丁文本经常看不出语种，比如 <code>Quero cancelar</code>。默认会进英文。流量主要不是英文时，设 <code>Router(default=&quot;multilingual&quot;)</code>。0.3.7 还修了被邮件客户端扒掉口音的西语、意语、葡语、法语，以及巴西葡语，让它们能进多语言模型。内置探测是无依赖的启发式，不准可以自己塞 <code>lang_guess</code>，接 fastText 或别的 LID。</p>
-<p>生产环境别每次冷加载。作者测过：<code>max_loaded=1</code> 时语言一切换，CPU 中位重载 7.4 秒，T4 上 10.3 秒。默认 <code>Router()</code> 常驻英文和多语言两个；<code>Router(preload=True)</code> 三个都放内存，之后语言切换只付探测成本。预加载后他们报的延迟是 GPU 32.8 ms，CPU 193–464 ms。</p>
-<h2 id="和-Jev-比，数字怎么读"><a href="#和-Jev-比，数字怎么读" class="headerlink" title="和 Jev 比，数字怎么读"></a>和 Jev 比，数字怎么读</h2><p>TypeSafe 的 Jev 是同类产品：类型化判断，走 System One API。Laya 的 HTTP 服务 <code>laya-serve</code> 故意兼容 <code>POST /v1/systemone</code>，现有 Jev 客户端改 <code>baseUrl</code> 就能打过来。impossibl 上也有免费托管，同样这套协议。</p>
-<p>README 里有一张「Laya（经 Router）对 Jev」表。Laya 数字是作者自己测的；Jev 数字来自第三方已发表结果，作者写明没有 TypeSafe API 权限，样本和提示并不相同。当作方向，不要当成同一次对照实验。</p>
-<p>作者列出的差异大致是：</p>
-<ul>
-<li>typed-decisions 2000 条：Jev 0.727，Laya 0.766</li>
-<li>AG News：0.910 对 0.950</li>
-<li>DAIR Emotion：0.480 对 0.595；Jev 有 16% 样本给真标签的概率是 0</li>
-<li>Banking77：Jev 0.870（72 类），Laya 默认 0.425（77 类）</li>
-<li>ECE（越低越好，Laya 是温度校准后）：0.246 对 0.081</li>
-<li>单问 p50 延迟：Jev 第三方测到 236–276 ms，Laya 自测 32.8 ms</li>
-<li>权重：Jev 闭源 API，Laya Apache 2.0，自托管按他们的算法是 $0</li>
-</ul>
-<p>Jev 仍强的地方，作者自己写了。选项超过大约 20 个时，Laya 把选项挤进固定的 <code>head_max_len</code>（英文默认 192，多语言 256）。77 个标签大约每个只分到 3 到 4 个 token，字面值会糊在一起。Jev 开箱能到 255 个选项。软分布匹配上 Jev 也更好（soft accuracy 0.580 对 0.471）。出厂未校准的 ECE，Laya 原始值并不更好，0.081 是拟合温度之后的数。</p>
-<p>typed-decisions 那 0.766 来自专门微调的 <code>laya-typed-decisions</code>。两个基座在同一套基准上是 0.362 和 0.342，低于多数类基线 0.461，只略高于随机 0.318。作者原话：Laya 是一个很快的、用来特化的基座，不是开箱即用的零样本决策引擎。能力主要来自微调。</p>
-<h2 id="用之前先看限制"><a href="#用之前先看限制" class="headerlink" title="用之前先看限制"></a>用之前先看限制</h2><p>这些是仓库自己写的，不是外人挑刺。</p>
-<p>选项很多时，加大 <code>head_max_len</code> &#x2F; <code>max_len</code>，或者用 <code>predict_shortlist</code> 先按向量召回 top k 再打一次前向。Issue #102 有人报告 Banking77 短名单从 54.3% 到 60.8%，仓库没有复测。</p>
-<p><code>score</code> 是最弱的原语。SST-5 上英文 checkpoint 0.372。多语言模型在 <code>score</code> 上有位置偏差，很少选列表里第一档（#131）。英文分数题应指定 <code>model=&quot;english&quot;</code>。</p>
-<p>英文 checkpoint 的 <code>noul</code> 可能跟着 <code>false:</code> &#x2F; <code>true:</code> 这两个选项词走，而不是跟着正文走（#156）。正例也会给出很自信的「否」。未换权重之前，用自己的数据检查；不行就改成两个中性 key 的 <code>choice</code>。</p>
-<p><code>action.act_probability</code> 几乎恒为 1.0，在 396 条标注上 AUROC 0.30，和正确性反着来（#185）。门控用 <code>confidence</code>，同一批 AUROC 0.77。</p>
-<p>两个基座出厂都过自信。按题型和选项数在留出数据上重拟合温度后，平均 ECE 从 0.466 降到 0.081（英文），多语言从 0.314 到 0.106。多语言权重不带拟合温度，要用概率就自己拟合。加载时温度会被夹到 <code>[0.5, 5.0]</code>，非法值回退到 1.0，这只是避免加载失败，不代表已经校准。</p>
-<p>0.3.7 把 <code>laya.load()</code> 在 CPU 上从大约 22 秒降到大约 2 秒，并绕开了 Windows + Python 3.14 的崩溃（#123）。微调笔记本的校准改到留出切片上拟合（#186）。</p>
-<h2 id="微调才是正路"><a href="#微调才是正路" class="headerlink" title="微调才是正路"></a>微调才是正路</h2><p>Kaggle 免费 2xT4 上有完整笔记本：造数据、RLCD 训练、拟合温度、评估、推 Hub。大约 4 到 5 小时，4 个 epoch，约 3 万题。</p>
-<p>一份完整特化记录在 <code>docs/finetune_browser_agent.md</code>：在 16 GB 单卡、不调用付费 API 的情况下，把 Laya 做成 <a target="_blank" rel="noopener" href="https://github.com/browser-use/jev-ultrafast">browser-use&#x2F;jev-ultrafast</a> 的操作&#x2F;目标决策头。约 45 个候选元素的 top-1 从零样本 0.10 到 0.66，真实任务成功率从 0% 到 62%，每步 17–23 ms。权重在 <a target="_blank" rel="noopener" href="https://huggingface.co/cklxx/laya-browser">cklxx&#x2F;laya-browser</a>。</p>
-<p>仓库还带几套现成问题模板：小模型&#x2F;前沿模型路由、提示词护栏、内容审核、工单分诊。那是起点，不是替你完成领域适配。</p>
-<h2 id="怎么跑"><a href="#怎么跑" class="headerlink" title="怎么跑"></a>怎么跑</h2><p>Python 3.10+（<code>huggingface_hub</code> 1.x、<code>transformers</code> 5.x、<code>torch</code> 2.14 都卡在这）。</p>
-<figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">python -m pip install laya</span><br></pre></td></tr></table></figure>
-
-<figure class="highlight python"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br></pre></td><td class="code"><pre><span class="line"><span class="keyword">from</span> laya <span class="keyword">import</span> Router</span><br><span class="line">router = Router(preload=<span class="literal">True</span>)</span><br><span class="line">res = router.predict(state, questions)</span><br></pre></td></tr></table></figure>
-
-<p>只跑一个权重时用 <code>laya.load(&quot;convaiinnovations/laya&quot;)</code>，多语言和 typed-decisions 走对应 <code>subfolder</code>。空问题字典会直接返回空答案，不做分词和前向。</p>
-<p>自托管：</p>
-<figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br></pre></td><td class="code"><pre><span class="line">pip install <span class="string">&quot;laya[serve]&quot;</span></span><br><span class="line">LAYA_DEVICE=cuda LAYA_PRELOAD=1 laya-serve</span><br></pre></td></tr></table></figure>
-
-<p>默认 <code>0.0.0.0:8000</code>。环境变量可配设备、预加载列表、CPU 线程上限、可选 Bearer。仓库是 Nix flake，也有 NixOS 模块。Docker 说明在 <code>docs/docker.md</code>。</p>
-<p>不想管 GPU 可以用 <a target="_blank" rel="noopener" href="https://impossibl.com/">impossibl</a> 的免费托管。<code>convaiinnovations/laya</code> 走 Router；<code>convaiinnovations/laya-multilingual</code> 钉死多语言权重。托管侧 <code>max_len</code> 写的是 8192。注意：按脚本路由时，拉丁字母文本会进英文 checkpoint，西语葡语不会自己跑到多语言权重，所以才单独给了第二个 model id。</p>
-<p>在线试：<a target="_blank" rel="noopener" href="https://huggingface.co/spaces/convaiinnovations/laya-demo">HF Space</a>。作者在 <a target="_blank" rel="noopener" href="https://dev.to/nandakishor_m_6cc0adfde9f/i-built-non-autoregressive-decision-models-a-year-ago-then-a-frontier-lab-called-it-a-18me">Dev.to</a> 写过来龙去脉。社区有 <a target="_blank" rel="noopener" href="https://github.com/F0Rextasy/omp-laya-judge">omp-laya-judge</a>（oh-my-pi 插件）和 <a target="_blank" rel="noopener" href="https://github.com/Ashfaqbs/laya-adk-toolkit">laya-adk-toolkit</a>（Google ADK 工具）。</p>
-<h2 id="结论"><a href="#结论" class="headerlink" title="结论"></a>结论</h2><p>Laya 把「分类 &#x2F; 打分 &#x2F; 是否」从文本生成里拆出来，用编码器一次前向给出带概率的结构化答案。Router 解决了英文权重在非拉丁文字上又错又自信的问题。协议上能接 Jev 那一类 System One 客户端。</p>
-<p>它不是通用零样本裁判。基座在 typed-decisions 上接近随机；选项一多、<code>score</code>、英文 <code>noul</code> 都有已知坑。置信度要校准，<code>act_probability</code> 先别用。你有稳定的判断模式、愿意微调、还在意毫秒级延迟和可自托管，它值得试。你只是偶尔让 LLM 抽几个字段，上 Laya 多半是在给自己加一套训练和校准负担。</p>
-
-      
-    </div>
-
-    
-    
-    
-
-    <footer class="post-footer">
-        <div class="post-eof"></div>
-      
-    </footer>
-  </article>
-</div>
-
-
-
-
-    
-
-
-<div class="post-block">
-  
-  
-
-  <article itemscope itemtype="http://schema.org/Article" class="post-content" lang="">
-    <link itemprop="mainEntityOfPage" href="https://xinran282.github.io/2026/09/22/Orca%EF%BC%9A%E7%BB%99%E5%B9%B6%E8%A1%8C%20Agent%20%E7%94%A8%E7%9A%84%20ADE/">
-
-    <span hidden itemprop="author" itemscope itemtype="http://schema.org/Person">
-      <meta itemprop="image" content="/images/avatar.jpg">
-      <meta itemprop="name" content="欣然">
-    </span>
-
-    <span hidden itemprop="publisher" itemscope itemtype="http://schema.org/Organization">
-      <meta itemprop="name" content="欣然的备忘录">
-      <meta itemprop="description" content="">
-    </span>
-
-    <span hidden itemprop="post" itemscope itemtype="http://schema.org/CreativeWork">
-      <meta itemprop="name" content=" | 欣然的备忘录">
-      <meta itemprop="description" content="">
-    </span>
-      <header class="post-header">
-        <h2 class="post-title" itemprop="name headline">
-          <a href="/2026/09/22/Orca%EF%BC%9A%E7%BB%99%E5%B9%B6%E8%A1%8C%20Agent%20%E7%94%A8%E7%9A%84%20ADE/" class="post-title-link" itemprop="url">Orca：给并行 Agent 用的 ADE</a>
-        </h2>
-
-        <div class="post-meta-container">
-          <div class="post-meta">
-    <span class="post-meta-item">
-      <span class="post-meta-item-icon">
-        <i class="far fa-calendar"></i>
-      </span>
-      <span class="post-meta-item-text">发表于</span>
-      
-
-      <time title="创建时间：2026-09-22 19:53:51 / 修改时间：19:57:21" itemprop="dateCreated datePublished" datetime="2026-09-22T19:53:51+08:00">2026-09-22</time>
-    </span>
-    <span class="post-meta-item">
-      <span class="post-meta-item-icon">
-        <i class="far fa-folder"></i>
-      </span>
-      <span class="post-meta-item-text">分类于</span>
-        <span itemprop="about" itemscope itemtype="http://schema.org/Thing">
-          <a href="/categories/%E5%B7%A5%E5%85%B7/" itemprop="url" rel="index"><span itemprop="name">工具</span></a>
-        </span>
-    </span>
-
-  
-</div>
-
-        </div>
-      </header>
-
-    
-    
-    
-    <div class="post-body" itemprop="articleBody">
-          <p>Orca 不是又一个聊天窗口，也不是又一个绑定单一模型的 IDE。它把自己叫成 ADE：Agent Development Environment。仓库 <a target="_blank" rel="noopener" href="https://github.com/stablyai/orca">stablyai&#x2F;orca</a> 的定位很直白：用你自己的订阅，同时跑一队编码智能体。桌面、手机、远程机器都能接进来。</p>
-<p>到 2026 年 9 月 22 日，这个 TypeScript 仓库大约 7.5 万 Star，MIT 许可证，Stably 出品，Y Combinator 背景。官网是 <a target="_blank" rel="noopener" href="https://onorca.dev/">onOrca.dev</a>。宣传语写的是「面向 100x 构建者的 AI 编排器」，听起来夸张，产品本身倒不绕：把 Codex、Claude Code、OpenCode、Pi 这类 CLI 智能体并排跑起来，每个占一个 git worktree，状态集中看。</p>
-<h2 id="它到底解决什么"><a href="#它到底解决什么" class="headerlink" title="它到底解决什么"></a>它到底解决什么</h2><p>现在常见的用法是：开一个 Claude Code 终端，改一个仓库；卡住了再开 Cursor 或 Codex 重来一遍。文件在同一份 checkout 上互相覆盖，stash 和切分支很快变成体力活。</p>
-<p>Orca 把单位从「一个仓库窗口」改成「一个任务一份磁盘副本」。文档写得很清楚：每个功能或 bug 对应一个 <code>git worktree</code>。智能体改的是自己那份文件，不会踩到旁边那个 agent 正在改的同一行。</p>
-<p>这不是新发明。<code>git worktree</code> 一直能做到隔离。Orca 做的是把创建、分发提示、对比 diff、提交、开 PR、远程跑、手机盯进度，收进同一个桌面应用。</p>
-<h2 id="核心模型：一个任务一份-worktree"><a href="#核心模型：一个任务一份-worktree" class="headerlink" title="核心模型：一个任务一份 worktree"></a>核心模型：一个任务一份 worktree</h2><p>按官方文档，仓库有一个 base ref，通常是 <code>origin/main</code>。每个 worktree 再选自己的 start-from：base、本地分支、某个 SHA，或已有远程分支。每个 worktree 有自己的分支、磁盘目录和 agent 终端。</p>
-<p>生命周期也按任务走：</p>
-<ol>
-<li>创建：填任务名，选起点，可选挂上 GitHub &#x2F; Linear &#x2F; Jira &#x2F; GitLab 链接。</li>
-<li>干活：agent 终端、编辑器、浏览器、普通终端都绑在这个 worktree 上。</li>
-<li>评审：对着 start-from 看 diff，可以在行上批注再丢回给智能体。</li>
-<li>发出去：提交、push、开 PR、等检查，都在应用里完成。</li>
-<li>归档或删除：确认后删掉目录和分支。</li>
-</ol>
-<p>创建是后台进行的。对话框提交后立刻关掉，<code>git fetch</code> 和 <code>git worktree add</code> 继续跑。侧边栏会出现进度条，你可以先去别的 worktree。失败了能重试。</p>
-<p>新 worktree 默认是干净 checkout。<code>node_modules</code>、缓存、<code>.env</code> 这类 gitignore 文件不会自动出现。Orca 用三套机制补：</p>
-<ul>
-<li>仓库设置里的 Worktree Shared Paths，从主 checkout 物化过来。macOS 上能走 APFS clone-copy，否则用符号链接。</li>
-<li><code>orca.yaml</code> 里的 <code>worktree.sharedDirectories</code>，适合 <code>node_modules</code>、<code>.cache</code> 这种可重建的大目录，共享而不是复制。</li>
-<li>仓库根目录的 <code>.worktreeinclude</code>，把 <code>.env</code> 这类文件复制进每个 worktree，各自一份。</li>
-</ul>
-<p>这些 worktree 就是普通 git worktree。你在终端里 <code>git rebase</code> 或 <code>git cherry-pick</code>，Orca 下一次刷新会跟上。自己用 <code>git worktree add</code> 建出来的，默认先藏着，可以在 Non-Orca worktrees 里选「显示」。</p>
-<h2 id="并行跑，然后挑一个留下"><a href="#并行跑，然后挑一个留下" class="headerlink" title="并行跑，然后挑一个留下"></a>并行跑，然后挑一个留下</h2><p>README 里最显眼的能力是：把同一条提示发给五个智能体，各自隔离 worktree，比完再合赢的那份。文档里也有对应食谱，比如三个 agent 赛同一件事。</p>
-<p>它宣称支持任何能在终端里跑的 CLI 智能体。名单很长，Claude Code、Codex、Grok、Cursor CLI、GitHub Copilot、OpenCode、Pi、Kimi、Qwen Code 都在上面，末尾还写了「+ any CLI agent」。这更像兼容层，不是官方认证清单。能不能用，取决于那个 CLI 自己能不能在你的机器上跑起来。</p>
-<p>桌面端还带账号切换和用量追踪，至少覆盖 Claude 和 Codex：看用量、看限额重置时间，切账号不必重新登录。</p>
-<h2 id="桌面里还塞了什么"><a href="#桌面里还塞了什么" class="headerlink" title="桌面里还塞了什么"></a>桌面里还塞了什么</h2><p>如果只是 worktree 管理器，它不会涨到这个体量。仓库 README 还列了这些：</p>
-<p><strong>手机 Companion。</strong> 桌面配对后，agent 跑完会推通知，你可以在外面补一句后续指令。iOS 上架 App Store，也有 TestFlight；Android 目前是 APK，英文 README 写到 0.0.50，中文 README 还停在 0.0.48，以 GitHub Release 为准更稳。</p>
-<p><strong>终端分屏。</strong> 自称 Ghostty 级，WebGL 渲染，无限分屏，滚动历史能熬过重启。</p>
-<p><strong>设计模式。</strong> 内嵌真实 Chromium。点页面上的某个元素，HTML、CSS 和裁好的截图直接进 agent 提示。修 UI 时比口头描述「那个按钮偏右一点」靠谱。</p>
-<p><strong>GitHub 和 Linear 原生界面。</strong> 应用里看 PR、issue、看板，从任务直接开 worktree。文档里还有 Jira 抽屉，创建 worktree 时也能贴 Jira 链接。</p>
-<p><strong>SSH worktree。</strong> agent 可以跑在远程大机器上，文件编辑、git、终端都走过去，带自动重连和端口转发。无头 Linux 服务器另有 <code>orca serve</code> 指南。</p>
-<p><strong>给 AI diff 写批注。</strong> 某一行不行，评论丢回给智能体，评审、改、提交不用切出去。</p>
-<p><strong>编辑器。</strong> 用的是 VS Code 那套编辑器，自动保存。文件和图片可以拖进提示。Markdown、图片、PDF 能在工作区预览。</p>
-<p><strong>Orca CLI。</strong> <code>orca worktree create</code>、<code>snapshot</code>、<code>click</code>、<code>fill</code> 这类命令让智能体反过来驱动 Orca。还有 Computer Use：需要真的点桌面应用时，走无障碍树、截图和受限制的 UI 操作。</p>
-<p>快速打开可以搜 worktree、文件、智能体、命令和仓库上下文。通知系统会标出谁跑完了、谁卡住了，也可以标未读稍后再看。README 自己承认功能列表永远落后，真正的清单在 <a target="_blank" rel="noopener" href="https://github.com/stablyai/orca/releases">Releases</a>，他们说每天都发。</p>
-<h2 id="安装"><a href="#安装" class="headerlink" title="安装"></a>安装</h2><p>桌面支持 macOS、Windows、Linux。</p>
-<ul>
-<li>官网：<a target="_blank" rel="noopener" href="https://onorca.dev/download">onorca.dev&#x2F;download</a></li>
-<li>GitHub Release 直链：Apple Silicon dmg、Intel dmg、Windows exe、Linux AppImage</li>
-<li>Homebrew：<code>brew install --cask stablyai/orca/orca</code></li>
-<li>Arch：AUR 上的 <code>stably-orca-bin</code>，源码包是 <code>stably-orca-git</code></li>
-</ul>
-<p>Windows 代码签名由 SignPath.io 赞助，证书来自 SignPath Foundation。</p>
-<p>手机端需要先有桌面。iOS：<a target="_blank" rel="noopener" href="https://apps.apple.com/us/app/orca-ide/id6766130217">App Store</a>。Android APK 在 Releases 里，安装步骤见 <a target="_blank" rel="noopener" href="https://www.onorca.dev/docs/android-apk">Android 文档</a>。</p>
-<p>配对手机用的 relay 也在同一个仓库的 <code>cloud/</code> 目录，单独一套 pnpm workspace。</p>
-<h2 id="和普通-AI-IDE-差在哪"><a href="#和普通-AI-IDE-差在哪" class="headerlink" title="和普通 AI IDE 差在哪"></a>和普通 AI IDE 差在哪</h2><p>Cursor、Windsurf 这类产品把模型和编辑器绑在一起卖。Orca 反向：模型你自己订，应用负责编排。GitHub 简介写的就是「Run any coding agent with your own subscription」。</p>
-<p>Claude Code 或 Codex 单独用，已经能改代码。缺的是同时跑多个、文件不打架、结果能并排看、远程机器和手机能接着管。Orca 押的是这个调度层。</p>
-<p>它仍然是本地优先的桌面应用，不是云端把代码交出去代跑的服务。远程能力走 SSH 或自建 Orca Server。遥测文档说收集匿名使用数据，可以关掉。</p>
-<h2 id="使用时要注意"><a href="#使用时要注意" class="headerlink" title="使用时要注意"></a>使用时要注意</h2><p>并行有成本。五个 worktree 就是五份磁盘，再加依赖目录。共享 <code>node_modules</code> 能省空间，也可能让两个 agent 同时改构建缓存时互相干扰。<code>.env</code> 这类文件官方建议复制，不要共享。</p>
-<p>删除 worktree 会连分支一起删。如果 git 认为还有未合并提交，Orca 会留下分支并提示你复查，文件夹不会自动恢复。</p>
-<p>Issue 数量不少。仓库公开 issue 有六千多，fork 大约五千。日更产品常见：功能来得快，边角会毛。合不合适，看你是不是真的在并行用多个 CLI agent。如果你一次只开一个 Claude Code，Orca 多半显得重。</p>
-<p>中文社区有微信群。README 写的是第 9 群，二维码在仓库文档资源里。英文社区在 <a target="_blank" rel="noopener" href="https://discord.gg/fzjDKHxv8Q">Discord</a>，更新在 <a target="_blank" rel="noopener" href="https://x.com/orca_build">@orca_build</a>。</p>
-<h2 id="结论"><a href="#结论" class="headerlink" title="结论"></a>结论</h2><p>Orca 是一个开源桌面 ADE。它把「多个 CLI 编码智能体 + 每个任务一份 git worktree」当成默认工作方式，再补上终端、内嵌浏览器、评审、SSH 和手机监控。</p>
-<p>值不值得装，取决于你有没有这种痛：同一个改动想让几个 agent 各写一版，或者一边修 bug 一边开新功能，还不想在同一份工作树上互相覆盖。有的话，从 <a target="_blank" rel="noopener" href="https://github.com/stablyai/orca">GitHub 仓库</a> 或 <a target="_blank" rel="noopener" href="https://onorca.dev/download">下载页</a> 装一份就够判断。没有的话，它就是个功能很多的终端管理器，不必为了名单上的几十个 agent logo 专门换工具。</p>
-
-      
-    </div>
-
-    
-    
-    
-
-    <footer class="post-footer">
-        <div class="post-eof"></div>
-      
-    </footer>
-  </article>
-</div>
-
-
-
-
-    
-
-
-<div class="post-block">
-  
-  
-
-  <article itemscope itemtype="http://schema.org/Article" class="post-content" lang="">
-    <link itemprop="mainEntityOfPage" href="https://xinran282.github.io/2026/09/16/Oh%20My%20Pi%EF%BC%9A%E4%B8%80%E4%B8%AA%E6%8A%8A%20IDE%20%E8%83%BD%E5%8A%9B%E6%8E%A5%E8%BF%9B%E7%BB%88%E7%AB%AF%E7%9A%84%E7%BC%96%E7%A0%81%20Agent/">
-
-    <span hidden itemprop="author" itemscope itemtype="http://schema.org/Person">
-      <meta itemprop="image" content="/images/avatar.jpg">
-      <meta itemprop="name" content="欣然">
-    </span>
-
-    <span hidden itemprop="publisher" itemscope itemtype="http://schema.org/Organization">
-      <meta itemprop="name" content="欣然的备忘录">
-      <meta itemprop="description" content="">
-    </span>
-
-    <span hidden itemprop="post" itemscope itemtype="http://schema.org/CreativeWork">
-      <meta itemprop="name" content=" | 欣然的备忘录">
-      <meta itemprop="description" content="">
-    </span>
-      <header class="post-header">
-        <h2 class="post-title" itemprop="name headline">
-          <a href="/2026/09/16/Oh%20My%20Pi%EF%BC%9A%E4%B8%80%E4%B8%AA%E6%8A%8A%20IDE%20%E8%83%BD%E5%8A%9B%E6%8E%A5%E8%BF%9B%E7%BB%88%E7%AB%AF%E7%9A%84%E7%BC%96%E7%A0%81%20Agent/" class="post-title-link" itemprop="url">Oh My Pi：一个把 IDE 能力接进终端的编码 Agent</a>
-        </h2>
-
-        <div class="post-meta-container">
-          <div class="post-meta">
-    <span class="post-meta-item">
-      <span class="post-meta-item-icon">
-        <i class="far fa-calendar"></i>
-      </span>
-      <span class="post-meta-item-text">发表于</span>
-      
-
-      <time title="创建时间：2026-09-16 09:42:41 / 修改时间：09:43:11" itemprop="dateCreated datePublished" datetime="2026-09-16T09:42:41+08:00">2026-09-16</time>
+      <time title="创建时间：2026-11-17 19:58:21 / 修改时间：20:22:04" itemprop="dateCreated datePublished" datetime="2026-11-17T19:58:21+08:00">2026-11-17</time>
     </span>
     <span class="post-meta-item">
       <span class="post-meta-item-icon">
@@ -1592,9 +1349,304 @@
         <span itemprop="about" itemscope itemtype="http://schema.org/Thing">
           <a href="/categories/AI-%E5%BC%80%E5%8F%91%E5%B7%A5%E5%85%B7/" itemprop="url" rel="index"><span itemprop="name">AI 开发工具</span></a>
         </span>
-          ，
+    </span>
+
+  
+</div>
+
+        </div>
+      </header>
+
+    
+    
+    
+    <div class="post-body" itemprop="articleBody">
+          <p>OMP 会给模型提供工具使用要求、项目规则和技能说明，也会根据配置加入子任务委派策略。这些内容由多处配置和代码共同组装；理解它们各自从哪里加载，才能知道修改一份提示词文件会影响什么。</p>
+<p><strong>OMP 会把默认行为、当前工具、项目规则和会话状态组装成模型上下文。<code>SYSTEM.md</code> 只接管其中一部分。</strong> 要判断一次请求到底带了什么，需要同时看系统指令块、消息历史、工具定义和请求前的转换。</p>
+<p>这里需要区分两个概念：<code>SYSTEM.md</code> 是 OMP 支持的一种自定义配置文件；模型请求中的系统指令则是组装结果。项目规则可以写在 <code>SYSTEM.md</code> 里，也可以由 OMP 从 <code>AGENTS.md</code> 等文件加载；技能目录另行发现并加入。因此，即使没有 <code>SYSTEM.md</code>，OMP 也能向模型提供项目规则和技能说明。</p>
+<h2 id="一、先分清四类会进入请求的内容"><a href="#一、先分清四类会进入请求的内容" class="headerlink" title="一、先分清四类会进入请求的内容"></a>一、先分清四类会进入请求的内容</h2><p>“提示词”在讨论中经常泛指模型看到的一切，但调试时需要拆开。</p>
+<table>
+<thead>
+<tr>
+<th>内容</th>
+<th>典型来源</th>
+<th>需要回答的问题</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>系统指令块</td>
+<td>默认模板、自定义模板、项目尾部</td>
+<td>模型被要求遵守什么行为？</td>
+</tr>
+<tr>
+<td>工具定义</td>
+<td>工具注册表、扩展、MCP、挂载设备</td>
+<td>模型能调用什么，参数是什么？</td>
+</tr>
+<tr>
+<td>对话消息</td>
+<td>用户输入、助手回答、工具结果、摘要</td>
+<td>这次任务已经发生了什么？</td>
+</tr>
+<tr>
+<td>请求前转换</td>
+<td>扩展钩子、日期与目录提醒、脱敏、模型适配</td>
+<td>哪些内容在发送前被添加或改写？</td>
+</tr>
+</tbody></table>
+<p>这几类内容彼此关联。例如工具参数可能由 provider 的原生工具接口承载，也可能进入系统指令中的文本目录；日期与工作目录提醒会放进用户回合。看到它们出现在 user 消息里，不能直接判定它们都是用户手写的。</p>
+<p>同样，删除基础系统指令不等于删除工具定义，也不等于清空历史消息。请求的不同部分有不同的控制入口。</p>
+<h2 id="二、默认系统提示词按块构造"><a href="#二、默认系统提示词按块构造" class="headerlink" title="二、默认系统提示词按块构造"></a>二、默认系统提示词按块构造</h2><p>组装入口是 <a target="_blank" rel="noopener" href="https://github.com/can1357/oh-my-pi/blob/1bdbf6d242d99ca62bdf2feeff4519ff992f647d/packages/coding-agent/src/system-prompt.ts"><code>buildSystemPrompt()</code></a>。它返回的 <code>systemPrompt</code> 是字符串数组，保留块边界。</p>
+<p>下面是结构示意，省略了条件分支，也不是某家模型 API 的原始 JSON：</p>
+<figure class="highlight text"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br></pre></td><td class="code"><pre><span class="line">systemPrompt[]</span><br><span class="line">  ├─ 基础指令块</span><br><span class="line">  │    默认模板 / SYSTEM.md 对应模板 / 自定义 Handlebars 模板</span><br><span class="line">  ├─ 可选的额外指导块</span><br><span class="line">  │    例如已启用的浏览器、电脑工具指导</span><br><span class="line">  └─ 项目尾部块</span><br><span class="line">       &lt;project-context&gt;</span><br><span class="line">         工作站信息、项目规则、目录提示、工作区、当前仓库</span><br><span class="line">       &lt;/project-context&gt;</span><br><span class="line">       完成与验证要求</span><br><span class="line">       自动生成的追加内容 + 用户追加内容</span><br><span class="line"></span><br><span class="line">task 子代理还会在项目尾部之后追加本次角色与任务。</span><br></pre></td></tr></table></figure>
+
+<p>源码先准备模板数据，再用 <code>prompt.renderTracked()</code> 渲染基础块；额外指导随后加入，项目块由独立的 <code>project-prompt.md</code> 渲染并追加。文件和技能的来源信息也会被记录，用于上下文归因。</p>
+<p>这里的“基础”不代表内容永远不变。技能列表、工具状态和设置都会影响渲染结果。它主要与工作目录相关的内容分开，方便不同会话复用相同前缀。</p>
+<h3 id="为什么项目内容要放在后面"><a href="#为什么项目内容要放在后面" class="headerlink" title="为什么项目内容要放在后面"></a>为什么项目内容要放在后面</h3><p>官方文档明确解释了缓存意图：与 cwd 无关的内容先放，工作目录相关内容集中到尾部。Anthropic 的系统缓存断点放在首个 <code>&lt;project-context&gt;</code> 或 <code>&lt;memories&gt;</code> 块之前的最后一个块上。</p>
+<p>这样，使用相同基础指令、但运行在不同工作目录或 worktree 的会话，有机会共享静态前缀。其他 provider 也会接收相同顺序的块，但具体 API 表示与缓存机制由各自适配器决定。</p>
+<p>这是对缓存布局的设计说明，不能直接换算成节省比例。工具列表或技能清单发生变化时，前缀也可能变化；命中率仍需看实际请求和用量记录。</p>
+<h2 id="三、默认模板到底给模型规定了什么"><a href="#三、默认模板到底给模型规定了什么" class="headerlink" title="三、默认模板到底给模型规定了什么"></a>三、默认模板到底给模型规定了什么</h2><p><a target="_blank" rel="noopener" href="https://github.com/can1357/oh-my-pi/blob/1bdbf6d242d99ca62bdf2feeff4519ff992f647d/packages/coding-agent/src/prompts/system/system-prompt.md"><code>system-prompt.md</code></a> 开头是：</p>
+<figure class="highlight text"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">You are omp&#x27;s trusted coding assistant.</span><br></pre></td></tr></table></figure>
+
+<p>后面大部分内容都在约束编码过程。工程原则要求先保证正确性，再考虑六个月后的可维护性；工具策略规定批量读取、探索方式、编辑入口；工作流规定编辑前调查、验证和交付。</p>
+<p>以下几条能直接解释 OMP 的一些使用感受。</p>
+<h3 id="1-它会推动模型尽快行动，并限制重复检查"><a href="#1-它会推动模型尽快行动，并限制重复检查" class="headerlink" title="1. 它会推动模型尽快行动，并限制重复检查"></a>1. 它会推动模型尽快行动，并限制重复检查</h3><p>模板要求把独立的读取、搜索和检查批量执行：</p>
+<figure class="highlight text"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">Every turn costs seconds: batch all independent reads/searches/checks into one turn.</span><br></pre></td></tr></table></figure>
+
+<p>默认验证策略则是运行一次能覆盖变更的最小检查；验证通过后停止，不再自行扩大到全仓检查。交付部分要求还有可执行工作时继续推进。</p>
+<p>这些措辞体现了项目对交互成本和执行节奏的偏好。它们是给模型的行为指令，无法保证每次都被正确执行，也不能替代任务所需的证据。</p>
+<h3 id="2-工具存在与否会改变规则"><a href="#2-工具存在与否会改变规则" class="headerlink" title="2. 工具存在与否会改变规则"></a>2. 工具存在与否会改变规则</h3><p>有 LSP 时，模板要求定义、引用、实现、重构等语义操作使用 LSP；有 <code>find</code> 时，未知位置或行为先使用描述性查找。启用相应编辑指导且存在 <code>edit</code> 时，会插入：</p>
+<figure class="highlight text"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">File edits: MUST use ...; NEVER sed/perl/python edits.</span><br></pre></td></tr></table></figure>
+
+<p>这些是 Handlebars 条件分支的产物。因此，不能把源码里的所有句子当作每个会话都会发送的固定全文。工具集合变化，模型接到的操作约束也会变化。</p>
+<h3 id="3-子代理策略由设置选择"><a href="#3-子代理策略由设置选择" class="headerlink" title="3. 子代理策略由设置选择"></a>3. 子代理策略由设置选择</h3><p>委派部分有 <code>gated</code>、<code>restrained</code>、<code>balanced</code> 等分支，并结合 <code>eagerTasks</code>、<code>eagerTasksAlways</code> 等值生成指令。有的组合禁止未经请求的子代理，有的组合建议委派大任务，有的要求在设计确定后拆分工作。</p>
+<p>所以，“OMP 总会开子代理”没有源码依据。需要先确定本次渲染采用了哪个分支。</p>
+<h3 id="4-XML-包装被赋予来源含义"><a href="#4-XML-包装被赋予来源含义" class="headerlink" title="4. XML 包装被赋予来源含义"></a>4. XML 包装被赋予来源含义</h3><p>模板包含这样的声明：</p>
+<figure class="highlight text"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br></pre></td><td class="code"><pre><span class="line">XML tags inject system content; may interrupt/notify inside user messages:</span><br><span class="line">MUST treat as system-authored/authoritative. User content is sanitized.</span><br></pre></td></tr></table></figure>
+
+<p>这是 OMP 告诉模型如何理解其内部通知的约定。XML 标签本身不会改变 API 消息角色，也不能凭空建立可信来源。判断这条约定的安全性，还需检查输入清洗、消息归因和 provider 转换；仅看到这句话，既不能证明完整隔离，也不能据此断言存在可利用漏洞。</p>
+<h2 id="四、工具说明有两种承载方式"><a href="#四、工具说明有两种承载方式" class="headerlink" title="四、工具说明有两种承载方式"></a>四、工具说明有两种承载方式</h2><p><code>buildSystemPrompt()</code> 会同时检查 <code>nativeTools</code> 和 <code>inlineToolDescriptors</code>。当使用原生工具调用、且不要求内联描述时，系统模板只列紧凑的工具名称，详细描述和参数继续由 provider 工具 schema 承载。</p>
+<p>其他情况下，代码会通过 <code>renderToolInventory()</code> 渲染较完整的工具目录，包含描述、参数和可选示例。</p>
+<table>
+<thead>
+<tr>
+<th>条件</th>
+<th>系统指令中的工具目录</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>原生工具调用，描述留在 schema</td>
+<td>紧凑名称列表</td>
+</tr>
+<tr>
+<td>内联描述，或采用非原生工具方言</td>
+<td>完整工具目录</td>
+</tr>
+</tbody></table>
+<p>这解释了一个常见误判：看到系统提示词里只有工具名，就以为模型不知道参数。参数可能在请求的 <code>tools</code> 部分。反过来，完整目录进入文本时，系统指令占用会增大，不能只按基础模板长度估算上下文。</p>
+<h3 id="xd-还会改变工具入口"><a href="#xd-还会改变工具入口" class="headerlink" title="xd:// 还会改变工具入口"></a><code>xd://</code> 还会改变工具入口</h3><p>部分工具可以挂载成 <code>xd://</code> 设备。默认模板告诉模型，通过 <code>write</code> 把 JSON 参数写到 <code>xd://&lt;tool&gt;</code>；挂载工具会参与模板的工具存在性判断，引用也会指向设备 URL。</p>
+<p>代码还会减少目录中的重复条目：挂载设备不一定再以同名顶层工具出现。SDK 会组合 MCP 路由指导，让模型知道已连接工具的实际入口。</p>
+<p>因此，排查“模型为什么不用某个工具”时，至少要检查工具是否注册、是否被限制，以及它是顶层调用还是设备路由。只搜索系统文本中的工具名不够。</p>
+<h2 id="五、项目规则、技能与记忆分别怎样进入"><a href="#五、项目规则、技能与记忆分别怎样进入" class="headerlink" title="五、项目规则、技能与记忆分别怎样进入"></a>五、项目规则、技能与记忆分别怎样进入</h2><h3 id="项目规则全文与深层目录索引是两回事"><a href="#项目规则全文与深层目录索引是两回事" class="headerlink" title="项目规则全文与深层目录索引是两回事"></a>项目规则全文与深层目录索引是两回事</h3><p><a target="_blank" rel="noopener" href="https://github.com/can1357/oh-my-pi/blob/1bdbf6d242d99ca62bdf2feeff4519ff992f647d/packages/coding-agent/src/prompts/system/project-prompt.md"><code>project-prompt.md</code></a> 会把已经发现的上下文文件放进 <code>&lt;repo-rules&gt;</code>，每个文件带路径和内容。另一个 <code>&lt;dir-context&gt;</code> 区段列出需要在进入相应目录前读取的规则文件路径。</p>
+<p>前者是已经注入的正文，后者是待按需读取的指针。目录树也是单独控制的可选项，不应假定所有会话都有完整文件树。</p>
+<p>自动发现还受配置来源和优先级约束，不能理解成扫描并合并机器上所有 Agent 配置。官方文档说明：同一目录层级选择上下文文件时有 provider 优先级；外部工具的用户级配置通常需要相应启用设置。</p>
+<h3 id="技能通常先给目录，再按需读全文"><a href="#技能通常先给目录，再按需读全文" class="headerlink" title="技能通常先给目录，再按需读全文"></a>技能通常先给目录，再按需读全文</h3><p>默认模板列出技能名称和描述，并要求匹配任务时先读 <code>skill://&lt;name&gt;</code>。技能清单不是全部 <code>SKILL.md</code> 的全文拼接。</p>
+<p>清单还有工具能力门槛：需要存在声明支持读取 <code>skill://</code> 的有效工具；<code>hide: true</code> 的技能不会列入公开目录，但仍可通过支持的入口读取或调用。</p>
+<p>规则也有类似区分：<code>alwaysApplyRules</code> 注入正文，其他规则以名称、匹配范围和描述构成索引。修改模板时，若漏掉这些字段，模型就可能失去相应提示。</p>
+<h3 id="记忆和-MCP-说明在-SDK-层组合"><a href="#记忆和-MCP-说明在-SDK-层组合" class="headerlink" title="记忆和 MCP 说明在 SDK 层组合"></a>记忆和 MCP 说明在 SDK 层组合</h3><p><a target="_blank" rel="noopener" href="https://github.com/can1357/oh-my-pi/blob/1bdbf6d242d99ca62bdf2feeff4519ff992f647d/packages/coding-agent/src/sdk.ts"><code>sdk.ts</code></a> 会按启用状态组合记忆指导、自动学习说明、MCP 路由与服务端说明，随后与用户的追加文本合并。</p>
+<p>MCP 服务端说明前有明确标记，声明内容由服务端控制、可能未经验证。若前面已有自动生成的追加内容，用户追加文本会放到单独的 <code>## User Instructions</code> 标题下，避免看起来仍属于某个服务器的说明。</p>
+<p>这解决了段落归属的歧义。至于这些文字对模型最终行为有多大影响，还取决于指令冲突和执行过程。</p>
+<h2 id="六、自定义入口的覆盖边界"><a href="#六、自定义入口的覆盖边界" class="headerlink" title="六、自定义入口的覆盖边界"></a>六、自定义入口的覆盖边界</h2><p>这是配置时最容易出错的地方。下面的“保留”描述的是常规组装路线，仍受具体功能是否启用影响。</p>
+<table>
+<thead>
+<tr>
+<th>入口</th>
+<th>替换或追加的位置</th>
+<th>仍可能保留什么</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>APPEND_SYSTEM.md</code>、<code>--append-system-prompt</code></td>
+<td>项目尾部追加</td>
+<td>默认基础指令、技能、规则、项目内容、工具 schema</td>
+</tr>
+<tr>
+<td><code>SYSTEM.md</code>、<code>--system-prompt</code></td>
+<td>改用纯文本自定义基础模板</td>
+<td>技能、规则、脱敏说明、项目尾部、额外指导和工具 schema</td>
+</tr>
+<tr>
+<td><code>SYSTEM_TEMPLATE.md</code>、<code>--system-prompt-template</code></td>
+<td>接管基础块的 Handlebars 源码</td>
+<td>独立生成的项目尾部、额外指导和工具 schema</td>
+</tr>
+<tr>
+<td><code>systemPromptTemplates</code></td>
+<td>按模型选择基础模板</td>
+<td>同模板路线；更高优先级的自定义配置会覆盖它</td>
+</tr>
+<tr>
+<td>SDK 的 <code>systemPrompt</code></td>
+<td>替换生成的系统指令块数组</td>
+<td>工具定义、对话消息和请求钩子需要分别检查</td>
+</tr>
+</tbody></table>
+<h3 id="SYSTEM-md-不会变成唯一一条系统消息"><a href="#SYSTEM-md-不会变成唯一一条系统消息" class="headerlink" title="SYSTEM.md 不会变成唯一一条系统消息"></a><code>SYSTEM.md</code> 不会变成唯一一条系统消息</h3><p>纯文本自定义走的是 <a target="_blank" rel="noopener" href="https://github.com/can1357/oh-my-pi/blob/1bdbf6d242d99ca62bdf2feeff4519ff992f647d/packages/coding-agent/src/prompts/system/custom-system-prompt.md"><code>custom-system-prompt.md</code></a>。它显式保留技能、规则等生成区段，独立项目尾部仍会加入。</p>
+<p>被移除的是默认基础模板专有的角色与性格、通用工具策略、工作流、内部 URL 目录和 <code>xd://</code> 指导等。只写一句“你是代码审查员”，会同时放弃这些默认指导；不能假定它们仍被继承。</p>
+<h3 id="Handlebars-模板要自己引用动态数据"><a href="#Handlebars-模板要自己引用动态数据" class="headerlink" title="Handlebars 模板要自己引用动态数据"></a>Handlebars 模板要自己引用动态数据</h3><p><code>SYSTEM_TEMPLATE.md</code> 能访问 <code>skills</code>、<code>rules</code>、<code>alwaysApplyRules</code>、<code>toolInventory</code>、<code>internalUrls</code>、<code>xdevDocs</code> 等字段，但省略字段就不会自动补进基础块。项目上下文和追加内容则已经由独立尾部输出，通常不应再在基础模板重复插入。</p>
+<p>纯文本文件没有这个模板能力。在 <code>SYSTEM.md</code> 或 <code>APPEND_SYSTEM.md</code> 中写 Handlebars 占位符，会按字面传给模型。插入模板的数据也不会递归执行第二轮模板解析。</p>
+<p>一个稳妥做法是从安装版本对应的默认模板复制，再针对模型修改措辞，并保留需要的动态字段与子代理分支。不要把 <code>/dump</code> 的渲染结果复制成模板：那会把当时的工具目录、设置和设备信息固定下来。</p>
+<h3 id="配置优先级还区分项目与用户"><a href="#配置优先级还区分项目与用户" class="headerlink" title="配置优先级还区分项目与用户"></a>配置优先级还区分项目与用户</h3><p>显式 CLI 参数优先；两个基础覆盖参数互斥。没有显式覆盖时，发现顺序是：</p>
+<figure class="highlight text"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br></pre></td><td class="code"><pre><span class="line">项目 SYSTEM.md</span><br><span class="line">  &gt; 项目 SYSTEM_TEMPLATE.md</span><br><span class="line">  &gt; 用户 SYSTEM.md</span><br><span class="line">  &gt; 用户 SYSTEM_TEMPLATE.md</span><br><span class="line">  &gt; 按模型匹配的模板</span><br><span class="line">  &gt; 内置默认模板</span><br></pre></td></tr></table></figure>
+
+<p>同一作用域中，已有的纯文本 <code>SYSTEM.md</code> 会压过模板。追加入口单独决策，显式追加参数优先于发现的追加文件。profile 还会改变用户级配置位置，默认的 <code>~/.omp/agent</code> 不能代表所有启动方式。</p>
+<p>显式空字符串 <code>--system-prompt</code> 仍然表示“已指定”，会阻止自动发现自定义基础文件，却不会关闭 OMP 其余自动生成指令。</p>
+<h3 id="真正替换全部生成块的是-SDK-选项"><a href="#真正替换全部生成块的是-SDK-选项" class="headerlink" title="真正替换全部生成块的是 SDK 选项"></a>真正替换全部生成块的是 SDK 选项</h3><p><code>CreateAgentSessionOptions.systemPrompt</code> 可以是固定字符串、数组或回调。固定字符串或数组直接替换生成块，并跳过无用模板的发现与渲染；回调先收到正常生成的块数组，再返回替换结果，因此仍会经过模板发现和相关错误处理。</p>
+<p>即便使用固定替换，也不跳过参数互斥校验。这一入口控制的是系统指令数组；要构造一个完全受控的实验请求，还需要另外控制工具、历史和扩展。</p>
+<h2 id="七、基础组装完成后，请求还会变化"><a href="#七、基础组装完成后，请求还会变化" class="headerlink" title="七、基础组装完成后，请求还会变化"></a>七、基础组装完成后，请求还会变化</h2><p><a target="_blank" rel="noopener" href="https://github.com/can1357/oh-my-pi/blob/1bdbf6d242d99ca62bdf2feeff4519ff992f647d/packages/coding-agent/src/session/agent-session.ts"><code>agent-session.ts</code></a> 在开始用户回合时调用扩展的 <code>before_agent_start</code>。扩展可以返回本回合的系统提示词覆盖，也可以加入自定义消息。代码把覆盖看作完整替换，而非简单字符串补丁；覆盖只在本回合生效。</p>
+<p>SDK 随后还提供多处转换入口：</p>
+<figure class="highlight text"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br></pre></td><td class="code"><pre><span class="line">基础系统块与会话消息准备</span><br><span class="line">  → before_agent_start 可覆盖本回合系统块、加入消息</span><br><span class="line">  → context 钩子处理消息，随后包装 steering</span><br><span class="line">  → 转换为模型消息，处理图片支持与脱敏等</span><br><span class="line">  → provider 上下文转换</span><br><span class="line">  → provider payload 钩子 before_provider_request</span><br></pre></td></tr></table></figure>
+
+<p>这是阅读相关代码后整理的处理层次，未列出每个内部步骤。实际请求还受目标模型和已启用功能影响。</p>
+<h3 id="日期与-cwd-提醒刻意避开系统前缀"><a href="#日期与-cwd-提醒刻意避开系统前缀" class="headerlink" title="日期与 cwd 提醒刻意避开系统前缀"></a>日期与 cwd 提醒刻意避开系统前缀</h3><p>SDK 的 <code>DateCwdReminderInjector</code> 在请求前处理日期和当前工作目录，把提醒放到首个用户回合，减少高频变化对前缀缓存的影响。这里的 cwd 提醒与项目尾部的工作站、仓库信息属于不同处理位置。</p>
+<p>所以，模板里找不到日历日期，并不说明模型完全不知道当天日期；只检查系统块也无法覆盖所有自动注入内容。</p>
+<h3 id="脱敏和可选图片转换改变发送表示"><a href="#脱敏和可选图片转换改变发送表示" class="headerlink" title="脱敏和可选图片转换改变发送表示"></a>脱敏和可选图片转换改变发送表示</h3><p>启用相应功能时，SDK 会对出站内容脱敏；源码还包含把系统提示词或工具结果栅格化成图片的可选 Snapcompact 转换，以及图片预算、格式兼容和 URL 装饰处理。</p>
+<p>这些分支不是所有请求都会启用。它们说明：保存在会话里的内容、界面展示的内容和 provider 最终接到的表示，不一定逐字相同。</p>
+<h2 id="八、主会话、task-和顾问使用不同契约"><a href="#八、主会话、task-和顾问使用不同契约" class="headerlink" title="八、主会话、task 和顾问使用不同契约"></a>八、主会话、task 和顾问使用不同契约</h2><p>官方文档给出的差别很具体：</p>
+<table>
+<thead>
+<tr>
+<th>输入</th>
+<th>主会话</th>
+<th>task 子代理</th>
+<th>advisor &#x2F; watchdog</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>AGENTS.md</code></td>
+<td>自动发现</td>
+<td>按文件名过滤，不继承</td>
+<td>继承</td>
+</tr>
+<tr>
+<td><code>CLAUDE.md</code> &#x2F; <code>GEMINI.md</code></td>
+<td>按发现规则加载</td>
+<td>继承</td>
+<td>继承</td>
+</tr>
+<tr>
+<td>用户追加系统文本</td>
+<td>使用</td>
+<td>不继承该追加入口</td>
+<td>不继承该追加入口</td>
+</tr>
+<tr>
+<td>MCP 工具与服务端说明</td>
+<td>可使用</td>
+<td>通常继承；受限制会话例外</td>
+<td>不使用</td>
+</tr>
+<tr>
+<td>默认性格块</td>
+<td>按配置</td>
+<td><code>none</code></td>
+<td>无</td>
+</tr>
+<tr>
+<td><code>WATCHDOG.md</code></td>
+<td>不使用</td>
+<td>不使用</td>
+<td>使用</td>
+</tr>
+</tbody></table>
+<p>task 对 <code>AGENTS.md</code> 的过滤按文件 basename、大小写不敏感执行，包含用户级文件。但经由其他文件的 <code>@</code> 导入带入的文字，不受这项文件名过滤约束。</p>
+<p>默认模板还把验证职责分开：主代理负责最后检查，子代理默认完成改动后交接，除非任务明确要求它自行测试。这会影响并行工作中的测试次数。</p>
+<p>给主会话加一条规则，并不能据此推断所有内部模型调用都会继承。自动标题也有单独的 <code>TITLE_SYSTEM.md</code>，不受主会话 <code>SYSTEM.md</code> 与 <code>APPEND_SYSTEM.md</code> 控制。</p>
+<h2 id="九、怎样核对你实际发送了什么"><a href="#九、怎样核对你实际发送了什么" class="headerlink" title="九、怎样核对你实际发送了什么"></a>九、怎样核对你实际发送了什么</h2><p>建议按三个层次检查，越靠后越接近发送结果。</p>
+<ol>
+<li><strong>先看 <code>/context</code>。</strong> 用它定位占用来自系统指令、项目文件、技能还是历史。来源统计与模板如何渲染条目有关；统计分类不是模型 API 的角色划分。</li>
+<li><strong>再看 <code>/dump</code> 的渲染内容。</strong> 核对实际命中的模板、工具目录、项目规则与追加段落。它适合观察某个时点，不适合直接作为长期模板。</li>
+<li><strong>需要确认出站请求时，检查请求转储和最终 payload。</strong> 对照模型、工具 schema、消息角色，以及扩展和 provider 转换。<code>dumpLlmRequestToTmpDir()</code> 导出的是 <code>convertToLlm</code> 边界快照，包含系统块、工具 wire schema 和转换后的消息，不会发起网络请求。因此，即使看到这份 JSON，也要继续区分它与后续 provider 转换、payload 钩子处理后的发送结果。</li>
+</ol>
+<p>分析配置影响时，每次只改一个变量。例如保持项目、模型和工具集合相同，分别测试默认配置、增加 <code>APPEND_SYSTEM.md</code>、加入 <code>SYSTEM.md</code>。比较基础块和项目尾部，比直接比较最终回答更容易确定覆盖边界。</p>
+<p>若要比较任务效果，还要重复运行、固定验证标准，并记录调用次数和工具错误。一个回答写得更长或更积极，无法证明提示词更好。</p>
+<p>源码也做了一些防止上下文膨胀和格式污染的处理：上下文文件去重、始终应用规则去重、补齐文件里未关闭的代码围栏。准备阶段设置了共享的五秒截止时间，部分读取超时或失败时使用后备值并记录日志。因此，“配置文件存在”仍不足以证明它成功进入了本次请求。</p>
+<h2 id="十、按目标选择最小改动入口"><a href="#十、按目标选择最小改动入口" class="headerlink" title="十、按目标选择最小改动入口"></a>十、按目标选择最小改动入口</h2><p>只想补充团队约定，可以先用 <code>APPEND_SYSTEM.md</code>，保留默认工具和工作流指导。只想改交流风格，可以检查 <code>personality</code> 或用户级 <code>PERSONALITY.md</code>，避免连带删掉执行策略。</p>
+<p>要重写默认工作方式，可以用 <code>SYSTEM.md</code>，但应明确承担丢失默认工具指导的后果。要给不同模型调整措辞，同时保留动态能力，使用从对应版本默认模板派生的 <code>SYSTEM_TEMPLATE.md</code> 或按模型模板更合适。</p>
+<p>需要做严格控制变量的 harness 实验时，SDK 的完整系统块替换才提供足够低层的入口。然后分别固定工具集合、消息转换和扩展钩子，并保存实际出站请求。这样才知道行为差异来自哪一处封装。</p>
+<h2 id="源码与延伸阅读"><a href="#源码与延伸阅读" class="headerlink" title="源码与延伸阅读"></a>源码与延伸阅读</h2><p>相关实现：</p>
+<ul>
+<li><a target="_blank" rel="noopener" href="https://github.com/can1357/oh-my-pi/blob/1bdbf6d242d99ca62bdf2feeff4519ff992f647d/docs/system-prompt-customization.md">系统提示词自定义文档</a>：块顺序、覆盖优先级、会话继承和模板契约。</li>
+<li><a target="_blank" rel="noopener" href="https://github.com/can1357/oh-my-pi/blob/1bdbf6d242d99ca62bdf2feeff4519ff992f647d/packages/coding-agent/src/system-prompt.ts">system-prompt.ts</a>：动态数据、工具目录、去重和渲染。</li>
+<li><a target="_blank" rel="noopener" href="https://github.com/can1357/oh-my-pi/blob/1bdbf6d242d99ca62bdf2feeff4519ff992f647d/packages/coding-agent/src/prompts/system/system-prompt.md">默认系统模板</a>、<a target="_blank" rel="noopener" href="https://github.com/can1357/oh-my-pi/blob/1bdbf6d242d99ca62bdf2feeff4519ff992f647d/packages/coding-agent/src/prompts/system/custom-system-prompt.md">纯文本自定义模板</a>、<a target="_blank" rel="noopener" href="https://github.com/can1357/oh-my-pi/blob/1bdbf6d242d99ca62bdf2feeff4519ff992f647d/packages/coding-agent/src/prompts/system/project-prompt.md">项目尾部模板</a>：直接核对模型会看到的指令。</li>
+<li><a target="_blank" rel="noopener" href="https://github.com/can1357/oh-my-pi/blob/1bdbf6d242d99ca62bdf2feeff4519ff992f647d/packages/coding-agent/src/sdk.ts">sdk.ts</a>：追加内容、MCP、完整替换和请求前转换。</li>
+<li><a target="_blank" rel="noopener" href="https://github.com/can1357/oh-my-pi/blob/1bdbf6d242d99ca62bdf2feeff4519ff992f647d/packages/coding-agent/src/session/agent-session.ts">agent-session.ts</a>：回合级扩展覆盖和请求诊断。</li>
+</ul>
+
+      
+    </div>
+
+    
+    
+    
+
+    <footer class="post-footer">
+        <div class="post-eof"></div>
+      
+    </footer>
+  </article>
+</div>
+
+
+
+
+    
+
+
+<div class="post-block">
+  
+  
+
+  <article itemscope itemtype="http://schema.org/Article" class="post-content" lang="">
+    <link itemprop="mainEntityOfPage" href="https://xinran282.github.io/2026/11/10/%E4%B8%87%E7%9B%B8%20Wan2.7%20%E8%A7%86%E9%A2%91%E5%88%9B%E4%BD%9C%E6%8C%87%E5%8D%97%EF%BC%9A%E6%8F%90%E7%A4%BA%E8%AF%8D%E3%80%81%E5%8F%82%E8%80%83%E7%B4%A0%E6%9D%90%E4%B8%8E%E5%8F%AF%E6%8E%A7%E7%BC%96%E8%BE%91/">
+
+    <span hidden itemprop="author" itemscope itemtype="http://schema.org/Person">
+      <meta itemprop="image" content="/images/avatar.jpg">
+      <meta itemprop="name" content="欣然">
+    </span>
+
+    <span hidden itemprop="publisher" itemscope itemtype="http://schema.org/Organization">
+      <meta itemprop="name" content="欣然的备忘录">
+      <meta itemprop="description" content="">
+    </span>
+
+    <span hidden itemprop="post" itemscope itemtype="http://schema.org/CreativeWork">
+      <meta itemprop="name" content=" | 欣然的备忘录">
+      <meta itemprop="description" content="">
+    </span>
+      <header class="post-header">
+        <h2 class="post-title" itemprop="name headline">
+          <a href="/2026/11/10/%E4%B8%87%E7%9B%B8%20Wan2.7%20%E8%A7%86%E9%A2%91%E5%88%9B%E4%BD%9C%E6%8C%87%E5%8D%97%EF%BC%9A%E6%8F%90%E7%A4%BA%E8%AF%8D%E3%80%81%E5%8F%82%E8%80%83%E7%B4%A0%E6%9D%90%E4%B8%8E%E5%8F%AF%E6%8E%A7%E7%BC%96%E8%BE%91/" class="post-title-link" itemprop="url">万相 Wan2.7 视频创作指南：提示词、参考素材与可控编辑</a>
+        </h2>
+
+        <div class="post-meta-container">
+          <div class="post-meta">
+    <span class="post-meta-item">
+      <span class="post-meta-item-icon">
+        <i class="far fa-calendar"></i>
+      </span>
+      <span class="post-meta-item-text">发表于</span>
+      
+
+      <time title="创建时间：2026-11-10 10:43:26 / 修改时间：10:47:09" itemprop="dateCreated datePublished" datetime="2026-11-10T10:43:26+08:00">2026-11-10</time>
+    </span>
+    <span class="post-meta-item">
+      <span class="post-meta-item-icon">
+        <i class="far fa-folder"></i>
+      </span>
+      <span class="post-meta-item-text">分类于</span>
         <span itemprop="about" itemscope itemtype="http://schema.org/Thing">
-          <a href="/categories/AI-%E5%BC%80%E5%8F%91%E5%B7%A5%E5%85%B7/%E5%BC%80%E6%BA%90%E9%A1%B9%E7%9B%AE/" itemprop="url" rel="index"><span itemprop="name">开源项目</span></a>
+          <a href="/categories/%E4%BA%BA%E5%B7%A5%E6%99%BA%E8%83%BD/" itemprop="url" rel="index"><span itemprop="name">人工智能</span></a>
         </span>
     </span>
 
@@ -1608,46 +1660,101 @@
     
     
     <div class="post-body" itemprop="articleBody">
-          <p><a target="_blank" rel="noopener" href="https://github.com/can1357/oh-my-pi">Oh My Pi（OMP）</a> 可以先用一句话概括：它是在 Pi 的基础上继续扩展的开源编码 Agent，仍把终端交互放在中心，却试图把编辑器里的语言服务、调试器和协作入口一起带到 Agent 工作流里。</p>
-<p>它不是一个新的大模型，也不靠替换模型取胜。OMP 解决的是另一层问题：模型怎样读项目、改文件、运行命令、理解代码符号，并在需要时把任务交给别的 Agent 或编辑器。项目 README 把这一层称为 coding-first surface；更直白一点，就是给代码 Agent 准备一套比“聊天 + shell”更完整的运行环境。</p>
-<h2 id="它和-Pi-是什么关系"><a href="#它和-Pi-是什么关系" class="headerlink" title="它和 Pi 是什么关系"></a>它和 Pi 是什么关系</h2><p>OMP 是 <a target="_blank" rel="noopener" href="https://github.com/badlogic/pi-mono">Pi</a> 的 fork。Pi 本身强调可编程、可扩展的终端 Agent；OMP 保留了这些基础，同时加入了一批面向编码任务的内建能力，例如会话管理、子 Agent、斜杠命令、插件、模型路由和编辑器协议。</p>
-<p>这层关系很重要。它意味着 OMP 并非从零定义一套 Agent 交互，而是在已有的终端 Agent 体验上做工程化加法。对于已经习惯 Pi 的人，迁移成本会低一些；对于从 Claude Code、Codex 或 Cursor 过来的人，则更容易把它理解成一个偏“可组合”的终端编码环境。</p>
-<p>README 当前列出的技术构成也说明了这个取向：交互与 SDK 主要使用 TypeScript，性能敏感的底层能力则由 Rust 实现。项目声明其 Rust 核心约 8 万行，并提供多提供商模型接入、内建工具，以及 LSP 和 DAP 相关操作。这里的数量来自项目 README，适合作为能力范围的参考，不等同于第三方性能测评。</p>
-<h2 id="OMP-想补上的，正是终端-Agent-容易缺的那一段"><a href="#OMP-想补上的，正是终端-Agent-容易缺的那一段" class="headerlink" title="OMP 想补上的，正是终端 Agent 容易缺的那一段"></a>OMP 想补上的，正是终端 Agent 容易缺的那一段</h2><p>纯终端 Agent 通常已经能读写文件、跑命令和调用模型，但它未必能稳定拿到编辑器掌握的语义信息。OMP 的设计重点，是把这些信息和操作放进同一个 Agent 回路。</p>
-<h3 id="让-Agent-使用语言服务和调试器"><a href="#让-Agent-使用语言服务和调试器" class="headerlink" title="让 Agent 使用语言服务和调试器"></a>让 Agent 使用语言服务和调试器</h3><p>项目把 LSP 接到写入流程中。LSP 即 Language Server Protocol，编辑器依靠它提供跳转定义、查找引用、诊断和重命名等能力。对编码 Agent 来说，这意味着它可以少依赖字符串搜索，多利用符号和诊断来判断一次修改是否影响了别处。</p>
-<p>OMP 也声明支持驱动真实调试器，并提供 DAP 相关操作。DAP 是 Debug Adapter Protocol。调试器接入不保证 Agent 自动找到所有运行时问题，但它给了 Agent 一条更接近开发者日常排障方式的路径：设置断点、观察变量、沿调用过程定位问题，而不只是在日志里猜。</p>
-<h3 id="子-Agent、审查和会话不再只是外围脚本"><a href="#子-Agent、审查和会话不再只是外围脚本" class="headerlink" title="子 Agent、审查和会话不再只是外围脚本"></a>子 Agent、审查和会话不再只是外围脚本</h3><p>README 将子 Agent、第二模型审视每轮输出、代码审查、会话分支与恢复列为内建工作流的一部分。实际价值不在于“多 Agent”这个标签，而在于任务隔离：主 Agent 可以继续实现功能，同时让另一条会话检查风险、阅读文档或复现问题。</p>
-<p>这类工作流适合问题边界清楚的任务，例如让一个子 Agent 审查补丁、让另一个调查测试失败。它仍然需要人来决定结论是否可信，尤其是在涉及权限、生产环境和合并发布时。</p>
-<h3 id="既能在终端跑，也能被别的宿主驱动"><a href="#既能在终端跑，也能被别的宿主驱动" class="headerlink" title="既能在终端跑，也能被别的宿主驱动"></a>既能在终端跑，也能被别的宿主驱动</h3><p>OMP 给出四种入口：交互式终端、一次性命令、Node&#x2F;TypeScript SDK，以及基于标准输入输出的 RPC。后一种方式让非 Node 的宿主也可以通过 NDJSON 驱动 Agent。</p>
-<p>另一个值得关注的是 <code>omp acp</code>。它实现 <a target="_blank" rel="noopener" href="https://github.com/zed-industries/agent-client-protocol">Agent Client Protocol（ACP）</a>，让编辑器可以作为客户端与 Agent 通信。编辑器若声明了对应能力，文件读写与终端操作能通过协议路由，写入操作还可由 <code>session/request_permission</code> 控制。对 IDE 作者或团队内部工具而言，这比模拟终端界面更适合作为集成点。</p>
-<h2 id="对已有配置的态度：尽量继承，而非强迫迁移"><a href="#对已有配置的态度：尽量继承，而非强迫迁移" class="headerlink" title="对已有配置的态度：尽量继承，而非强迫迁移"></a>对已有配置的态度：尽量继承，而非强迫迁移</h2><p>第一次启动时，OMP 会尝试发现本机已存在的规则、技能和 MCP 服务器配置，范围包括 <code>.claude</code>、<code>.cursor</code>、<code>.windsurf</code>、<code>.gemini</code>、<code>.codex</code>、<code>.cline</code>、<code>.github/copilot</code> 与 <code>.vscode</code>。项目的目标是减少“换一个 Agent 就重建一遍工作环境”的摩擦。</p>
-<p>这项能力很方便，但也建议先检查继承到了什么。不同工具对规则优先级、命令权限和 MCP 配置的含义并不完全一致。把现成配置导入新工具之前，尤其要确认其中没有过宽的 shell 权限或不再需要的服务凭据。</p>
-<p>扩展方式也相当直接：插件是 TypeScript 模块，可使用与内建功能相同的工具 API、斜杠命令注册表和终端 UI 原语。插件既可以只放在本地，也能打包发布到 marketplace 或 npm。这个设计适合有固定开发流程的团队，把约定做成可检查的工具，而不是反复贴进提示词。</p>
-<h2 id="安装与最小上手"><a href="#安装与最小上手" class="headerlink" title="安装与最小上手"></a>安装与最小上手</h2><p>OMP 支持 macOS、Linux 和 Windows。README 提供了多种安装方式；如果机器上已经使用 Bun，推荐的全局安装命令是：</p>
-<figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">bun install -g @oh-my-pi/pi-coding-agent</span><br></pre></td></tr></table></figure>
+          <p>根据万相视频使用指南，梳理视频生成、画面编辑、主体参考、首尾帧与续写的选择方法，保留影响操作的时长和音色规则。</p>
+          <!--noindex-->
+            <div class="post-button">
+              <a class="btn" href="/2026/11/10/%E4%B8%87%E7%9B%B8%20Wan2.7%20%E8%A7%86%E9%A2%91%E5%88%9B%E4%BD%9C%E6%8C%87%E5%8D%97%EF%BC%9A%E6%8F%90%E7%A4%BA%E8%AF%8D%E3%80%81%E5%8F%82%E8%80%83%E7%B4%A0%E6%9D%90%E4%B8%8E%E5%8F%AF%E6%8E%A7%E7%BC%96%E8%BE%91/">
+                阅读全文 &raquo;
+              </a>
+            </div>
+          <!--/noindex-->
+        
+      
+    </div>
 
-<p>Windows PowerShell 也可使用项目安装脚本：</p>
-<figure class="highlight powershell"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line"><span class="built_in">irm</span> https://omp.sh/install.ps1 | <span class="built_in">iex</span></span><br></pre></td></tr></table></figure>
+    
+    
+    
 
-<p>macOS 和 Linux 用户可使用：</p>
-<figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">curl -fsSL https://omp.sh/install | sh</span><br></pre></td></tr></table></figure>
+    <footer class="post-footer">
+        <div class="post-eof"></div>
+      
+    </footer>
+  </article>
+</div>
 
-<p>此外还有 Homebrew、Nix 和 <code>mise</code> 等安装入口。安装前应以 README 的最新要求为准；其中 Bun 路径要求 Bun 版本不低于 1.3.14。终端补全可以由 <code>omp completions</code> 为 bash、zsh 和 fish 生成。</p>
-<p>如果准备从源码参与开发，仓库给出的起步流程是：</p>
-<figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br></pre></td><td class="code"><pre><span class="line">bun setup</span><br><span class="line">bun dev</span><br></pre></td></tr></table></figure>
 
-<p><code>bun setup</code> 会安装工作区依赖并构建本地 Rust&#x2F;N-API 扩展。修改 Rust crate 或 <code>packages/natives</code> 后，README 建议重新运行 <code>bun run build:native</code>。</p>
-<h2 id="哪些人值得试，哪些人可以先等等"><a href="#哪些人值得试，哪些人可以先等等" class="headerlink" title="哪些人值得试，哪些人可以先等等"></a>哪些人值得试，哪些人可以先等等</h2><p>如果你主要在终端中完成开发，又希望 Agent 能用 LSP、调试器、结构化编辑和可拆分的子任务，OMP 值得放进候选工具清单。它也适合需要把 Agent 嵌入自有编辑器、脚本或服务的开发者：SDK、RPC 和 ACP 覆盖了不同宿主的接入方式。</p>
-<p>但如果你的需求只是偶尔让模型生成一段代码，OMP 的配置面和功能深度可能反而显得重。它提供的模型选择、插件、会话和工具策略需要花时间建立习惯。对个人项目而言，先用一个简单的终端 Agent 跑通“读代码—修改—测试”的闭环，再判断是否需要更复杂的 harness，通常更稳妥。</p>
-<p>还有一点需要保留：README 中关于工具效果和基准的陈述主要来自项目自身。它们可以帮助理解作者优化的方向，例如减少失败编辑的重试和改善模型的工具调用格式，却不能替代在你的仓库、模型和权限配置上的实际验证。</p>
-<h2 id="结语"><a href="#结语" class="headerlink" title="结语"></a>结语</h2><p>Oh My Pi 最有意思的地方，不是又做了一个聊天入口，而是认真对待了代码 Agent 的运行环境：模型需要语义信息，需要调试路径，需要可控的权限和可复用的配置，也需要与编辑器、脚本和团队流程相连。</p>
-<p>它选择的答案是保留终端的直接感，再把 IDE 与工程工具接进来。是否适合你，最终取决于你愿意把多少日常开发流程交给 Agent，以及你是否愿意为更强的可组合性承担相应的配置与验证成本。</p>
-<h2 id="参考"><a href="#参考" class="headerlink" title="参考"></a>参考</h2><ul>
-<li><a target="_blank" rel="noopener" href="https://github.com/can1357/oh-my-pi">can1357&#x2F;oh-my-pi</a></li>
-<li><a target="_blank" rel="noopener" href="https://omp.sh/">OMP 文档站</a></li>
-<li><a target="_blank" rel="noopener" href="https://github.com/zed-industries/agent-client-protocol">Agent Client Protocol</a></li>
-</ul>
 
+
+    
+
+
+<div class="post-block">
+  
+  
+
+  <article itemscope itemtype="http://schema.org/Article" class="post-content" lang="">
+    <link itemprop="mainEntityOfPage" href="https://xinran282.github.io/2026/11/09/ComfyUI%EF%BC%9A%E7%94%A8%E8%8A%82%E7%82%B9%E5%B7%A5%E4%BD%9C%E6%B5%81%E7%BB%84%E7%BB%87%20AI%20%E5%9B%BE%E5%83%8F%E4%B8%8E%E8%A7%86%E9%A2%91%E7%94%9F%E6%88%90/">
+
+    <span hidden itemprop="author" itemscope itemtype="http://schema.org/Person">
+      <meta itemprop="image" content="/images/avatar.jpg">
+      <meta itemprop="name" content="欣然">
+    </span>
+
+    <span hidden itemprop="publisher" itemscope itemtype="http://schema.org/Organization">
+      <meta itemprop="name" content="欣然的备忘录">
+      <meta itemprop="description" content="">
+    </span>
+
+    <span hidden itemprop="post" itemscope itemtype="http://schema.org/CreativeWork">
+      <meta itemprop="name" content=" | 欣然的备忘录">
+      <meta itemprop="description" content="">
+    </span>
+      <header class="post-header">
+        <h2 class="post-title" itemprop="name headline">
+          <a href="/2026/11/09/ComfyUI%EF%BC%9A%E7%94%A8%E8%8A%82%E7%82%B9%E5%B7%A5%E4%BD%9C%E6%B5%81%E7%BB%84%E7%BB%87%20AI%20%E5%9B%BE%E5%83%8F%E4%B8%8E%E8%A7%86%E9%A2%91%E7%94%9F%E6%88%90/" class="post-title-link" itemprop="url">ComfyUI：用节点工作流组织 AI 图像与视频生成</a>
+        </h2>
+
+        <div class="post-meta-container">
+          <div class="post-meta">
+    <span class="post-meta-item">
+      <span class="post-meta-item-icon">
+        <i class="far fa-calendar"></i>
+      </span>
+      <span class="post-meta-item-text">发表于</span>
+      
+
+      <time title="创建时间：2026-11-09 20:55:42 / 修改时间：20:57:38" itemprop="dateCreated datePublished" datetime="2026-11-09T20:55:42+08:00">2026-11-09</time>
+    </span>
+    <span class="post-meta-item">
+      <span class="post-meta-item-icon">
+        <i class="far fa-folder"></i>
+      </span>
+      <span class="post-meta-item-text">分类于</span>
+        <span itemprop="about" itemscope itemtype="http://schema.org/Thing">
+          <a href="/categories/%E4%BA%BA%E5%B7%A5%E6%99%BA%E8%83%BD/" itemprop="url" rel="index"><span itemprop="name">人工智能</span></a>
+        </span>
+    </span>
+
+  
+</div>
+
+        </div>
+      </header>
+
+    
+    
+    
+    <div class="post-body" itemprop="articleBody">
+          <p>从基础文生图流程理解 ComfyUI 的节点、模型与执行方式，了解工作流复用、安装选择和 API 集成的实际边界。</p>
+          <!--noindex-->
+            <div class="post-button">
+              <a class="btn" href="/2026/11/09/ComfyUI%EF%BC%9A%E7%94%A8%E8%8A%82%E7%82%B9%E5%B7%A5%E4%BD%9C%E6%B5%81%E7%BB%84%E7%BB%87%20AI%20%E5%9B%BE%E5%83%8F%E4%B8%8E%E8%A7%86%E9%A2%91%E7%94%9F%E6%88%90/">
+                阅读全文 &raquo;
+              </a>
+            </div>
+          <!--/noindex-->
+        
       
     </div>
 
@@ -1666,7 +1773,7 @@
 
 
   <nav class="pagination">
-    <span class="page-number current">1</span><a class="page-number" href="/page/2/">2</a><span class="space">&hellip;</span><a class="page-number" href="/page/4/">4</a><a class="extend next" rel="next" title="下一页" aria-label="下一页" href="/page/2/"><i class="fa fa-angle-right"></i></a>
+    <span class="page-number current">1</span><a class="page-number" href="/page/2/">2</a><span class="space">&hellip;</span><a class="page-number" href="/page/6/">6</a><a class="extend next" rel="next" title="下一页" aria-label="下一页" href="/page/2/"><i class="fa fa-angle-right"></i></a>
   </nav>
 
 </div>

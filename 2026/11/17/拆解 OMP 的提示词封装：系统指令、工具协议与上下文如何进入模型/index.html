@@ -1,0 +1,536 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+<meta name="viewport" content="width=device-width">
+<meta name="theme-color" content="#222" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#222" media="(prefers-color-scheme: dark)"><meta name="generator" content="Hexo 8.1.2">
+
+  <link rel="apple-touch-icon" sizes="180x180" href="/images/apple-touch-icon-next.png">
+  <link rel="icon" type="image/png" sizes="32x32" href="/images/favicon-32x32-next.png">
+  <link rel="icon" type="image/png" sizes="16x16" href="/images/favicon-16x16-next.png">
+  <link rel="mask-icon" href="/images/logo.svg" color="#222">
+
+<link rel="stylesheet" href="/css/main.css">
+
+
+
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.0/css/all.min.css" integrity="sha256-VHqXKFhhMxcpubYf9xiWdCiojEbY9NexQ4jh8AxbvcM=" crossorigin="anonymous">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/3.1.1/animate.min.css" integrity="sha256-PR7ttpcvz8qrF57fur/yAx1qXMFJeJFiA6pSzWi0OIE=" crossorigin="anonymous">
+
+<script class="next-config" data-name="main" type="application/json">{"hostname":"xinran282.github.io","root":"/","images":"/images","scheme":"Muse","darkmode":true,"version":"8.29.0","exturl":false,"sidebar":{"position":"left","width_expanded":320,"width_dual_column":240,"display":"post","padding":18,"offset":12},"hljswrap":true,"codeblock":{"theme":{"light":"default","dark":"tomorrow-night-blue"},"prism":{"light":"prism","dark":"prism-dark"},"copy_button":{"enable":true,"style":null,"show_result":true},"fold":{"enable":false,"height":500},"language":false},"bookmark":{"enable":false,"color":"#222","save":"auto"},"mediumzoom":false,"pangu":false,"comments":{"style":"tabs","active":null,"storage":true,"lazyload":false,"nav":null},"stickytabs":false,"motion":{"enable":true,"async":false,"duration":200,"transition":{"menu_item":"fadeInDown","post_block":"fadeIn","post_header":"fadeInDown","post_body":"fadeInDown","coll_header":"fadeInLeft","sidebar":"fadeInUp"}},"i18n":{"placeholder":"搜索...","empty":"没有找到任何搜索结果：${query}","hits_time":"找到 ${hits} 个搜索结果（用时 ${time} 毫秒）","hits":"找到 ${hits} 个搜索结果"}}</script><script src="/js/config.js" defer></script>
+
+    <meta name="description" content="OMP 会给模型提供工具使用要求、项目规则和技能说明，也会根据配置加入子任务委派策略。这些内容由多处配置和代码共同组装；理解它们各自从哪里加载，才能知道修改一份提示词文件会影响什么。 OMP 会把默认行为、当前工具、项目规则和会话状态组装成模型上下文。SYSTEM.md 只接管其中一部分。 要判断一次请求到底带了什么，需要同时看系统指令块、消息历史、工具定义和请求前的转换。 这里需要区分两个概念：">
+<meta property="og:type" content="article">
+<meta property="og:title" content="拆解 OMP 的提示词封装：系统指令、工具协议与上下文如何进入模型">
+<meta property="og:url" content="https://xinran282.github.io/2026/11/17/%E6%8B%86%E8%A7%A3%20OMP%20%E7%9A%84%E6%8F%90%E7%A4%BA%E8%AF%8D%E5%B0%81%E8%A3%85%EF%BC%9A%E7%B3%BB%E7%BB%9F%E6%8C%87%E4%BB%A4%E3%80%81%E5%B7%A5%E5%85%B7%E5%8D%8F%E8%AE%AE%E4%B8%8E%E4%B8%8A%E4%B8%8B%E6%96%87%E5%A6%82%E4%BD%95%E8%BF%9B%E5%85%A5%E6%A8%A1%E5%9E%8B/index.html">
+<meta property="og:site_name" content="欣然的备忘录">
+<meta property="og:description" content="OMP 会给模型提供工具使用要求、项目规则和技能说明，也会根据配置加入子任务委派策略。这些内容由多处配置和代码共同组装；理解它们各自从哪里加载，才能知道修改一份提示词文件会影响什么。 OMP 会把默认行为、当前工具、项目规则和会话状态组装成模型上下文。SYSTEM.md 只接管其中一部分。 要判断一次请求到底带了什么，需要同时看系统指令块、消息历史、工具定义和请求前的转换。 这里需要区分两个概念：">
+<meta property="og:locale" content="zh_CN">
+<meta property="article:published_time" content="2026-11-17T11:58:21.000Z">
+<meta property="article:modified_time" content="2026-11-17T12:22:04.692Z">
+<meta property="article:author" content="欣然">
+<meta property="article:tag" content="Agent Harness">
+<meta property="article:tag" content="Oh My Pi">
+<meta property="article:tag" content="上下文管理">
+<meta property="article:tag" content="提示词工程">
+<meta property="article:tag" content="源码分析">
+<meta name="twitter:card" content="summary">
+
+
+<link rel="canonical" href="https://xinran282.github.io/2026/11/17/%E6%8B%86%E8%A7%A3%20OMP%20%E7%9A%84%E6%8F%90%E7%A4%BA%E8%AF%8D%E5%B0%81%E8%A3%85%EF%BC%9A%E7%B3%BB%E7%BB%9F%E6%8C%87%E4%BB%A4%E3%80%81%E5%B7%A5%E5%85%B7%E5%8D%8F%E8%AE%AE%E4%B8%8E%E4%B8%8A%E4%B8%8B%E6%96%87%E5%A6%82%E4%BD%95%E8%BF%9B%E5%85%A5%E6%A8%A1%E5%9E%8B/">
+
+
+<script class="next-config" data-name="page" type="application/json">{"sidebar":"","isHome":false,"isPost":true,"lang":"zh-CN","comments":true,"permalink":"https://xinran282.github.io/2026/11/17/%E6%8B%86%E8%A7%A3%20OMP%20%E7%9A%84%E6%8F%90%E7%A4%BA%E8%AF%8D%E5%B0%81%E8%A3%85%EF%BC%9A%E7%B3%BB%E7%BB%9F%E6%8C%87%E4%BB%A4%E3%80%81%E5%B7%A5%E5%85%B7%E5%8D%8F%E8%AE%AE%E4%B8%8E%E4%B8%8A%E4%B8%8B%E6%96%87%E5%A6%82%E4%BD%95%E8%BF%9B%E5%85%A5%E6%A8%A1%E5%9E%8B/","path":"2026/11/17/拆解 OMP 的提示词封装：系统指令、工具协议与上下文如何进入模型/","title":"拆解 OMP 的提示词封装：系统指令、工具协议与上下文如何进入模型"}</script>
+
+<script class="next-config" data-name="calendar" type="application/json">""</script>
+<title>拆解 OMP 的提示词封装：系统指令、工具协议与上下文如何进入模型 | 欣然的备忘录</title>
+  
+
+
+
+
+
+
+
+
+  
+<script src="/js/utils.js" defer></script><script src="/js/motion.js" defer></script><script src="/js/sidebar.js" defer></script><script src="/js/next-boot.js" defer></script>
+
+  
+
+
+
+
+
+
+  
+
+
+
+
+
+  <noscript>
+    <link rel="stylesheet" href="/css/noscript.css">
+  </noscript>
+</head>
+
+<body itemscope itemtype="http://schema.org/WebPage" class="use-motion">
+  <div class="headband"></div>
+
+  <main class="main">
+    <div class="column">
+      <header class="header" itemscope itemtype="http://schema.org/WPHeader"><div class="site-brand-container">
+  <div class="site-nav-toggle">
+    <div class="toggle" aria-label="切换导航栏" role="button">
+        <span class="toggle-line"></span>
+        <span class="toggle-line"></span>
+        <span class="toggle-line"></span>
+    </div>
+  </div>
+
+  <div class="site-meta">
+
+    <a href="/" class="brand" rel="start">
+      <i class="logo-line"></i>
+      <p class="site-title">欣然的备忘录</p>
+      <i class="logo-line"></i>
+    </a>
+  </div>
+
+  <div class="site-nav-right">
+    <div class="toggle popup-trigger" aria-label="搜索" role="button">
+    </div>
+  </div>
+</div>
+
+
+
+<nav class="site-nav">
+  <ul class="main-menu menu"><li class="menu-item menu-item-home"><a href="/" rel="section"><i class="fa fa-home fa-fw"></i>首页</a></li><li class="menu-item menu-item-tags"><a href="/tags/" rel="section"><i class="fa fa-tags fa-fw"></i>标签</a></li><li class="menu-item menu-item-categories"><a href="/categories/" rel="section"><i class="fa fa-th fa-fw"></i>分类</a></li><li class="menu-item menu-item-archives"><a href="/archives/" rel="section"><i class="fa fa-archive fa-fw"></i>归档</a></li>
+  </ul>
+</nav>
+
+
+
+
+</header>
+        
+  
+  <aside class="sidebar">
+
+    <div class="sidebar-inner sidebar-nav-active sidebar-toc-active">
+      <ul class="sidebar-nav">
+        <li class="sidebar-nav-toc">
+          文章目录
+        </li>
+        <li class="sidebar-nav-overview">
+          站点概览
+        </li>
+      </ul>
+
+      <div class="sidebar-panel-container">
+        <!--noindex-->
+        <div class="post-toc-wrap sidebar-panel">
+            <div class="post-toc animated"><ol class="nav"><li class="nav-item nav-level-2"><a class="nav-link" href="#%E4%B8%80%E3%80%81%E5%85%88%E5%88%86%E6%B8%85%E5%9B%9B%E7%B1%BB%E4%BC%9A%E8%BF%9B%E5%85%A5%E8%AF%B7%E6%B1%82%E7%9A%84%E5%86%85%E5%AE%B9"><span class="nav-number">1.</span> <span class="nav-text">一、先分清四类会进入请求的内容</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E4%BA%8C%E3%80%81%E9%BB%98%E8%AE%A4%E7%B3%BB%E7%BB%9F%E6%8F%90%E7%A4%BA%E8%AF%8D%E6%8C%89%E5%9D%97%E6%9E%84%E9%80%A0"><span class="nav-number">2.</span> <span class="nav-text">二、默认系统提示词按块构造</span></a><ol class="nav-child"><li class="nav-item nav-level-3"><a class="nav-link" href="#%E4%B8%BA%E4%BB%80%E4%B9%88%E9%A1%B9%E7%9B%AE%E5%86%85%E5%AE%B9%E8%A6%81%E6%94%BE%E5%9C%A8%E5%90%8E%E9%9D%A2"><span class="nav-number">2.1.</span> <span class="nav-text">为什么项目内容要放在后面</span></a></li></ol></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E4%B8%89%E3%80%81%E9%BB%98%E8%AE%A4%E6%A8%A1%E6%9D%BF%E5%88%B0%E5%BA%95%E7%BB%99%E6%A8%A1%E5%9E%8B%E8%A7%84%E5%AE%9A%E4%BA%86%E4%BB%80%E4%B9%88"><span class="nav-number">3.</span> <span class="nav-text">三、默认模板到底给模型规定了什么</span></a><ol class="nav-child"><li class="nav-item nav-level-3"><a class="nav-link" href="#1-%E5%AE%83%E4%BC%9A%E6%8E%A8%E5%8A%A8%E6%A8%A1%E5%9E%8B%E5%B0%BD%E5%BF%AB%E8%A1%8C%E5%8A%A8%EF%BC%8C%E5%B9%B6%E9%99%90%E5%88%B6%E9%87%8D%E5%A4%8D%E6%A3%80%E6%9F%A5"><span class="nav-number">3.1.</span> <span class="nav-text">1. 它会推动模型尽快行动，并限制重复检查</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#2-%E5%B7%A5%E5%85%B7%E5%AD%98%E5%9C%A8%E4%B8%8E%E5%90%A6%E4%BC%9A%E6%94%B9%E5%8F%98%E8%A7%84%E5%88%99"><span class="nav-number">3.2.</span> <span class="nav-text">2. 工具存在与否会改变规则</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#3-%E5%AD%90%E4%BB%A3%E7%90%86%E7%AD%96%E7%95%A5%E7%94%B1%E8%AE%BE%E7%BD%AE%E9%80%89%E6%8B%A9"><span class="nav-number">3.3.</span> <span class="nav-text">3. 子代理策略由设置选择</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#4-XML-%E5%8C%85%E8%A3%85%E8%A2%AB%E8%B5%8B%E4%BA%88%E6%9D%A5%E6%BA%90%E5%90%AB%E4%B9%89"><span class="nav-number">3.4.</span> <span class="nav-text">4. XML 包装被赋予来源含义</span></a></li></ol></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E5%9B%9B%E3%80%81%E5%B7%A5%E5%85%B7%E8%AF%B4%E6%98%8E%E6%9C%89%E4%B8%A4%E7%A7%8D%E6%89%BF%E8%BD%BD%E6%96%B9%E5%BC%8F"><span class="nav-number">4.</span> <span class="nav-text">四、工具说明有两种承载方式</span></a><ol class="nav-child"><li class="nav-item nav-level-3"><a class="nav-link" href="#xd-%E8%BF%98%E4%BC%9A%E6%94%B9%E5%8F%98%E5%B7%A5%E5%85%B7%E5%85%A5%E5%8F%A3"><span class="nav-number">4.1.</span> <span class="nav-text">xd:&#x2F;&#x2F; 还会改变工具入口</span></a></li></ol></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E4%BA%94%E3%80%81%E9%A1%B9%E7%9B%AE%E8%A7%84%E5%88%99%E3%80%81%E6%8A%80%E8%83%BD%E4%B8%8E%E8%AE%B0%E5%BF%86%E5%88%86%E5%88%AB%E6%80%8E%E6%A0%B7%E8%BF%9B%E5%85%A5"><span class="nav-number">5.</span> <span class="nav-text">五、项目规则、技能与记忆分别怎样进入</span></a><ol class="nav-child"><li class="nav-item nav-level-3"><a class="nav-link" href="#%E9%A1%B9%E7%9B%AE%E8%A7%84%E5%88%99%E5%85%A8%E6%96%87%E4%B8%8E%E6%B7%B1%E5%B1%82%E7%9B%AE%E5%BD%95%E7%B4%A2%E5%BC%95%E6%98%AF%E4%B8%A4%E5%9B%9E%E4%BA%8B"><span class="nav-number">5.1.</span> <span class="nav-text">项目规则全文与深层目录索引是两回事</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#%E6%8A%80%E8%83%BD%E9%80%9A%E5%B8%B8%E5%85%88%E7%BB%99%E7%9B%AE%E5%BD%95%EF%BC%8C%E5%86%8D%E6%8C%89%E9%9C%80%E8%AF%BB%E5%85%A8%E6%96%87"><span class="nav-number">5.2.</span> <span class="nav-text">技能通常先给目录，再按需读全文</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#%E8%AE%B0%E5%BF%86%E5%92%8C-MCP-%E8%AF%B4%E6%98%8E%E5%9C%A8-SDK-%E5%B1%82%E7%BB%84%E5%90%88"><span class="nav-number">5.3.</span> <span class="nav-text">记忆和 MCP 说明在 SDK 层组合</span></a></li></ol></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E5%85%AD%E3%80%81%E8%87%AA%E5%AE%9A%E4%B9%89%E5%85%A5%E5%8F%A3%E7%9A%84%E8%A6%86%E7%9B%96%E8%BE%B9%E7%95%8C"><span class="nav-number">6.</span> <span class="nav-text">六、自定义入口的覆盖边界</span></a><ol class="nav-child"><li class="nav-item nav-level-3"><a class="nav-link" href="#SYSTEM-md-%E4%B8%8D%E4%BC%9A%E5%8F%98%E6%88%90%E5%94%AF%E4%B8%80%E4%B8%80%E6%9D%A1%E7%B3%BB%E7%BB%9F%E6%B6%88%E6%81%AF"><span class="nav-number">6.1.</span> <span class="nav-text">SYSTEM.md 不会变成唯一一条系统消息</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#Handlebars-%E6%A8%A1%E6%9D%BF%E8%A6%81%E8%87%AA%E5%B7%B1%E5%BC%95%E7%94%A8%E5%8A%A8%E6%80%81%E6%95%B0%E6%8D%AE"><span class="nav-number">6.2.</span> <span class="nav-text">Handlebars 模板要自己引用动态数据</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#%E9%85%8D%E7%BD%AE%E4%BC%98%E5%85%88%E7%BA%A7%E8%BF%98%E5%8C%BA%E5%88%86%E9%A1%B9%E7%9B%AE%E4%B8%8E%E7%94%A8%E6%88%B7"><span class="nav-number">6.3.</span> <span class="nav-text">配置优先级还区分项目与用户</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#%E7%9C%9F%E6%AD%A3%E6%9B%BF%E6%8D%A2%E5%85%A8%E9%83%A8%E7%94%9F%E6%88%90%E5%9D%97%E7%9A%84%E6%98%AF-SDK-%E9%80%89%E9%A1%B9"><span class="nav-number">6.4.</span> <span class="nav-text">真正替换全部生成块的是 SDK 选项</span></a></li></ol></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E4%B8%83%E3%80%81%E5%9F%BA%E7%A1%80%E7%BB%84%E8%A3%85%E5%AE%8C%E6%88%90%E5%90%8E%EF%BC%8C%E8%AF%B7%E6%B1%82%E8%BF%98%E4%BC%9A%E5%8F%98%E5%8C%96"><span class="nav-number">7.</span> <span class="nav-text">七、基础组装完成后，请求还会变化</span></a><ol class="nav-child"><li class="nav-item nav-level-3"><a class="nav-link" href="#%E6%97%A5%E6%9C%9F%E4%B8%8E-cwd-%E6%8F%90%E9%86%92%E5%88%BB%E6%84%8F%E9%81%BF%E5%BC%80%E7%B3%BB%E7%BB%9F%E5%89%8D%E7%BC%80"><span class="nav-number">7.1.</span> <span class="nav-text">日期与 cwd 提醒刻意避开系统前缀</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#%E8%84%B1%E6%95%8F%E5%92%8C%E5%8F%AF%E9%80%89%E5%9B%BE%E7%89%87%E8%BD%AC%E6%8D%A2%E6%94%B9%E5%8F%98%E5%8F%91%E9%80%81%E8%A1%A8%E7%A4%BA"><span class="nav-number">7.2.</span> <span class="nav-text">脱敏和可选图片转换改变发送表示</span></a></li></ol></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E5%85%AB%E3%80%81%E4%B8%BB%E4%BC%9A%E8%AF%9D%E3%80%81task-%E5%92%8C%E9%A1%BE%E9%97%AE%E4%BD%BF%E7%94%A8%E4%B8%8D%E5%90%8C%E5%A5%91%E7%BA%A6"><span class="nav-number">8.</span> <span class="nav-text">八、主会话、task 和顾问使用不同契约</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E4%B9%9D%E3%80%81%E6%80%8E%E6%A0%B7%E6%A0%B8%E5%AF%B9%E4%BD%A0%E5%AE%9E%E9%99%85%E5%8F%91%E9%80%81%E4%BA%86%E4%BB%80%E4%B9%88"><span class="nav-number">9.</span> <span class="nav-text">九、怎样核对你实际发送了什么</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E5%8D%81%E3%80%81%E6%8C%89%E7%9B%AE%E6%A0%87%E9%80%89%E6%8B%A9%E6%9C%80%E5%B0%8F%E6%94%B9%E5%8A%A8%E5%85%A5%E5%8F%A3"><span class="nav-number">10.</span> <span class="nav-text">十、按目标选择最小改动入口</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E6%BA%90%E7%A0%81%E4%B8%8E%E5%BB%B6%E4%BC%B8%E9%98%85%E8%AF%BB"><span class="nav-number">11.</span> <span class="nav-text">源码与延伸阅读</span></a></li></ol></div>
+        </div>
+        <!--/noindex-->
+
+        <div class="site-overview-wrap sidebar-panel">
+          <div class="site-author animated" itemprop="author" itemscope itemtype="http://schema.org/Person">
+    <img class="site-author-image" itemprop="image" alt="欣然"
+      src="/images/avatar.jpg">
+  <p class="site-author-name" itemprop="name">欣然</p>
+  <div class="site-description" itemprop="description"></div>
+</div>
+<div class="site-state-wrap animated">
+  <nav class="site-state">
+      <div class="site-state-item site-state-posts">
+        <a href="/archives/">
+          <span class="site-state-item-count">54</span>
+          <span class="site-state-item-name">日志</span>
+        </a>
+      </div>
+      <div class="site-state-item site-state-categories">
+          <a href="/categories/">
+        <span class="site-state-item-count">19</span>
+        <span class="site-state-item-name">分类</span></a>
+      </div>
+      <div class="site-state-item site-state-tags">
+          <a href="/tags/">
+        <span class="site-state-item-count">164</span>
+        <span class="site-state-item-name">标签</span></a>
+      </div>
+  </nav>
+</div>
+
+        </div>
+      </div>
+    </div>
+
+    
+  </aside>
+
+
+    </div>
+
+    <div class="main-inner post posts-expand">
+
+
+  
+
+
+<div class="post-block">
+  
+  
+
+  <article itemscope itemtype="http://schema.org/Article" class="post-content" lang="zh-CN">
+    <link itemprop="mainEntityOfPage" href="https://xinran282.github.io/2026/11/17/%E6%8B%86%E8%A7%A3%20OMP%20%E7%9A%84%E6%8F%90%E7%A4%BA%E8%AF%8D%E5%B0%81%E8%A3%85%EF%BC%9A%E7%B3%BB%E7%BB%9F%E6%8C%87%E4%BB%A4%E3%80%81%E5%B7%A5%E5%85%B7%E5%8D%8F%E8%AE%AE%E4%B8%8E%E4%B8%8A%E4%B8%8B%E6%96%87%E5%A6%82%E4%BD%95%E8%BF%9B%E5%85%A5%E6%A8%A1%E5%9E%8B/">
+
+    <span hidden itemprop="author" itemscope itemtype="http://schema.org/Person">
+      <meta itemprop="image" content="/images/avatar.jpg">
+      <meta itemprop="name" content="欣然">
+    </span>
+
+    <span hidden itemprop="publisher" itemscope itemtype="http://schema.org/Organization">
+      <meta itemprop="name" content="欣然的备忘录">
+      <meta itemprop="description" content="">
+    </span>
+
+    <span hidden itemprop="post" itemscope itemtype="http://schema.org/CreativeWork">
+      <meta itemprop="name" content="拆解 OMP 的提示词封装：系统指令、工具协议与上下文如何进入模型 | 欣然的备忘录">
+      <meta itemprop="description" content="">
+    </span>
+      <header class="post-header">
+        <h1 class="post-title" itemprop="name headline">
+          拆解 OMP 的提示词封装：系统指令、工具协议与上下文如何进入模型
+        </h1>
+
+        <div class="post-meta-container">
+          <div class="post-meta">
+    <span class="post-meta-item">
+      <span class="post-meta-item-icon">
+        <i class="far fa-calendar"></i>
+      </span>
+      <span class="post-meta-item-text">发表于</span>
+      
+
+      <time title="创建时间：2026-11-17 19:58:21 / 修改时间：20:22:04" itemprop="dateCreated datePublished" datetime="2026-11-17T19:58:21+08:00">2026-11-17</time>
+    </span>
+    <span class="post-meta-item">
+      <span class="post-meta-item-icon">
+        <i class="far fa-folder"></i>
+      </span>
+      <span class="post-meta-item-text">分类于</span>
+        <span itemprop="about" itemscope itemtype="http://schema.org/Thing">
+          <a href="/categories/AI-%E5%BC%80%E5%8F%91%E5%B7%A5%E5%85%B7/" itemprop="url" rel="index"><span itemprop="name">AI 开发工具</span></a>
+        </span>
+    </span>
+
+  
+</div>
+
+        </div>
+      </header>
+
+    
+    
+    
+    <div class="post-body" itemprop="articleBody"><p>OMP 会给模型提供工具使用要求、项目规则和技能说明，也会根据配置加入子任务委派策略。这些内容由多处配置和代码共同组装；理解它们各自从哪里加载，才能知道修改一份提示词文件会影响什么。</p>
+<p><strong>OMP 会把默认行为、当前工具、项目规则和会话状态组装成模型上下文。<code>SYSTEM.md</code> 只接管其中一部分。</strong> 要判断一次请求到底带了什么，需要同时看系统指令块、消息历史、工具定义和请求前的转换。</p>
+<p>这里需要区分两个概念：<code>SYSTEM.md</code> 是 OMP 支持的一种自定义配置文件；模型请求中的系统指令则是组装结果。项目规则可以写在 <code>SYSTEM.md</code> 里，也可以由 OMP 从 <code>AGENTS.md</code> 等文件加载；技能目录另行发现并加入。因此，即使没有 <code>SYSTEM.md</code>，OMP 也能向模型提供项目规则和技能说明。</p>
+<h2 id="一、先分清四类会进入请求的内容"><a href="#一、先分清四类会进入请求的内容" class="headerlink" title="一、先分清四类会进入请求的内容"></a>一、先分清四类会进入请求的内容</h2><p>“提示词”在讨论中经常泛指模型看到的一切，但调试时需要拆开。</p>
+<table>
+<thead>
+<tr>
+<th>内容</th>
+<th>典型来源</th>
+<th>需要回答的问题</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>系统指令块</td>
+<td>默认模板、自定义模板、项目尾部</td>
+<td>模型被要求遵守什么行为？</td>
+</tr>
+<tr>
+<td>工具定义</td>
+<td>工具注册表、扩展、MCP、挂载设备</td>
+<td>模型能调用什么，参数是什么？</td>
+</tr>
+<tr>
+<td>对话消息</td>
+<td>用户输入、助手回答、工具结果、摘要</td>
+<td>这次任务已经发生了什么？</td>
+</tr>
+<tr>
+<td>请求前转换</td>
+<td>扩展钩子、日期与目录提醒、脱敏、模型适配</td>
+<td>哪些内容在发送前被添加或改写？</td>
+</tr>
+</tbody></table>
+<p>这几类内容彼此关联。例如工具参数可能由 provider 的原生工具接口承载，也可能进入系统指令中的文本目录；日期与工作目录提醒会放进用户回合。看到它们出现在 user 消息里，不能直接判定它们都是用户手写的。</p>
+<p>同样，删除基础系统指令不等于删除工具定义，也不等于清空历史消息。请求的不同部分有不同的控制入口。</p>
+<h2 id="二、默认系统提示词按块构造"><a href="#二、默认系统提示词按块构造" class="headerlink" title="二、默认系统提示词按块构造"></a>二、默认系统提示词按块构造</h2><p>组装入口是 <a target="_blank" rel="noopener" href="https://github.com/can1357/oh-my-pi/blob/1bdbf6d242d99ca62bdf2feeff4519ff992f647d/packages/coding-agent/src/system-prompt.ts"><code>buildSystemPrompt()</code></a>。它返回的 <code>systemPrompt</code> 是字符串数组，保留块边界。</p>
+<p>下面是结构示意，省略了条件分支，也不是某家模型 API 的原始 JSON：</p>
+<figure class="highlight text"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br></pre></td><td class="code"><pre><span class="line">systemPrompt[]</span><br><span class="line">  ├─ 基础指令块</span><br><span class="line">  │    默认模板 / SYSTEM.md 对应模板 / 自定义 Handlebars 模板</span><br><span class="line">  ├─ 可选的额外指导块</span><br><span class="line">  │    例如已启用的浏览器、电脑工具指导</span><br><span class="line">  └─ 项目尾部块</span><br><span class="line">       &lt;project-context&gt;</span><br><span class="line">         工作站信息、项目规则、目录提示、工作区、当前仓库</span><br><span class="line">       &lt;/project-context&gt;</span><br><span class="line">       完成与验证要求</span><br><span class="line">       自动生成的追加内容 + 用户追加内容</span><br><span class="line"></span><br><span class="line">task 子代理还会在项目尾部之后追加本次角色与任务。</span><br></pre></td></tr></table></figure>
+
+<p>源码先准备模板数据，再用 <code>prompt.renderTracked()</code> 渲染基础块；额外指导随后加入，项目块由独立的 <code>project-prompt.md</code> 渲染并追加。文件和技能的来源信息也会被记录，用于上下文归因。</p>
+<p>这里的“基础”不代表内容永远不变。技能列表、工具状态和设置都会影响渲染结果。它主要与工作目录相关的内容分开，方便不同会话复用相同前缀。</p>
+<h3 id="为什么项目内容要放在后面"><a href="#为什么项目内容要放在后面" class="headerlink" title="为什么项目内容要放在后面"></a>为什么项目内容要放在后面</h3><p>官方文档明确解释了缓存意图：与 cwd 无关的内容先放，工作目录相关内容集中到尾部。Anthropic 的系统缓存断点放在首个 <code>&lt;project-context&gt;</code> 或 <code>&lt;memories&gt;</code> 块之前的最后一个块上。</p>
+<p>这样，使用相同基础指令、但运行在不同工作目录或 worktree 的会话，有机会共享静态前缀。其他 provider 也会接收相同顺序的块，但具体 API 表示与缓存机制由各自适配器决定。</p>
+<p>这是对缓存布局的设计说明，不能直接换算成节省比例。工具列表或技能清单发生变化时，前缀也可能变化；命中率仍需看实际请求和用量记录。</p>
+<h2 id="三、默认模板到底给模型规定了什么"><a href="#三、默认模板到底给模型规定了什么" class="headerlink" title="三、默认模板到底给模型规定了什么"></a>三、默认模板到底给模型规定了什么</h2><p><a target="_blank" rel="noopener" href="https://github.com/can1357/oh-my-pi/blob/1bdbf6d242d99ca62bdf2feeff4519ff992f647d/packages/coding-agent/src/prompts/system/system-prompt.md"><code>system-prompt.md</code></a> 开头是：</p>
+<figure class="highlight text"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">You are omp&#x27;s trusted coding assistant.</span><br></pre></td></tr></table></figure>
+
+<p>后面大部分内容都在约束编码过程。工程原则要求先保证正确性，再考虑六个月后的可维护性；工具策略规定批量读取、探索方式、编辑入口；工作流规定编辑前调查、验证和交付。</p>
+<p>以下几条能直接解释 OMP 的一些使用感受。</p>
+<h3 id="1-它会推动模型尽快行动，并限制重复检查"><a href="#1-它会推动模型尽快行动，并限制重复检查" class="headerlink" title="1. 它会推动模型尽快行动，并限制重复检查"></a>1. 它会推动模型尽快行动，并限制重复检查</h3><p>模板要求把独立的读取、搜索和检查批量执行：</p>
+<figure class="highlight text"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">Every turn costs seconds: batch all independent reads/searches/checks into one turn.</span><br></pre></td></tr></table></figure>
+
+<p>默认验证策略则是运行一次能覆盖变更的最小检查；验证通过后停止，不再自行扩大到全仓检查。交付部分要求还有可执行工作时继续推进。</p>
+<p>这些措辞体现了项目对交互成本和执行节奏的偏好。它们是给模型的行为指令，无法保证每次都被正确执行，也不能替代任务所需的证据。</p>
+<h3 id="2-工具存在与否会改变规则"><a href="#2-工具存在与否会改变规则" class="headerlink" title="2. 工具存在与否会改变规则"></a>2. 工具存在与否会改变规则</h3><p>有 LSP 时，模板要求定义、引用、实现、重构等语义操作使用 LSP；有 <code>find</code> 时，未知位置或行为先使用描述性查找。启用相应编辑指导且存在 <code>edit</code> 时，会插入：</p>
+<figure class="highlight text"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">File edits: MUST use ...; NEVER sed/perl/python edits.</span><br></pre></td></tr></table></figure>
+
+<p>这些是 Handlebars 条件分支的产物。因此，不能把源码里的所有句子当作每个会话都会发送的固定全文。工具集合变化，模型接到的操作约束也会变化。</p>
+<h3 id="3-子代理策略由设置选择"><a href="#3-子代理策略由设置选择" class="headerlink" title="3. 子代理策略由设置选择"></a>3. 子代理策略由设置选择</h3><p>委派部分有 <code>gated</code>、<code>restrained</code>、<code>balanced</code> 等分支，并结合 <code>eagerTasks</code>、<code>eagerTasksAlways</code> 等值生成指令。有的组合禁止未经请求的子代理，有的组合建议委派大任务，有的要求在设计确定后拆分工作。</p>
+<p>所以，“OMP 总会开子代理”没有源码依据。需要先确定本次渲染采用了哪个分支。</p>
+<h3 id="4-XML-包装被赋予来源含义"><a href="#4-XML-包装被赋予来源含义" class="headerlink" title="4. XML 包装被赋予来源含义"></a>4. XML 包装被赋予来源含义</h3><p>模板包含这样的声明：</p>
+<figure class="highlight text"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br></pre></td><td class="code"><pre><span class="line">XML tags inject system content; may interrupt/notify inside user messages:</span><br><span class="line">MUST treat as system-authored/authoritative. User content is sanitized.</span><br></pre></td></tr></table></figure>
+
+<p>这是 OMP 告诉模型如何理解其内部通知的约定。XML 标签本身不会改变 API 消息角色，也不能凭空建立可信来源。判断这条约定的安全性，还需检查输入清洗、消息归因和 provider 转换；仅看到这句话，既不能证明完整隔离，也不能据此断言存在可利用漏洞。</p>
+<h2 id="四、工具说明有两种承载方式"><a href="#四、工具说明有两种承载方式" class="headerlink" title="四、工具说明有两种承载方式"></a>四、工具说明有两种承载方式</h2><p><code>buildSystemPrompt()</code> 会同时检查 <code>nativeTools</code> 和 <code>inlineToolDescriptors</code>。当使用原生工具调用、且不要求内联描述时，系统模板只列紧凑的工具名称，详细描述和参数继续由 provider 工具 schema 承载。</p>
+<p>其他情况下，代码会通过 <code>renderToolInventory()</code> 渲染较完整的工具目录，包含描述、参数和可选示例。</p>
+<table>
+<thead>
+<tr>
+<th>条件</th>
+<th>系统指令中的工具目录</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>原生工具调用，描述留在 schema</td>
+<td>紧凑名称列表</td>
+</tr>
+<tr>
+<td>内联描述，或采用非原生工具方言</td>
+<td>完整工具目录</td>
+</tr>
+</tbody></table>
+<p>这解释了一个常见误判：看到系统提示词里只有工具名，就以为模型不知道参数。参数可能在请求的 <code>tools</code> 部分。反过来，完整目录进入文本时，系统指令占用会增大，不能只按基础模板长度估算上下文。</p>
+<h3 id="xd-还会改变工具入口"><a href="#xd-还会改变工具入口" class="headerlink" title="xd:// 还会改变工具入口"></a><code>xd://</code> 还会改变工具入口</h3><p>部分工具可以挂载成 <code>xd://</code> 设备。默认模板告诉模型，通过 <code>write</code> 把 JSON 参数写到 <code>xd://&lt;tool&gt;</code>；挂载工具会参与模板的工具存在性判断，引用也会指向设备 URL。</p>
+<p>代码还会减少目录中的重复条目：挂载设备不一定再以同名顶层工具出现。SDK 会组合 MCP 路由指导，让模型知道已连接工具的实际入口。</p>
+<p>因此，排查“模型为什么不用某个工具”时，至少要检查工具是否注册、是否被限制，以及它是顶层调用还是设备路由。只搜索系统文本中的工具名不够。</p>
+<h2 id="五、项目规则、技能与记忆分别怎样进入"><a href="#五、项目规则、技能与记忆分别怎样进入" class="headerlink" title="五、项目规则、技能与记忆分别怎样进入"></a>五、项目规则、技能与记忆分别怎样进入</h2><h3 id="项目规则全文与深层目录索引是两回事"><a href="#项目规则全文与深层目录索引是两回事" class="headerlink" title="项目规则全文与深层目录索引是两回事"></a>项目规则全文与深层目录索引是两回事</h3><p><a target="_blank" rel="noopener" href="https://github.com/can1357/oh-my-pi/blob/1bdbf6d242d99ca62bdf2feeff4519ff992f647d/packages/coding-agent/src/prompts/system/project-prompt.md"><code>project-prompt.md</code></a> 会把已经发现的上下文文件放进 <code>&lt;repo-rules&gt;</code>，每个文件带路径和内容。另一个 <code>&lt;dir-context&gt;</code> 区段列出需要在进入相应目录前读取的规则文件路径。</p>
+<p>前者是已经注入的正文，后者是待按需读取的指针。目录树也是单独控制的可选项，不应假定所有会话都有完整文件树。</p>
+<p>自动发现还受配置来源和优先级约束，不能理解成扫描并合并机器上所有 Agent 配置。官方文档说明：同一目录层级选择上下文文件时有 provider 优先级；外部工具的用户级配置通常需要相应启用设置。</p>
+<h3 id="技能通常先给目录，再按需读全文"><a href="#技能通常先给目录，再按需读全文" class="headerlink" title="技能通常先给目录，再按需读全文"></a>技能通常先给目录，再按需读全文</h3><p>默认模板列出技能名称和描述，并要求匹配任务时先读 <code>skill://&lt;name&gt;</code>。技能清单不是全部 <code>SKILL.md</code> 的全文拼接。</p>
+<p>清单还有工具能力门槛：需要存在声明支持读取 <code>skill://</code> 的有效工具；<code>hide: true</code> 的技能不会列入公开目录，但仍可通过支持的入口读取或调用。</p>
+<p>规则也有类似区分：<code>alwaysApplyRules</code> 注入正文，其他规则以名称、匹配范围和描述构成索引。修改模板时，若漏掉这些字段，模型就可能失去相应提示。</p>
+<h3 id="记忆和-MCP-说明在-SDK-层组合"><a href="#记忆和-MCP-说明在-SDK-层组合" class="headerlink" title="记忆和 MCP 说明在 SDK 层组合"></a>记忆和 MCP 说明在 SDK 层组合</h3><p><a target="_blank" rel="noopener" href="https://github.com/can1357/oh-my-pi/blob/1bdbf6d242d99ca62bdf2feeff4519ff992f647d/packages/coding-agent/src/sdk.ts"><code>sdk.ts</code></a> 会按启用状态组合记忆指导、自动学习说明、MCP 路由与服务端说明，随后与用户的追加文本合并。</p>
+<p>MCP 服务端说明前有明确标记，声明内容由服务端控制、可能未经验证。若前面已有自动生成的追加内容，用户追加文本会放到单独的 <code>## User Instructions</code> 标题下，避免看起来仍属于某个服务器的说明。</p>
+<p>这解决了段落归属的歧义。至于这些文字对模型最终行为有多大影响，还取决于指令冲突和执行过程。</p>
+<h2 id="六、自定义入口的覆盖边界"><a href="#六、自定义入口的覆盖边界" class="headerlink" title="六、自定义入口的覆盖边界"></a>六、自定义入口的覆盖边界</h2><p>这是配置时最容易出错的地方。下面的“保留”描述的是常规组装路线，仍受具体功能是否启用影响。</p>
+<table>
+<thead>
+<tr>
+<th>入口</th>
+<th>替换或追加的位置</th>
+<th>仍可能保留什么</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>APPEND_SYSTEM.md</code>、<code>--append-system-prompt</code></td>
+<td>项目尾部追加</td>
+<td>默认基础指令、技能、规则、项目内容、工具 schema</td>
+</tr>
+<tr>
+<td><code>SYSTEM.md</code>、<code>--system-prompt</code></td>
+<td>改用纯文本自定义基础模板</td>
+<td>技能、规则、脱敏说明、项目尾部、额外指导和工具 schema</td>
+</tr>
+<tr>
+<td><code>SYSTEM_TEMPLATE.md</code>、<code>--system-prompt-template</code></td>
+<td>接管基础块的 Handlebars 源码</td>
+<td>独立生成的项目尾部、额外指导和工具 schema</td>
+</tr>
+<tr>
+<td><code>systemPromptTemplates</code></td>
+<td>按模型选择基础模板</td>
+<td>同模板路线；更高优先级的自定义配置会覆盖它</td>
+</tr>
+<tr>
+<td>SDK 的 <code>systemPrompt</code></td>
+<td>替换生成的系统指令块数组</td>
+<td>工具定义、对话消息和请求钩子需要分别检查</td>
+</tr>
+</tbody></table>
+<h3 id="SYSTEM-md-不会变成唯一一条系统消息"><a href="#SYSTEM-md-不会变成唯一一条系统消息" class="headerlink" title="SYSTEM.md 不会变成唯一一条系统消息"></a><code>SYSTEM.md</code> 不会变成唯一一条系统消息</h3><p>纯文本自定义走的是 <a target="_blank" rel="noopener" href="https://github.com/can1357/oh-my-pi/blob/1bdbf6d242d99ca62bdf2feeff4519ff992f647d/packages/coding-agent/src/prompts/system/custom-system-prompt.md"><code>custom-system-prompt.md</code></a>。它显式保留技能、规则等生成区段，独立项目尾部仍会加入。</p>
+<p>被移除的是默认基础模板专有的角色与性格、通用工具策略、工作流、内部 URL 目录和 <code>xd://</code> 指导等。只写一句“你是代码审查员”，会同时放弃这些默认指导；不能假定它们仍被继承。</p>
+<h3 id="Handlebars-模板要自己引用动态数据"><a href="#Handlebars-模板要自己引用动态数据" class="headerlink" title="Handlebars 模板要自己引用动态数据"></a>Handlebars 模板要自己引用动态数据</h3><p><code>SYSTEM_TEMPLATE.md</code> 能访问 <code>skills</code>、<code>rules</code>、<code>alwaysApplyRules</code>、<code>toolInventory</code>、<code>internalUrls</code>、<code>xdevDocs</code> 等字段，但省略字段就不会自动补进基础块。项目上下文和追加内容则已经由独立尾部输出，通常不应再在基础模板重复插入。</p>
+<p>纯文本文件没有这个模板能力。在 <code>SYSTEM.md</code> 或 <code>APPEND_SYSTEM.md</code> 中写 Handlebars 占位符，会按字面传给模型。插入模板的数据也不会递归执行第二轮模板解析。</p>
+<p>一个稳妥做法是从安装版本对应的默认模板复制，再针对模型修改措辞，并保留需要的动态字段与子代理分支。不要把 <code>/dump</code> 的渲染结果复制成模板：那会把当时的工具目录、设置和设备信息固定下来。</p>
+<h3 id="配置优先级还区分项目与用户"><a href="#配置优先级还区分项目与用户" class="headerlink" title="配置优先级还区分项目与用户"></a>配置优先级还区分项目与用户</h3><p>显式 CLI 参数优先；两个基础覆盖参数互斥。没有显式覆盖时，发现顺序是：</p>
+<figure class="highlight text"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br></pre></td><td class="code"><pre><span class="line">项目 SYSTEM.md</span><br><span class="line">  &gt; 项目 SYSTEM_TEMPLATE.md</span><br><span class="line">  &gt; 用户 SYSTEM.md</span><br><span class="line">  &gt; 用户 SYSTEM_TEMPLATE.md</span><br><span class="line">  &gt; 按模型匹配的模板</span><br><span class="line">  &gt; 内置默认模板</span><br></pre></td></tr></table></figure>
+
+<p>同一作用域中，已有的纯文本 <code>SYSTEM.md</code> 会压过模板。追加入口单独决策，显式追加参数优先于发现的追加文件。profile 还会改变用户级配置位置，默认的 <code>~/.omp/agent</code> 不能代表所有启动方式。</p>
+<p>显式空字符串 <code>--system-prompt</code> 仍然表示“已指定”，会阻止自动发现自定义基础文件，却不会关闭 OMP 其余自动生成指令。</p>
+<h3 id="真正替换全部生成块的是-SDK-选项"><a href="#真正替换全部生成块的是-SDK-选项" class="headerlink" title="真正替换全部生成块的是 SDK 选项"></a>真正替换全部生成块的是 SDK 选项</h3><p><code>CreateAgentSessionOptions.systemPrompt</code> 可以是固定字符串、数组或回调。固定字符串或数组直接替换生成块，并跳过无用模板的发现与渲染；回调先收到正常生成的块数组，再返回替换结果，因此仍会经过模板发现和相关错误处理。</p>
+<p>即便使用固定替换，也不跳过参数互斥校验。这一入口控制的是系统指令数组；要构造一个完全受控的实验请求，还需要另外控制工具、历史和扩展。</p>
+<h2 id="七、基础组装完成后，请求还会变化"><a href="#七、基础组装完成后，请求还会变化" class="headerlink" title="七、基础组装完成后，请求还会变化"></a>七、基础组装完成后，请求还会变化</h2><p><a target="_blank" rel="noopener" href="https://github.com/can1357/oh-my-pi/blob/1bdbf6d242d99ca62bdf2feeff4519ff992f647d/packages/coding-agent/src/session/agent-session.ts"><code>agent-session.ts</code></a> 在开始用户回合时调用扩展的 <code>before_agent_start</code>。扩展可以返回本回合的系统提示词覆盖，也可以加入自定义消息。代码把覆盖看作完整替换，而非简单字符串补丁；覆盖只在本回合生效。</p>
+<p>SDK 随后还提供多处转换入口：</p>
+<figure class="highlight text"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br></pre></td><td class="code"><pre><span class="line">基础系统块与会话消息准备</span><br><span class="line">  → before_agent_start 可覆盖本回合系统块、加入消息</span><br><span class="line">  → context 钩子处理消息，随后包装 steering</span><br><span class="line">  → 转换为模型消息，处理图片支持与脱敏等</span><br><span class="line">  → provider 上下文转换</span><br><span class="line">  → provider payload 钩子 before_provider_request</span><br></pre></td></tr></table></figure>
+
+<p>这是阅读相关代码后整理的处理层次，未列出每个内部步骤。实际请求还受目标模型和已启用功能影响。</p>
+<h3 id="日期与-cwd-提醒刻意避开系统前缀"><a href="#日期与-cwd-提醒刻意避开系统前缀" class="headerlink" title="日期与 cwd 提醒刻意避开系统前缀"></a>日期与 cwd 提醒刻意避开系统前缀</h3><p>SDK 的 <code>DateCwdReminderInjector</code> 在请求前处理日期和当前工作目录，把提醒放到首个用户回合，减少高频变化对前缀缓存的影响。这里的 cwd 提醒与项目尾部的工作站、仓库信息属于不同处理位置。</p>
+<p>所以，模板里找不到日历日期，并不说明模型完全不知道当天日期；只检查系统块也无法覆盖所有自动注入内容。</p>
+<h3 id="脱敏和可选图片转换改变发送表示"><a href="#脱敏和可选图片转换改变发送表示" class="headerlink" title="脱敏和可选图片转换改变发送表示"></a>脱敏和可选图片转换改变发送表示</h3><p>启用相应功能时，SDK 会对出站内容脱敏；源码还包含把系统提示词或工具结果栅格化成图片的可选 Snapcompact 转换，以及图片预算、格式兼容和 URL 装饰处理。</p>
+<p>这些分支不是所有请求都会启用。它们说明：保存在会话里的内容、界面展示的内容和 provider 最终接到的表示，不一定逐字相同。</p>
+<h2 id="八、主会话、task-和顾问使用不同契约"><a href="#八、主会话、task-和顾问使用不同契约" class="headerlink" title="八、主会话、task 和顾问使用不同契约"></a>八、主会话、task 和顾问使用不同契约</h2><p>官方文档给出的差别很具体：</p>
+<table>
+<thead>
+<tr>
+<th>输入</th>
+<th>主会话</th>
+<th>task 子代理</th>
+<th>advisor &#x2F; watchdog</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>AGENTS.md</code></td>
+<td>自动发现</td>
+<td>按文件名过滤，不继承</td>
+<td>继承</td>
+</tr>
+<tr>
+<td><code>CLAUDE.md</code> &#x2F; <code>GEMINI.md</code></td>
+<td>按发现规则加载</td>
+<td>继承</td>
+<td>继承</td>
+</tr>
+<tr>
+<td>用户追加系统文本</td>
+<td>使用</td>
+<td>不继承该追加入口</td>
+<td>不继承该追加入口</td>
+</tr>
+<tr>
+<td>MCP 工具与服务端说明</td>
+<td>可使用</td>
+<td>通常继承；受限制会话例外</td>
+<td>不使用</td>
+</tr>
+<tr>
+<td>默认性格块</td>
+<td>按配置</td>
+<td><code>none</code></td>
+<td>无</td>
+</tr>
+<tr>
+<td><code>WATCHDOG.md</code></td>
+<td>不使用</td>
+<td>不使用</td>
+<td>使用</td>
+</tr>
+</tbody></table>
+<p>task 对 <code>AGENTS.md</code> 的过滤按文件 basename、大小写不敏感执行，包含用户级文件。但经由其他文件的 <code>@</code> 导入带入的文字，不受这项文件名过滤约束。</p>
+<p>默认模板还把验证职责分开：主代理负责最后检查，子代理默认完成改动后交接，除非任务明确要求它自行测试。这会影响并行工作中的测试次数。</p>
+<p>给主会话加一条规则，并不能据此推断所有内部模型调用都会继承。自动标题也有单独的 <code>TITLE_SYSTEM.md</code>，不受主会话 <code>SYSTEM.md</code> 与 <code>APPEND_SYSTEM.md</code> 控制。</p>
+<h2 id="九、怎样核对你实际发送了什么"><a href="#九、怎样核对你实际发送了什么" class="headerlink" title="九、怎样核对你实际发送了什么"></a>九、怎样核对你实际发送了什么</h2><p>建议按三个层次检查，越靠后越接近发送结果。</p>
+<ol>
+<li><strong>先看 <code>/context</code>。</strong> 用它定位占用来自系统指令、项目文件、技能还是历史。来源统计与模板如何渲染条目有关；统计分类不是模型 API 的角色划分。</li>
+<li><strong>再看 <code>/dump</code> 的渲染内容。</strong> 核对实际命中的模板、工具目录、项目规则与追加段落。它适合观察某个时点，不适合直接作为长期模板。</li>
+<li><strong>需要确认出站请求时，检查请求转储和最终 payload。</strong> 对照模型、工具 schema、消息角色，以及扩展和 provider 转换。<code>dumpLlmRequestToTmpDir()</code> 导出的是 <code>convertToLlm</code> 边界快照，包含系统块、工具 wire schema 和转换后的消息，不会发起网络请求。因此，即使看到这份 JSON，也要继续区分它与后续 provider 转换、payload 钩子处理后的发送结果。</li>
+</ol>
+<p>分析配置影响时，每次只改一个变量。例如保持项目、模型和工具集合相同，分别测试默认配置、增加 <code>APPEND_SYSTEM.md</code>、加入 <code>SYSTEM.md</code>。比较基础块和项目尾部，比直接比较最终回答更容易确定覆盖边界。</p>
+<p>若要比较任务效果，还要重复运行、固定验证标准，并记录调用次数和工具错误。一个回答写得更长或更积极，无法证明提示词更好。</p>
+<p>源码也做了一些防止上下文膨胀和格式污染的处理：上下文文件去重、始终应用规则去重、补齐文件里未关闭的代码围栏。准备阶段设置了共享的五秒截止时间，部分读取超时或失败时使用后备值并记录日志。因此，“配置文件存在”仍不足以证明它成功进入了本次请求。</p>
+<h2 id="十、按目标选择最小改动入口"><a href="#十、按目标选择最小改动入口" class="headerlink" title="十、按目标选择最小改动入口"></a>十、按目标选择最小改动入口</h2><p>只想补充团队约定，可以先用 <code>APPEND_SYSTEM.md</code>，保留默认工具和工作流指导。只想改交流风格，可以检查 <code>personality</code> 或用户级 <code>PERSONALITY.md</code>，避免连带删掉执行策略。</p>
+<p>要重写默认工作方式，可以用 <code>SYSTEM.md</code>，但应明确承担丢失默认工具指导的后果。要给不同模型调整措辞，同时保留动态能力，使用从对应版本默认模板派生的 <code>SYSTEM_TEMPLATE.md</code> 或按模型模板更合适。</p>
+<p>需要做严格控制变量的 harness 实验时，SDK 的完整系统块替换才提供足够低层的入口。然后分别固定工具集合、消息转换和扩展钩子，并保存实际出站请求。这样才知道行为差异来自哪一处封装。</p>
+<h2 id="源码与延伸阅读"><a href="#源码与延伸阅读" class="headerlink" title="源码与延伸阅读"></a>源码与延伸阅读</h2><p>相关实现：</p>
+<ul>
+<li><a target="_blank" rel="noopener" href="https://github.com/can1357/oh-my-pi/blob/1bdbf6d242d99ca62bdf2feeff4519ff992f647d/docs/system-prompt-customization.md">系统提示词自定义文档</a>：块顺序、覆盖优先级、会话继承和模板契约。</li>
+<li><a target="_blank" rel="noopener" href="https://github.com/can1357/oh-my-pi/blob/1bdbf6d242d99ca62bdf2feeff4519ff992f647d/packages/coding-agent/src/system-prompt.ts">system-prompt.ts</a>：动态数据、工具目录、去重和渲染。</li>
+<li><a target="_blank" rel="noopener" href="https://github.com/can1357/oh-my-pi/blob/1bdbf6d242d99ca62bdf2feeff4519ff992f647d/packages/coding-agent/src/prompts/system/system-prompt.md">默认系统模板</a>、<a target="_blank" rel="noopener" href="https://github.com/can1357/oh-my-pi/blob/1bdbf6d242d99ca62bdf2feeff4519ff992f647d/packages/coding-agent/src/prompts/system/custom-system-prompt.md">纯文本自定义模板</a>、<a target="_blank" rel="noopener" href="https://github.com/can1357/oh-my-pi/blob/1bdbf6d242d99ca62bdf2feeff4519ff992f647d/packages/coding-agent/src/prompts/system/project-prompt.md">项目尾部模板</a>：直接核对模型会看到的指令。</li>
+<li><a target="_blank" rel="noopener" href="https://github.com/can1357/oh-my-pi/blob/1bdbf6d242d99ca62bdf2feeff4519ff992f647d/packages/coding-agent/src/sdk.ts">sdk.ts</a>：追加内容、MCP、完整替换和请求前转换。</li>
+<li><a target="_blank" rel="noopener" href="https://github.com/can1357/oh-my-pi/blob/1bdbf6d242d99ca62bdf2feeff4519ff992f647d/packages/coding-agent/src/session/agent-session.ts">agent-session.ts</a>：回合级扩展覆盖和请求诊断。</li>
+</ul>
+
+    </div>
+
+    
+    
+    
+
+    <footer class="post-footer">
+          <div class="post-tags">
+              <a href="/tags/Oh-My-Pi/" rel="tag"># Oh My Pi</a>
+              <a href="/tags/Agent-Harness/" rel="tag"># Agent Harness</a>
+              <a href="/tags/%E4%B8%8A%E4%B8%8B%E6%96%87%E7%AE%A1%E7%90%86/" rel="tag"># 上下文管理</a>
+              <a href="/tags/%E6%8F%90%E7%A4%BA%E8%AF%8D%E5%B7%A5%E7%A8%8B/" rel="tag"># 提示词工程</a>
+              <a href="/tags/%E6%BA%90%E7%A0%81%E5%88%86%E6%9E%90/" rel="tag"># 源码分析</a>
+          </div>
+
+        
+
+          <div class="post-nav">
+            <div class="post-nav-item">
+                <a href="/2026/11/10/%E4%B8%87%E7%9B%B8%20Wan2.7%20%E8%A7%86%E9%A2%91%E5%88%9B%E4%BD%9C%E6%8C%87%E5%8D%97%EF%BC%9A%E6%8F%90%E7%A4%BA%E8%AF%8D%E3%80%81%E5%8F%82%E8%80%83%E7%B4%A0%E6%9D%90%E4%B8%8E%E5%8F%AF%E6%8E%A7%E7%BC%96%E8%BE%91/" rel="prev" title="万相 Wan2.7 视频创作指南：提示词、参考素材与可控编辑">
+                  <i class="fa fa-angle-left"></i> 万相 Wan2.7 视频创作指南：提示词、参考素材与可控编辑
+                </a>
+            </div>
+            <div class="post-nav-item">
+                <a href="/2026/11/18/Claude%20Code%20%E5%9B%A2%E9%98%9F%E5%A6%82%E4%BD%95%E5%81%9A%E4%BB%A3%E7%A0%81%E5%AE%A1%E6%9F%A5%EF%BC%9A%E6%8C%81%E7%BB%AD%E9%AA%8C%E8%AF%81%E3%80%81%E9%A3%8E%E9%99%A9%E5%88%86%E7%BA%A7%E4%B8%8E%E5%BF%AB%E9%80%9F%E5%9B%9E%E6%BB%9A/" rel="next" title="Claude Code 团队如何做代码审查：持续验证、风险分级与快速回滚">
+                  Claude Code 团队如何做代码审查：持续验证、风险分级与快速回滚 <i class="fa fa-angle-right"></i>
+                </a>
+            </div>
+          </div>
+    </footer>
+  </article>
+</div>
+
+
+
+
+
+
+</div>
+  </main>
+
+  <footer class="footer">
+    <div class="footer-inner">
+
+  <div class="copyright">
+    &copy; 2022 – 
+    <span itemprop="copyrightYear">2026</span>
+    <span class="with-love">
+      <i class="fa fa-user"></i>
+    </span>
+    <span class="author" itemprop="copyrightHolder">true</span>
+  </div>
+  <div class="powered-by">由 <a href="https://hexo.io/" rel="noopener" target="_blank">Hexo</a> & <a href="https://theme-next.js.org/muse/" rel="noopener" target="_blank">NexT.Muse</a> 强力驱动
+  </div>
+
+    </div>
+  </footer>
+
+  
+  <div class="toggle sidebar-toggle" role="button">
+    <span class="toggle-line"></span>
+    <span class="toggle-line"></span>
+    <span class="toggle-line"></span>
+  </div>
+  <div class="sidebar-dimmer"></div>
+  <div class="back-to-top" role="button" aria-label="返回顶部">
+    <i class="fa fa-arrow-up fa-lg"></i>
+    <span>0%</span>
+  </div>
+
+<noscript>
+  <div class="noscript-warning">Theme NexT works best with JavaScript enabled</div>
+</noscript>
+
+</body>
+</html>

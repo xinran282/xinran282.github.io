@@ -1,0 +1,322 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+<meta name="viewport" content="width=device-width">
+<meta name="theme-color" content="#222" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#222" media="(prefers-color-scheme: dark)"><meta name="generator" content="Hexo 8.1.2">
+
+  <link rel="apple-touch-icon" sizes="180x180" href="/images/apple-touch-icon-next.png">
+  <link rel="icon" type="image/png" sizes="32x32" href="/images/favicon-32x32-next.png">
+  <link rel="icon" type="image/png" sizes="16x16" href="/images/favicon-16x16-next.png">
+  <link rel="mask-icon" href="/images/logo.svg" color="#222">
+
+<link rel="stylesheet" href="/css/main.css">
+
+
+
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.0/css/all.min.css" integrity="sha256-VHqXKFhhMxcpubYf9xiWdCiojEbY9NexQ4jh8AxbvcM=" crossorigin="anonymous">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/3.1.1/animate.min.css" integrity="sha256-PR7ttpcvz8qrF57fur/yAx1qXMFJeJFiA6pSzWi0OIE=" crossorigin="anonymous">
+
+<script class="next-config" data-name="main" type="application/json">{"hostname":"xinran282.github.io","root":"/","images":"/images","scheme":"Muse","darkmode":true,"version":"8.29.0","exturl":false,"sidebar":{"position":"left","width_expanded":320,"width_dual_column":240,"display":"post","padding":18,"offset":12},"hljswrap":true,"codeblock":{"theme":{"light":"default","dark":"tomorrow-night-blue"},"prism":{"light":"prism","dark":"prism-dark"},"copy_button":{"enable":true,"style":null,"show_result":true},"fold":{"enable":false,"height":500},"language":false},"bookmark":{"enable":false,"color":"#222","save":"auto"},"mediumzoom":false,"pangu":false,"comments":{"style":"tabs","active":null,"storage":true,"lazyload":false,"nav":null},"stickytabs":false,"motion":{"enable":true,"async":false,"duration":200,"transition":{"menu_item":"fadeInDown","post_block":"fadeIn","post_header":"fadeInDown","post_body":"fadeInDown","coll_header":"fadeInLeft","sidebar":"fadeInUp"}},"i18n":{"placeholder":"搜索...","empty":"没有找到任何搜索结果：${query}","hits_time":"找到 ${hits} 个搜索结果（用时 ${time} 毫秒）","hits":"找到 ${hits} 个搜索结果"}}</script><script src="/js/config.js" defer></script>
+
+    <meta name="description" content="DeepSeek Super-agent：一个主动工作的编程智能体原型DeepSeek 的“Super-agent”更准确地说是 dsh-superagent 研究原型，不是已经面向所有人交付的正式产品。它试着把编程智能体从“等人打开对话框、交代一次任务”推进到团队的日常协作里：接收 GitHub（可选飞书）中的请求，判断能不能接、该不该接，再在独立会话和目录中做事，把结果带回原来的讨论。仓库 R">
+<meta property="og:type" content="article">
+<meta property="og:title" content="DeepSeek Super-agent：一个主动工作的编程智能体原型">
+<meta property="og:url" content="https://xinran282.github.io/2026/11/02/DeepSeek%20Super-agent%EF%BC%9A%E4%B8%80%E4%B8%AA%E4%B8%BB%E5%8A%A8%E5%B7%A5%E4%BD%9C%E7%9A%84%E7%BC%96%E7%A8%8B%E6%99%BA%E8%83%BD%E4%BD%93%E5%8E%9F%E5%9E%8B/index.html">
+<meta property="og:site_name" content="欣然的备忘录">
+<meta property="og:description" content="DeepSeek Super-agent：一个主动工作的编程智能体原型DeepSeek 的“Super-agent”更准确地说是 dsh-superagent 研究原型，不是已经面向所有人交付的正式产品。它试着把编程智能体从“等人打开对话框、交代一次任务”推进到团队的日常协作里：接收 GitHub（可选飞书）中的请求，判断能不能接、该不该接，再在独立会话和目录中做事，把结果带回原来的讨论。仓库 R">
+<meta property="og:locale" content="zh_CN">
+<meta property="article:published_time" content="2026-11-02T07:06:08.000Z">
+<meta property="article:modified_time" content="2026-11-02T07:06:54.928Z">
+<meta property="article:author" content="欣然">
+<meta property="article:tag" content="DeepSeek">
+<meta property="article:tag" content="Super-agent">
+<meta property="article:tag" content="多智能体协作">
+<meta property="article:tag" content="编程智能体">
+<meta name="twitter:card" content="summary">
+
+
+<link rel="canonical" href="https://xinran282.github.io/2026/11/02/DeepSeek%20Super-agent%EF%BC%9A%E4%B8%80%E4%B8%AA%E4%B8%BB%E5%8A%A8%E5%B7%A5%E4%BD%9C%E7%9A%84%E7%BC%96%E7%A8%8B%E6%99%BA%E8%83%BD%E4%BD%93%E5%8E%9F%E5%9E%8B/">
+
+
+<script class="next-config" data-name="page" type="application/json">{"sidebar":"","isHome":false,"isPost":true,"lang":"zh-CN","comments":true,"permalink":"https://xinran282.github.io/2026/11/02/DeepSeek%20Super-agent%EF%BC%9A%E4%B8%80%E4%B8%AA%E4%B8%BB%E5%8A%A8%E5%B7%A5%E4%BD%9C%E7%9A%84%E7%BC%96%E7%A8%8B%E6%99%BA%E8%83%BD%E4%BD%93%E5%8E%9F%E5%9E%8B/","path":"2026/11/02/DeepSeek Super-agent：一个主动工作的编程智能体原型/","title":"DeepSeek Super-agent：一个主动工作的编程智能体原型"}</script>
+
+<script class="next-config" data-name="calendar" type="application/json">""</script>
+<title>DeepSeek Super-agent：一个主动工作的编程智能体原型 | 欣然的备忘录</title>
+  
+
+
+
+
+
+
+
+
+  
+<script src="/js/utils.js" defer></script><script src="/js/motion.js" defer></script><script src="/js/sidebar.js" defer></script><script src="/js/next-boot.js" defer></script>
+
+  
+
+
+
+
+
+
+  
+
+
+
+
+
+  <noscript>
+    <link rel="stylesheet" href="/css/noscript.css">
+  </noscript>
+</head>
+
+<body itemscope itemtype="http://schema.org/WebPage" class="use-motion">
+  <div class="headband"></div>
+
+  <main class="main">
+    <div class="column">
+      <header class="header" itemscope itemtype="http://schema.org/WPHeader"><div class="site-brand-container">
+  <div class="site-nav-toggle">
+    <div class="toggle" aria-label="切换导航栏" role="button">
+        <span class="toggle-line"></span>
+        <span class="toggle-line"></span>
+        <span class="toggle-line"></span>
+    </div>
+  </div>
+
+  <div class="site-meta">
+
+    <a href="/" class="brand" rel="start">
+      <i class="logo-line"></i>
+      <p class="site-title">欣然的备忘录</p>
+      <i class="logo-line"></i>
+    </a>
+  </div>
+
+  <div class="site-nav-right">
+    <div class="toggle popup-trigger" aria-label="搜索" role="button">
+    </div>
+  </div>
+</div>
+
+
+
+<nav class="site-nav">
+  <ul class="main-menu menu"><li class="menu-item menu-item-home"><a href="/" rel="section"><i class="fa fa-home fa-fw"></i>首页</a></li><li class="menu-item menu-item-tags"><a href="/tags/" rel="section"><i class="fa fa-tags fa-fw"></i>标签</a></li><li class="menu-item menu-item-categories"><a href="/categories/" rel="section"><i class="fa fa-th fa-fw"></i>分类</a></li><li class="menu-item menu-item-archives"><a href="/archives/" rel="section"><i class="fa fa-archive fa-fw"></i>归档</a></li>
+  </ul>
+</nav>
+
+
+
+
+</header>
+        
+  
+  <aside class="sidebar">
+
+    <div class="sidebar-inner sidebar-nav-active sidebar-toc-active">
+      <ul class="sidebar-nav">
+        <li class="sidebar-nav-toc">
+          文章目录
+        </li>
+        <li class="sidebar-nav-overview">
+          站点概览
+        </li>
+      </ul>
+
+      <div class="sidebar-panel-container">
+        <!--noindex-->
+        <div class="post-toc-wrap sidebar-panel">
+            <div class="post-toc animated"><ol class="nav"><li class="nav-item nav-level-1"><a class="nav-link" href="#DeepSeek-Super-agent%EF%BC%9A%E4%B8%80%E4%B8%AA%E4%B8%BB%E5%8A%A8%E5%B7%A5%E4%BD%9C%E7%9A%84%E7%BC%96%E7%A8%8B%E6%99%BA%E8%83%BD%E4%BD%93%E5%8E%9F%E5%9E%8B"><span class="nav-number">1.</span> <span class="nav-text">DeepSeek Super-agent：一个主动工作的编程智能体原型</span></a><ol class="nav-child"><li class="nav-item nav-level-2"><a class="nav-link" href="#%E5%AE%83%E5%88%B0%E5%BA%95%E6%9B%BF%E4%BA%BA%E5%81%9A%E4%BB%80%E4%B9%88"><span class="nav-number">1.1.</span> <span class="nav-text">它到底替人做什么</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E4%B8%BA%E4%BB%80%E4%B9%88%E8%A6%81%E6%9C%89%E8%B7%AF%E7%94%B1%E5%92%8C%E6%89%A7%E8%A1%8C%E4%B8%A4%E5%B1%82"><span class="nav-number">1.2.</span> <span class="nav-text">为什么要有路由和执行两层</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E4%B8%8E-DeepSeek-Harness-%E6%98%AF%E4%BB%80%E4%B9%88%E5%85%B3%E7%B3%BB"><span class="nav-number">1.3.</span> <span class="nav-text">与 DeepSeek Harness 是什么关系</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E7%9C%9F%E6%AD%A3%E5%80%BC%E5%BE%97%E5%85%B3%E6%B3%A8%E7%9A%84%E5%9C%B0%E6%96%B9"><span class="nav-number">1.4.</span> <span class="nav-text">真正值得关注的地方</span></a></li></ol></li></ol></div>
+        </div>
+        <!--/noindex-->
+
+        <div class="site-overview-wrap sidebar-panel">
+          <div class="site-author animated" itemprop="author" itemscope itemtype="http://schema.org/Person">
+    <img class="site-author-image" itemprop="image" alt="欣然"
+      src="/images/avatar.jpg">
+  <p class="site-author-name" itemprop="name">欣然</p>
+  <div class="site-description" itemprop="description"></div>
+</div>
+<div class="site-state-wrap animated">
+  <nav class="site-state">
+      <div class="site-state-item site-state-posts">
+        <a href="/archives/">
+          <span class="site-state-item-count">54</span>
+          <span class="site-state-item-name">日志</span>
+        </a>
+      </div>
+      <div class="site-state-item site-state-categories">
+          <a href="/categories/">
+        <span class="site-state-item-count">19</span>
+        <span class="site-state-item-name">分类</span></a>
+      </div>
+      <div class="site-state-item site-state-tags">
+          <a href="/tags/">
+        <span class="site-state-item-count">164</span>
+        <span class="site-state-item-name">标签</span></a>
+      </div>
+  </nav>
+</div>
+
+        </div>
+      </div>
+    </div>
+
+    
+  </aside>
+
+
+    </div>
+
+    <div class="main-inner post posts-expand">
+
+
+  
+
+
+<div class="post-block">
+  
+  
+
+  <article itemscope itemtype="http://schema.org/Article" class="post-content" lang="zh-CN">
+    <link itemprop="mainEntityOfPage" href="https://xinran282.github.io/2026/11/02/DeepSeek%20Super-agent%EF%BC%9A%E4%B8%80%E4%B8%AA%E4%B8%BB%E5%8A%A8%E5%B7%A5%E4%BD%9C%E7%9A%84%E7%BC%96%E7%A8%8B%E6%99%BA%E8%83%BD%E4%BD%93%E5%8E%9F%E5%9E%8B/">
+
+    <span hidden itemprop="author" itemscope itemtype="http://schema.org/Person">
+      <meta itemprop="image" content="/images/avatar.jpg">
+      <meta itemprop="name" content="欣然">
+    </span>
+
+    <span hidden itemprop="publisher" itemscope itemtype="http://schema.org/Organization">
+      <meta itemprop="name" content="欣然的备忘录">
+      <meta itemprop="description" content="">
+    </span>
+
+    <span hidden itemprop="post" itemscope itemtype="http://schema.org/CreativeWork">
+      <meta itemprop="name" content="DeepSeek Super-agent：一个主动工作的编程智能体原型 | 欣然的备忘录">
+      <meta itemprop="description" content="">
+    </span>
+      <header class="post-header">
+        <h1 class="post-title" itemprop="name headline">
+          DeepSeek Super-agent：一个主动工作的编程智能体原型
+        </h1>
+
+        <div class="post-meta-container">
+          <div class="post-meta">
+    <span class="post-meta-item">
+      <span class="post-meta-item-icon">
+        <i class="far fa-calendar"></i>
+      </span>
+      <span class="post-meta-item-text">发表于</span>
+      
+
+      <time title="创建时间：2026-11-02 15:06:08 / 修改时间：15:06:54" itemprop="dateCreated datePublished" datetime="2026-11-02T15:06:08+08:00">2026-11-02</time>
+    </span>
+    <span class="post-meta-item">
+      <span class="post-meta-item-icon">
+        <i class="far fa-folder"></i>
+      </span>
+      <span class="post-meta-item-text">分类于</span>
+        <span itemprop="about" itemscope itemtype="http://schema.org/Thing">
+          <a href="/categories/%E4%BA%BA%E5%B7%A5%E6%99%BA%E8%83%BD/" itemprop="url" rel="index"><span itemprop="name">人工智能</span></a>
+        </span>
+    </span>
+
+  
+</div>
+
+        </div>
+      </header>
+
+    
+    
+    
+    <div class="post-body" itemprop="articleBody"><h1 id="DeepSeek-Super-agent：一个主动工作的编程智能体原型"><a href="#DeepSeek-Super-agent：一个主动工作的编程智能体原型" class="headerlink" title="DeepSeek Super-agent：一个主动工作的编程智能体原型"></a>DeepSeek Super-agent：一个主动工作的编程智能体原型</h1><p>DeepSeek 的“Super-agent”更准确地说是 <a target="_blank" rel="noopener" href="https://github.com/deepseek-ai/dsh-superagent-prototype">dsh-superagent 研究原型</a>，不是已经面向所有人交付的正式产品。它试着把编程智能体从“等人打开对话框、交代一次任务”推进到团队的日常协作里：接收 GitHub（可选飞书）中的请求，判断能不能接、该不该接，再在独立会话和目录中做事，把结果带回原来的讨论。仓库 README 明确提醒：公开代码仅供研究参考，可能有错误，与内部实现和设计文章所述系统也并不完全相同。</p>
+<h2 id="它到底替人做什么"><a href="#它到底替人做什么" class="headerlink" title="它到底替人做什么"></a>它到底替人做什么</h2><p>设想一条 GitHub 讨论里有人请智能体修复问题。系统先识别消息来自哪个会话、发起人有没有权限，以及是否已有相关工作；确认接单后建立工作项，交给执行会话处理。执行者可以读代码、修改文件、运行命令和测试，最后报告结果，必要时提交可供审查的 Pull Request。遇到设计决定或权限边界，就停下来问人，而不是假装已经完成。<a target="_blank" rel="noopener" href="https://github.com/deepseek-ai/dsh-superagent-prototype/blob/main/README.md">项目 README</a>描述了这条基本路径。</p>
+<p>这里的“主动”不等于随意巡查仓库、自动开一堆 PR。项目的<a target="_blank" rel="noopener" href="https://github.com/deepseek-ai/dsh-superagent-prototype/blob/main/docs/000-philosophy.md">设计原则</a>规定：有人明确提出请求，或者团队事先写下允许主动工作的规则，才能行动；未经请求的工作先以只记录拟执行动作的方式观察。它也要求智能体在确认接单后尽量安静，只有结果可用、需要人决策或任务失败时才再次打扰团队。</p>
+<h2 id="为什么要有路由和执行两层"><a href="#为什么要有路由和执行两层" class="headerlink" title="为什么要有路由和执行两层"></a>为什么要有路由和执行两层</h2><p>一个持续接收消息的智能体，不能把每条评论都当作新任务。这个原型把外部事件整理成 Trigger，再按会话和已有工作项判断：忽略、附到现有任务、停止，还是接受为新任务。主会话负责这类分流与协调；具体编码落在各自的执行会话。项目的<a target="_blank" rel="noopener" href="https://github.com/deepseek-ai/dsh-superagent-prototype/blob/main/docs/007-architecture.md">架构文档</a>把事件接入、评估、工作项、执行和回复拆成不同部件，并用状态与记录串起它们。</p>
+<p>可以把它理解成一个值班的协调者和若干按任务工作的执行者。协调者不该被一次漫长的测试阻塞；执行者也不该拿着一条评论就越过授权边界对外发言。这样的分工是对长期运行、多个请求同时到来这一问题的工程回答，不是“模型自己变得无所不能”的证据。</p>
+<h2 id="与-DeepSeek-Harness-是什么关系"><a href="#与-DeepSeek-Harness-是什么关系" class="headerlink" title="与 DeepSeek Harness 是什么关系"></a>与 DeepSeek Harness 是什么关系</h2><p><a target="_blank" rel="noopener" href="https://www.deepseek.com/en/harness/">DeepSeek Harness</a>是公开预览中的开源智能体运行环境，支持桌面和 Web 使用，并通过插件扩展能力。dsh-superagent 则是装在这套环境里的一个面向单个 GitHub 仓库的编程协作原型。两者不能混称：前者是运行平台，后者是具体的研究项目；后者也并非 DeepSeek 官方已经推出的正式 Super-agent 产品。</p>
+<p>如果想试用，仓库提供 <a target="_blank" rel="noopener" href="https://github.com/deepseek-ai/dsh-superagent-prototype/blob/main/SETUP.md">SETUP.md</a>，但部署涉及账号、来源、权限与环境配置。更稳妥的顺序是先在小范围授权名单和低风险仓库里观察它会接什么任务、会发什么消息，再逐步开放主动执行。项目自己也建议从窄范围开始，并由操作者对智能体以团队账号发出的内容负责。</p>
+<h2 id="真正值得关注的地方"><a href="#真正值得关注的地方" class="headerlink" title="真正值得关注的地方"></a>真正值得关注的地方</h2><p>这个原型有意思的地方，不是给一次性代码生成换了个更响亮的名字，而是把“何时接活、谁有权提出请求、何时需要人介入、怎样回到原会话”作为系统的一部分。对团队来说，节省注意力可能比增加任务数量更重要。</p>
+<p>但这仍是设计方向和研究代码。公开资料能说明它的意图与实现轮廓，不能证明它在任意仓库都可靠，更不能据此推断已经具备无人监管的生产级自治能力。读它时，先看授权、工作项状态和回复规则，再看智能体能写多少代码，可能更接近项目真正想解决的问题。</p>
+
+    </div>
+
+    
+    
+    
+
+    <footer class="post-footer">
+          <div class="post-tags">
+              <a href="/tags/DeepSeek/" rel="tag"># DeepSeek</a>
+              <a href="/tags/Super-agent/" rel="tag"># Super-agent</a>
+              <a href="/tags/%E7%BC%96%E7%A8%8B%E6%99%BA%E8%83%BD%E4%BD%93/" rel="tag"># 编程智能体</a>
+              <a href="/tags/%E5%A4%9A%E6%99%BA%E8%83%BD%E4%BD%93%E5%8D%8F%E4%BD%9C/" rel="tag"># 多智能体协作</a>
+          </div>
+
+        
+
+          <div class="post-nav">
+            <div class="post-nav-item">
+                <a href="/2026/10/28/visualize%20%E4%BD%BF%E7%94%A8%E6%8C%87%E5%8D%97%EF%BC%9A%E5%9C%A8%E5%AF%B9%E8%AF%9D%E9%87%8C%E7%9C%8B%E6%87%82%E5%85%B3%E7%B3%BB%E4%B8%8E%E5%8F%98%E5%8C%96/" rel="prev" title="visualize 使用指南：在对话里看懂关系与变化">
+                  <i class="fa fa-angle-left"></i> visualize 使用指南：在对话里看懂关系与变化
+                </a>
+            </div>
+            <div class="post-nav-item">
+                <a href="/2026/11/05/claude-mem%EF%BC%9A%E8%AE%A9%20Claude%20Code%20%E6%89%BE%E5%9B%9E%E8%B7%A8%E4%BC%9A%E8%AF%9D%E7%9A%84%E9%A1%B9%E7%9B%AE%E8%AE%B0%E5%BF%86/" rel="next" title="claude-mem：让 Claude Code 找回跨会话的项目记忆">
+                  claude-mem：让 Claude Code 找回跨会话的项目记忆 <i class="fa fa-angle-right"></i>
+                </a>
+            </div>
+          </div>
+    </footer>
+  </article>
+</div>
+
+
+
+
+
+
+</div>
+  </main>
+
+  <footer class="footer">
+    <div class="footer-inner">
+
+  <div class="copyright">
+    &copy; 2022 – 
+    <span itemprop="copyrightYear">2026</span>
+    <span class="with-love">
+      <i class="fa fa-user"></i>
+    </span>
+    <span class="author" itemprop="copyrightHolder">true</span>
+  </div>
+  <div class="powered-by">由 <a href="https://hexo.io/" rel="noopener" target="_blank">Hexo</a> & <a href="https://theme-next.js.org/muse/" rel="noopener" target="_blank">NexT.Muse</a> 强力驱动
+  </div>
+
+    </div>
+  </footer>
+
+  
+  <div class="toggle sidebar-toggle" role="button">
+    <span class="toggle-line"></span>
+    <span class="toggle-line"></span>
+    <span class="toggle-line"></span>
+  </div>
+  <div class="sidebar-dimmer"></div>
+  <div class="back-to-top" role="button" aria-label="返回顶部">
+    <i class="fa fa-arrow-up fa-lg"></i>
+    <span>0%</span>
+  </div>
+
+<noscript>
+  <div class="noscript-warning">Theme NexT works best with JavaScript enabled</div>
+</noscript>
+
+</body>
+</html>

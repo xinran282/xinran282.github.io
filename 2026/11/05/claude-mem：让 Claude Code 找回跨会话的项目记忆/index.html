@@ -1,0 +1,436 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+<meta name="viewport" content="width=device-width">
+<meta name="theme-color" content="#222" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#222" media="(prefers-color-scheme: dark)"><meta name="generator" content="Hexo 8.1.2">
+
+  <link rel="apple-touch-icon" sizes="180x180" href="/images/apple-touch-icon-next.png">
+  <link rel="icon" type="image/png" sizes="32x32" href="/images/favicon-32x32-next.png">
+  <link rel="icon" type="image/png" sizes="16x16" href="/images/favicon-16x16-next.png">
+  <link rel="mask-icon" href="/images/logo.svg" color="#222">
+
+<link rel="stylesheet" href="/css/main.css">
+
+
+
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.0/css/all.min.css" integrity="sha256-VHqXKFhhMxcpubYf9xiWdCiojEbY9NexQ4jh8AxbvcM=" crossorigin="anonymous">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/3.1.1/animate.min.css" integrity="sha256-PR7ttpcvz8qrF57fur/yAx1qXMFJeJFiA6pSzWi0OIE=" crossorigin="anonymous">
+
+<script class="next-config" data-name="main" type="application/json">{"hostname":"xinran282.github.io","root":"/","images":"/images","scheme":"Muse","darkmode":true,"version":"8.29.0","exturl":false,"sidebar":{"position":"left","width_expanded":320,"width_dual_column":240,"display":"post","padding":18,"offset":12},"hljswrap":true,"codeblock":{"theme":{"light":"default","dark":"tomorrow-night-blue"},"prism":{"light":"prism","dark":"prism-dark"},"copy_button":{"enable":true,"style":null,"show_result":true},"fold":{"enable":false,"height":500},"language":false},"bookmark":{"enable":false,"color":"#222","save":"auto"},"mediumzoom":false,"pangu":false,"comments":{"style":"tabs","active":null,"storage":true,"lazyload":false,"nav":null},"stickytabs":false,"motion":{"enable":true,"async":false,"duration":200,"transition":{"menu_item":"fadeInDown","post_block":"fadeIn","post_header":"fadeInDown","post_body":"fadeInDown","coll_header":"fadeInLeft","sidebar":"fadeInUp"}},"i18n":{"placeholder":"搜索...","empty":"没有找到任何搜索结果：${query}","hits_time":"找到 ${hits} 个搜索结果（用时 ${time} 毫秒）","hits":"找到 ${hits} 个搜索结果"}}</script><script src="/js/config.js" defer></script>
+
+    <meta name="description" content="从记录、摘要到按需检索，理解 claude-mem 如何延续项目上下文，以及使用时的成本、隐私和准确性边界。">
+<meta property="og:type" content="article">
+<meta property="og:title" content="claude-mem：让 Claude Code 找回跨会话的项目记忆">
+<meta property="og:url" content="https://xinran282.github.io/2026/11/05/claude-mem%EF%BC%9A%E8%AE%A9%20Claude%20Code%20%E6%89%BE%E5%9B%9E%E8%B7%A8%E4%BC%9A%E8%AF%9D%E7%9A%84%E9%A1%B9%E7%9B%AE%E8%AE%B0%E5%BF%86/index.html">
+<meta property="og:site_name" content="欣然的备忘录">
+<meta property="og:description" content="从记录、摘要到按需检索，理解 claude-mem 如何延续项目上下文，以及使用时的成本、隐私和准确性边界。">
+<meta property="og:locale" content="zh_CN">
+<meta property="article:published_time" content="2026-11-05T03:28:50.000Z">
+<meta property="article:modified_time" content="2026-11-05T03:31:03.335Z">
+<meta property="article:author" content="欣然">
+<meta property="article:tag" content="Claude Code">
+<meta property="article:tag" content="MCP">
+<meta property="article:tag" content="claude-mem">
+<meta property="article:tag" content="上下文工程">
+<meta property="article:tag" content="持久记忆">
+<meta name="twitter:card" content="summary">
+
+
+<link rel="canonical" href="https://xinran282.github.io/2026/11/05/claude-mem%EF%BC%9A%E8%AE%A9%20Claude%20Code%20%E6%89%BE%E5%9B%9E%E8%B7%A8%E4%BC%9A%E8%AF%9D%E7%9A%84%E9%A1%B9%E7%9B%AE%E8%AE%B0%E5%BF%86/">
+
+
+<script class="next-config" data-name="page" type="application/json">{"sidebar":"","isHome":false,"isPost":true,"lang":"zh-CN","comments":true,"permalink":"https://xinran282.github.io/2026/11/05/claude-mem%EF%BC%9A%E8%AE%A9%20Claude%20Code%20%E6%89%BE%E5%9B%9E%E8%B7%A8%E4%BC%9A%E8%AF%9D%E7%9A%84%E9%A1%B9%E7%9B%AE%E8%AE%B0%E5%BF%86/","path":"2026/11/05/claude-mem：让 Claude Code 找回跨会话的项目记忆/","title":"claude-mem：让 Claude Code 找回跨会话的项目记忆"}</script>
+
+<script class="next-config" data-name="calendar" type="application/json">""</script>
+<title>claude-mem：让 Claude Code 找回跨会话的项目记忆 | 欣然的备忘录</title>
+  
+
+
+
+
+
+
+
+
+  
+<script src="/js/utils.js" defer></script><script src="/js/motion.js" defer></script><script src="/js/sidebar.js" defer></script><script src="/js/next-boot.js" defer></script>
+
+  
+
+
+
+
+
+
+  
+
+
+
+
+
+  <noscript>
+    <link rel="stylesheet" href="/css/noscript.css">
+  </noscript>
+</head>
+
+<body itemscope itemtype="http://schema.org/WebPage" class="use-motion">
+  <div class="headband"></div>
+
+  <main class="main">
+    <div class="column">
+      <header class="header" itemscope itemtype="http://schema.org/WPHeader"><div class="site-brand-container">
+  <div class="site-nav-toggle">
+    <div class="toggle" aria-label="切换导航栏" role="button">
+        <span class="toggle-line"></span>
+        <span class="toggle-line"></span>
+        <span class="toggle-line"></span>
+    </div>
+  </div>
+
+  <div class="site-meta">
+
+    <a href="/" class="brand" rel="start">
+      <i class="logo-line"></i>
+      <p class="site-title">欣然的备忘录</p>
+      <i class="logo-line"></i>
+    </a>
+  </div>
+
+  <div class="site-nav-right">
+    <div class="toggle popup-trigger" aria-label="搜索" role="button">
+    </div>
+  </div>
+</div>
+
+
+
+<nav class="site-nav">
+  <ul class="main-menu menu"><li class="menu-item menu-item-home"><a href="/" rel="section"><i class="fa fa-home fa-fw"></i>首页</a></li><li class="menu-item menu-item-tags"><a href="/tags/" rel="section"><i class="fa fa-tags fa-fw"></i>标签</a></li><li class="menu-item menu-item-categories"><a href="/categories/" rel="section"><i class="fa fa-th fa-fw"></i>分类</a></li><li class="menu-item menu-item-archives"><a href="/archives/" rel="section"><i class="fa fa-archive fa-fw"></i>归档</a></li>
+  </ul>
+</nav>
+
+
+
+
+</header>
+        
+  
+  <aside class="sidebar">
+
+    <div class="sidebar-inner sidebar-nav-active sidebar-toc-active">
+      <ul class="sidebar-nav">
+        <li class="sidebar-nav-toc">
+          文章目录
+        </li>
+        <li class="sidebar-nav-overview">
+          站点概览
+        </li>
+      </ul>
+
+      <div class="sidebar-panel-container">
+        <!--noindex-->
+        <div class="post-toc-wrap sidebar-panel">
+            <div class="post-toc animated"><ol class="nav"><li class="nav-item nav-level-1"><a class="nav-link" href="#claude-mem%EF%BC%9A%E8%AE%A9-Claude-Code-%E6%89%BE%E5%9B%9E%E8%B7%A8%E4%BC%9A%E8%AF%9D%E7%9A%84%E9%A1%B9%E7%9B%AE%E8%AE%B0%E5%BF%86"><span class="nav-number">1.</span> <span class="nav-text">claude-mem：让 Claude Code 找回跨会话的项目记忆</span></a><ol class="nav-child"><li class="nav-item nav-level-2"><a class="nav-link" href="#%E4%B8%BA%E4%BB%80%E4%B9%88%E4%BB%A3%E7%A0%81%E8%BF%98%E5%9C%A8%EF%BC%8C%E8%83%8C%E6%99%AF%E5%8D%B4%E9%9C%80%E8%A6%81%E9%87%8D%E8%AE%B2"><span class="nav-number">1.1.</span> <span class="nav-text">为什么代码还在，背景却需要重讲</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E4%B8%80%E6%AE%B5%E5%BC%80%E5%8F%91%E7%BB%8F%E5%8E%86%E6%80%8E%E6%A0%B7%E5%8F%98%E6%88%90%E5%8F%AF%E6%A3%80%E7%B4%A2%E7%9A%84%E8%AE%B0%E5%BF%86"><span class="nav-number">1.2.</span> <span class="nav-text">一段开发经历怎样变成可检索的记忆</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E5%85%88%E7%9C%8B%E7%B4%A2%E5%BC%95%EF%BC%8C%E5%86%8D%E5%8F%96%E8%AF%A6%E6%83%85"><span class="nav-number">1.3.</span> <span class="nav-text">先看索引，再取详情</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E8%AE%B0%E5%BF%86%E6%80%8E%E6%A0%B7%E4%B8%8E%E9%A1%B9%E7%9B%AE%E6%96%87%E6%A1%A3%E9%85%8D%E5%90%88"><span class="nav-number">1.4.</span> <span class="nav-text">记忆怎样与项目文档配合</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E6%9C%AC%E5%9C%B0%E4%BF%9D%E5%AD%98%E3%80%81%E6%A8%A1%E5%9E%8B%E8%B0%83%E7%94%A8%E5%92%8C%E4%BA%91%E5%90%8C%E6%AD%A5%E8%A6%81%E5%88%86%E5%88%AB%E7%9C%8B"><span class="nav-number">1.5.</span> <span class="nav-text">本地保存、模型调用和云同步要分别看</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E5%AE%89%E8%A3%85%E5%89%8D%EF%BC%8C%E5%85%88%E9%80%89%E8%A7%82%E5%AF%9F%E6%A8%A1%E5%9E%8B%E7%9A%84%E6%8F%90%E4%BE%9B%E6%96%B9"><span class="nav-number">1.6.</span> <span class="nav-text">安装前，先选观察模型的提供方</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E7%94%A8%E4%B8%80%E6%AC%A1%E7%9C%9F%E5%AE%9E%E7%9A%84%E8%B7%A8%E4%BC%9A%E8%AF%9D%E4%BB%BB%E5%8A%A1%E8%AF%84%E4%BC%B0"><span class="nav-number">1.7.</span> <span class="nav-text">用一次真实的跨会话任务评估</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E8%B5%84%E6%96%99%E6%9D%A5%E6%BA%90"><span class="nav-number">1.8.</span> <span class="nav-text">资料来源</span></a></li></ol></li></ol></div>
+        </div>
+        <!--/noindex-->
+
+        <div class="site-overview-wrap sidebar-panel">
+          <div class="site-author animated" itemprop="author" itemscope itemtype="http://schema.org/Person">
+    <img class="site-author-image" itemprop="image" alt="欣然"
+      src="/images/avatar.jpg">
+  <p class="site-author-name" itemprop="name">欣然</p>
+  <div class="site-description" itemprop="description"></div>
+</div>
+<div class="site-state-wrap animated">
+  <nav class="site-state">
+      <div class="site-state-item site-state-posts">
+        <a href="/archives/">
+          <span class="site-state-item-count">54</span>
+          <span class="site-state-item-name">日志</span>
+        </a>
+      </div>
+      <div class="site-state-item site-state-categories">
+          <a href="/categories/">
+        <span class="site-state-item-count">19</span>
+        <span class="site-state-item-name">分类</span></a>
+      </div>
+      <div class="site-state-item site-state-tags">
+          <a href="/tags/">
+        <span class="site-state-item-count">164</span>
+        <span class="site-state-item-name">标签</span></a>
+      </div>
+  </nav>
+</div>
+
+        </div>
+      </div>
+    </div>
+
+    
+  </aside>
+
+
+    </div>
+
+    <div class="main-inner post posts-expand">
+
+
+  
+
+
+<div class="post-block">
+  
+  
+
+  <article itemscope itemtype="http://schema.org/Article" class="post-content" lang="zh-CN">
+    <link itemprop="mainEntityOfPage" href="https://xinran282.github.io/2026/11/05/claude-mem%EF%BC%9A%E8%AE%A9%20Claude%20Code%20%E6%89%BE%E5%9B%9E%E8%B7%A8%E4%BC%9A%E8%AF%9D%E7%9A%84%E9%A1%B9%E7%9B%AE%E8%AE%B0%E5%BF%86/">
+
+    <span hidden itemprop="author" itemscope itemtype="http://schema.org/Person">
+      <meta itemprop="image" content="/images/avatar.jpg">
+      <meta itemprop="name" content="欣然">
+    </span>
+
+    <span hidden itemprop="publisher" itemscope itemtype="http://schema.org/Organization">
+      <meta itemprop="name" content="欣然的备忘录">
+      <meta itemprop="description" content="">
+    </span>
+
+    <span hidden itemprop="post" itemscope itemtype="http://schema.org/CreativeWork">
+      <meta itemprop="name" content="claude-mem：让 Claude Code 找回跨会话的项目记忆 | 欣然的备忘录">
+      <meta itemprop="description" content="从记录、摘要到按需检索，理解 claude-mem 如何延续项目上下文，以及使用时的成本、隐私和准确性边界。">
+    </span>
+      <header class="post-header">
+        <h1 class="post-title" itemprop="name headline">
+          claude-mem：让 Claude Code 找回跨会话的项目记忆
+        </h1>
+
+        <div class="post-meta-container">
+          <div class="post-meta">
+    <span class="post-meta-item">
+      <span class="post-meta-item-icon">
+        <i class="far fa-calendar"></i>
+      </span>
+      <span class="post-meta-item-text">发表于</span>
+      
+
+      <time title="创建时间：2026-11-05 11:28:50 / 修改时间：11:31:03" itemprop="dateCreated datePublished" datetime="2026-11-05T11:28:50+08:00">2026-11-05</time>
+    </span>
+    <span class="post-meta-item">
+      <span class="post-meta-item-icon">
+        <i class="far fa-folder"></i>
+      </span>
+      <span class="post-meta-item-text">分类于</span>
+        <span itemprop="about" itemscope itemtype="http://schema.org/Thing">
+          <a href="/categories/AI-%E5%B7%A5%E7%A8%8B/" itemprop="url" rel="index"><span itemprop="name">AI 工程</span></a>
+        </span>
+    </span>
+
+  
+</div>
+
+            <div class="post-description">从记录、摘要到按需检索，理解 claude-mem 如何延续项目上下文，以及使用时的成本、隐私和准确性边界。</div>
+        </div>
+      </header>
+
+    
+    
+    
+    <div class="post-body" itemprop="articleBody"><h1 id="claude-mem：让-Claude-Code-找回跨会话的项目记忆"><a href="#claude-mem：让-Claude-Code-找回跨会话的项目记忆" class="headerlink" title="claude-mem：让 Claude Code 找回跨会话的项目记忆"></a>claude-mem：让 Claude Code 找回跨会话的项目记忆</h1><p>换一个 Claude Code 会话，往往又得解释一遍项目背景：昨天为什么放弃某个方案，哪个测试暴露了边界问题，下一步准备改哪里。代码保留下来了，做决定的过程却散落在旧对话里。</p>
+<p><a target="_blank" rel="noopener" href="https://github.com/thedotmack/claude-mem">claude-mem</a> 为这类问题提供了一套持久记忆机制。它通过工具使用记录提取观察、生成会话摘要，再把相关历史提供给后续会话。对于需要反复进入同一个代码库的开发工作，这能减少重新交代背景和重复调查的次数。</p>
+<p>它的效果取决于记录是否准确、检索是否命中，以及旧结论是否仍然适用。下面按这几个环节理解这个项目。</p>
+<h2 id="为什么代码还在，背景却需要重讲"><a href="#为什么代码还在，背景却需要重讲" class="headerlink" title="为什么代码还在，背景却需要重讲"></a>为什么代码还在，背景却需要重讲</h2><p>假设你昨天排查登录失败，发现问题来自旧版客户端的 token 刷新逻辑。你试过两种修改，最后为了兼容旧客户端，保留了现有接口，只调整服务端判断。</p>
+<p>今天打开新会话，模型可以重新读代码，但仅靠当前文件，很难知道昨天为什么这样取舍。它可能再次提出那个已经被否决的接口改造方案。</p>
+<p>这里有两类信息值得分别保存：长期稳定的项目约定，以及开发中逐渐积累的调查结果。前者适合写进 <code>CLAUDE.md</code>、项目文档或架构决策记录；后者包括修复经过、失败尝试和临时发现，逐条手工整理的成本更高。claude-mem 主要帮助收集和找回后一类信息。</p>
+<p>因此，是否值得使用它，可以从一个很具体的问题判断：你是不是经常需要向新的会话复述同一段调查经过？</p>
+<h2 id="一段开发经历怎样变成可检索的记忆"><a href="#一段开发经历怎样变成可检索的记忆" class="headerlink" title="一段开发经历怎样变成可检索的记忆"></a>一段开发经历怎样变成可检索的记忆</h2><p>根据项目的<a target="_blank" rel="noopener" href="https://github.com/thedotmack/claude-mem/blob/d8bf121ae98063e5e3158befff33a9d635c0246b/docs/public/architecture/overview.mdx">架构文档</a>，Claude Code 集成依赖生命周期 hooks、本地 worker 和数据库。主要流程可以概括为：</p>
+<figure class="highlight text"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br></pre></td><td class="code"><pre><span class="line">工具执行记录 → worker 调用模型提取观察 → 保存观察和会话摘要</span><br><span class="line">                                             ↓</span><br><span class="line">新会话加载历史上下文 ← 按需检索相关记录 ← 记忆数据库</span><br></pre></td></tr></table></figure>
+
+<p>在工具调用后，hook 将执行信息交给 worker 处理。模型从中提取结构化的观察；会话停止时，还会生成摘要。后续会话启动时，插件再提供历史上下文，模型也可以搜索更具体的记录。</p>
+<p>这里的“观察”是对一次发现、修改或决策的提炼。例如，“为兼容旧客户端，保留刷新接口的返回格式”，就比整段调试输出更适合日后检索。不过，提炼本身会丢失细节，也可能出现理解偏差。</p>
+<p>各组件的分工并不复杂：</p>
+<table>
+<thead>
+<tr>
+<th>组件</th>
+<th>作用</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>生命周期 hooks</td>
+<td>在会话开始、工具调用后和停止等时机触发记录或召回</td>
+</tr>
+<tr>
+<td>本地 worker</td>
+<td>处理观察、调用摘要模型，并提供检索 API 和查看界面</td>
+</tr>
+<tr>
+<td>SQLite 与 FTS5</td>
+<td>保存会话、观察和摘要，提供全文检索</td>
+</tr>
+<tr>
+<td>可选的 Chroma</td>
+<td>为语义检索提供向量索引</td>
+</tr>
+<tr>
+<td>mem-search 技能或 MCP 工具</td>
+<td>让智能体按需查询已有记忆</td>
+</tr>
+</tbody></table>
+<p>默认数据目录为 <code>~/.claude-mem/</code>，数据库通常位于其中的 <code>claude-mem.db</code>。官方架构文档将 Chroma 标为可选，因此不能把向量数据库当作所有安装方式的必备条件。</p>
+<h2 id="先看索引，再取详情"><a href="#先看索引，再取详情" class="headerlink" title="先看索引，再取详情"></a>先看索引，再取详情</h2><p>历史记录积累得越多，越需要控制每次读入的内容。把所有旧会话塞回上下文，会占用当前任务的空间，也会带入无关信息。</p>
+<p>claude-mem 的<a target="_blank" rel="noopener" href="https://github.com/thedotmack/claude-mem/blob/d8bf121ae98063e5e3158befff33a9d635c0246b/docs/public/progressive-disclosure.mdx">渐进披露设计</a>强调先展示有哪些记忆、读取它们大约需要多少 token，再按需要加载详情。README 给出的搜索流程是：</p>
+<ol>
+<li>用 <code>search</code> 获取紧凑的结果索引，先看标题、ID 等线索。</li>
+<li>用 <code>timeline</code> 查看某条记录前后发生了什么，补上时间背景。</li>
+<li>用 <code>get_observations</code> 批量获取筛选后记录的完整内容。</li>
+</ol>
+<p>继续用登录问题举例。新会话可以先搜索“token 刷新、旧客户端兼容”，确认相关记录后，再读取当时的决策和修复经过。如果需要验证行为，仍要打开当前代码或运行测试。</p>
+<p>这个流程的价值在于控制读取范围。项目 README 宣称，先筛选再取详情可以节省约十倍 token；这是项目方给出的量级描述，不能直接当作所有代码库的实测结果。实际收益会受到记录规模、命中率和读取习惯影响。</p>
+<h2 id="记忆怎样与项目文档配合"><a href="#记忆怎样与项目文档配合" class="headerlink" title="记忆怎样与项目文档配合"></a>记忆怎样与项目文档配合</h2><p>开发记录和正式约定的更新节奏不同，适合放在不同位置。</p>
+<table>
+<thead>
+<tr>
+<th>信息</th>
+<th>更适合的载体</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>项目命令、代码规范、长期约束</td>
+<td><code>CLAUDE.md</code> 或项目文档</td>
+</tr>
+<tr>
+<td>正式架构决策及其适用条件</td>
+<td>ADR、设计文档</td>
+</tr>
+<tr>
+<td>调试经过、已尝试方案、会话进展</td>
+<td>claude-mem 等工作记忆系统</td>
+</tr>
+<tr>
+<td>当前实现和实际行为</td>
+<td>代码、配置、测试结果</td>
+</tr>
+</tbody></table>
+<p>例如，记忆里可能保存着“为了兼容旧客户端，保留旧接口”。几周后旧客户端下线，这条历史仍然真实，但它对新修改的约束已经变了。</p>
+<p>比较稳妥的用法是让记忆带路：先找出当时的理由，再检查当前条件。反复出现、已经确认需要长期遵守的结论，应当补进正式文档。这样后续会话既能查到过程，也有明确的项目约定可依。</p>
+<h2 id="本地保存、模型调用和云同步要分别看"><a href="#本地保存、模型调用和云同步要分别看" class="headerlink" title="本地保存、模型调用和云同步要分别看"></a>本地保存、模型调用和云同步要分别看</h2><p>claude-mem 会在本地保存数据，也可以调用模型生成观察和摘要。<strong>数据库在本机，并不意味着参与处理的内容全程留在本机。</strong></p>
+<p>判断数据会去哪里，需要分别看几条路径：</p>
+<ul>
+<li>本地数据库保存了哪些提示、观察和摘要。</li>
+<li>负责提取观察的模型由谁提供，调用时发送了什么内容。</li>
+<li>是否开启 Cloud Sync，以及是否使用托管记忆或团队服务。</li>
+<li>是否启用了截图保存、图片推理等额外功能。</li>
+</ul>
+<p>当前 README 提供 <code>&lt;private&gt;...&lt;/private&gt;</code> 标签，用于排除敏感内容的存储。这是 claude-mem 的过滤机制，不能据此推断其他工具、模型服务或日志系统也会排除同一段内容。</p>
+<p>截图功能默认关闭。README 还区分了截图的本地保存、开启云同步后的上传，以及单独开启的图片推理，三者需要分别检查。官方配置文档说明，Cloud Sync 会上传观察正文和完整提示文本；不能因为某个云端页面只显示标题，就认为只有标题离开了机器。</p>
+<p>开源许可也有相应边界：当前仓库标注 Apache-2.0，<a target="_blank" rel="noopener" href="https://github.com/thedotmack/claude-mem/blob/d8bf121ae98063e5e3158befff33a9d635c0246b/docs/ip-boundary.md">IP 边界文档</a>另列出托管云、团队与企业功能等商业或私有区域。评估时应分别确认核心代码许可和所选服务的条款。</p>
+<h2 id="安装前，先选观察模型的提供方"><a href="#安装前，先选观察模型的提供方" class="headerlink" title="安装前，先选观察模型的提供方"></a>安装前，先选观察模型的提供方</h2><p>当前 README 的通用安装入口是：</p>
+<figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">npx claude-mem install</span><br></pre></td></tr></table></figure>
+
+<p>交互式安装包含账号和记忆提供方的选择，并介绍了托管 observer 的试用。安装时应留意所选 provider、试用结束后的处理方式，以及费用由哪个账号承担。</p>
+<p>如果希望使用自己的 Anthropic 方案，官方安装文档给出了明确参数：</p>
+<figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">npx claude-mem install --provider claude</span><br></pre></td></tr></table></figure>
+
+<p>该参数可以跳过登录步骤，记忆处理会使用你的 Anthropic 方案额度。它仍涉及模型调用，不能据此称为完全离线运行。</p>
+<p>也可以在 Claude Code 内通过插件市场安装：</p>
+<figure class="highlight text"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br></pre></td><td class="code"><pre><span class="line">/plugin marketplace add thedotmack/claude-mem</span><br><span class="line">/plugin install claude-mem</span><br></pre></td></tr></table></figure>
+
+<p>安装后重启 Claude Code。官方文档提醒，只运行 <code>npm install -g claude-mem</code> 得到的是 SDK／库，不会完成插件 hooks 和 worker 的配置。</p>
+<p>环境要求应以所装版本为准。本次核对的 <code>package.json</code> 将 Node.js 要求写为 <code>^20.19.0 || &gt;=22.12.0</code>，比 README 的“20+”更具体；安装文档还要求 Claude Code 2.1.139 或更高版本，以支持当前 hooks 的命令参数形式。</p>
+<p>Windows 的日常生命周期 hooks 直接调用 launcher，无需 Git Bash。安装后应重启终端或 IDE，让新的用户 Path 生效；若捕获没有工作，可以运行 <code>npx claude-mem doctor</code> 检查。</p>
+<p>需要中文观察和摘要时，可在 <code>~/.claude-mem/settings.json</code> 中合并以下设置，再按文档重启 Claude Code：</p>
+<figure class="highlight json"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br></pre></td><td class="code"><pre><span class="line"><span class="punctuation">&#123;</span></span><br><span class="line">  <span class="attr">&quot;CLAUDE_MEM_MODE&quot;</span><span class="punctuation">:</span> <span class="string">&quot;code--zh&quot;</span></span><br><span class="line"><span class="punctuation">&#125;</span></span><br></pre></td></tr></table></figure>
+
+<p>查看记录时，使用 worker 启动时打印的地址，记忆与设置界面位于 <code>/viewer</code>。端口可以配置，不宜照搬旧教程中的固定地址。</p>
+<h2 id="用一次真实的跨会话任务评估"><a href="#用一次真实的跨会话任务评估" class="headerlink" title="用一次真实的跨会话任务评估"></a>用一次真实的跨会话任务评估</h2><p>claude-mem 更适合长期维护、反复调试的项目。短暂的一次性任务未必需要额外的记录和摘要流程；如果项目约定已经整理得很清楚，也可以先观察现有文档是否够用。</p>
+<p>试用时可以做一个小验证：完成一次真实修复，确认查看界面记录了发现和决策；再开新会话，询问“上次为什么采用这个方案”，检查它是否找到了正确历史，以及是否保留了当时的适用条件。这个测试能观察召回质量，不能代表长期效果。</p>
+<p>同时看看摘要生成消耗了多少额度，以及被召回的内容是否帮助了当前任务。节省检索时的 token 与生成记忆的成本，需要放在一起算。</p>
+<p>如果新会话能准确找回上次排查的理由，你便少了一轮重复调查。若它把过时结论当成现行约定，就需要调整记录或检索方式。最值得保留的使用习惯是：让记忆帮你定位过去的证据，再用当前代码和测试判断下一步。</p>
+<h2 id="资料来源"><a href="#资料来源" class="headerlink" title="资料来源"></a>资料来源</h2><p>本文核对日期为 2026 年 11 月 5 日，依据仓库提交 <code>d8bf121ae98063e5e3158befff33a9d635c0246b</code>；该提交的包版本为 <code>15.9.0</code>。本文是基于官方资料的机制解读，未对插件进行安装实测。</p>
+<ul>
+<li><a target="_blank" rel="noopener" href="https://github.com/thedotmack/claude-mem/blob/d8bf121ae98063e5e3158befff33a9d635c0246b/README.md">项目 README</a></li>
+<li><a target="_blank" rel="noopener" href="https://github.com/thedotmack/claude-mem/blob/d8bf121ae98063e5e3158befff33a9d635c0246b/docs/public/architecture/overview.mdx">架构概览</a></li>
+<li><a target="_blank" rel="noopener" href="https://github.com/thedotmack/claude-mem/blob/d8bf121ae98063e5e3158befff33a9d635c0246b/docs/public/progressive-disclosure.mdx">渐进披露设计</a></li>
+<li><a target="_blank" rel="noopener" href="https://github.com/thedotmack/claude-mem/blob/d8bf121ae98063e5e3158befff33a9d635c0246b/docs/public/installation.mdx">安装说明</a></li>
+<li><a target="_blank" rel="noopener" href="https://github.com/thedotmack/claude-mem/blob/d8bf121ae98063e5e3158befff33a9d635c0246b/docs/public/configuration.mdx">配置说明</a></li>
+<li><a target="_blank" rel="noopener" href="https://github.com/thedotmack/claude-mem/blob/d8bf121ae98063e5e3158befff33a9d635c0246b/package.json">运行时要求与包版本</a></li>
+</ul>
+
+    </div>
+
+    
+    
+    
+
+    <footer class="post-footer">
+          <div class="post-tags">
+              <a href="/tags/Claude-Code/" rel="tag"># Claude Code</a>
+              <a href="/tags/MCP/" rel="tag"># MCP</a>
+              <a href="/tags/claude-mem/" rel="tag"># claude-mem</a>
+              <a href="/tags/%E4%B8%8A%E4%B8%8B%E6%96%87%E5%B7%A5%E7%A8%8B/" rel="tag"># 上下文工程</a>
+              <a href="/tags/%E6%8C%81%E4%B9%85%E8%AE%B0%E5%BF%86/" rel="tag"># 持久记忆</a>
+          </div>
+
+        
+
+          <div class="post-nav">
+            <div class="post-nav-item">
+                <a href="/2026/11/02/DeepSeek%20Super-agent%EF%BC%9A%E4%B8%80%E4%B8%AA%E4%B8%BB%E5%8A%A8%E5%B7%A5%E4%BD%9C%E7%9A%84%E7%BC%96%E7%A8%8B%E6%99%BA%E8%83%BD%E4%BD%93%E5%8E%9F%E5%9E%8B/" rel="prev" title="DeepSeek Super-agent：一个主动工作的编程智能体原型">
+                  <i class="fa fa-angle-left"></i> DeepSeek Super-agent：一个主动工作的编程智能体原型
+                </a>
+            </div>
+            <div class="post-nav-item">
+                <a href="/2026/11/05/pstack%EF%BC%9A%E6%8A%8A%20AI%20%E7%BC%96%E7%A8%8B%E7%BB%84%E7%BB%87%E6%88%90%E5%8F%AF%E9%AA%8C%E8%AF%81%E7%9A%84%E5%B7%A5%E7%A8%8B%E6%B5%81%E7%A8%8B/" rel="next" title="pstack：把 AI 编程组织成可验证的工程流程">
+                  pstack：把 AI 编程组织成可验证的工程流程 <i class="fa fa-angle-right"></i>
+                </a>
+            </div>
+          </div>
+    </footer>
+  </article>
+</div>
+
+
+
+
+
+
+</div>
+  </main>
+
+  <footer class="footer">
+    <div class="footer-inner">
+
+  <div class="copyright">
+    &copy; 2022 – 
+    <span itemprop="copyrightYear">2026</span>
+    <span class="with-love">
+      <i class="fa fa-user"></i>
+    </span>
+    <span class="author" itemprop="copyrightHolder">true</span>
+  </div>
+  <div class="powered-by">由 <a href="https://hexo.io/" rel="noopener" target="_blank">Hexo</a> & <a href="https://theme-next.js.org/muse/" rel="noopener" target="_blank">NexT.Muse</a> 强力驱动
+  </div>
+
+    </div>
+  </footer>
+
+  
+  <div class="toggle sidebar-toggle" role="button">
+    <span class="toggle-line"></span>
+    <span class="toggle-line"></span>
+    <span class="toggle-line"></span>
+  </div>
+  <div class="sidebar-dimmer"></div>
+  <div class="back-to-top" role="button" aria-label="返回顶部">
+    <i class="fa fa-arrow-up fa-lg"></i>
+    <span>0%</span>
+  </div>
+
+<noscript>
+  <div class="noscript-warning">Theme NexT works best with JavaScript enabled</div>
+</noscript>
+
+</body>
+</html>

@@ -1,0 +1,951 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+<meta name="viewport" content="width=device-width">
+<meta name="theme-color" content="#222" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#222" media="(prefers-color-scheme: dark)"><meta name="generator" content="Hexo 8.1.2">
+
+  <link rel="apple-touch-icon" sizes="180x180" href="/images/apple-touch-icon-next.png">
+  <link rel="icon" type="image/png" sizes="32x32" href="/images/favicon-32x32-next.png">
+  <link rel="icon" type="image/png" sizes="16x16" href="/images/favicon-16x16-next.png">
+  <link rel="mask-icon" href="/images/logo.svg" color="#222">
+
+<link rel="stylesheet" href="/css/main.css">
+
+
+
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.0/css/all.min.css" integrity="sha256-VHqXKFhhMxcpubYf9xiWdCiojEbY9NexQ4jh8AxbvcM=" crossorigin="anonymous">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/3.1.1/animate.min.css" integrity="sha256-PR7ttpcvz8qrF57fur/yAx1qXMFJeJFiA6pSzWi0OIE=" crossorigin="anonymous">
+
+<script class="next-config" data-name="main" type="application/json">{"hostname":"xinran282.github.io","root":"/","images":"/images","scheme":"Muse","darkmode":true,"version":"8.29.0","exturl":false,"sidebar":{"position":"left","width_expanded":320,"width_dual_column":240,"display":"post","padding":18,"offset":12},"hljswrap":true,"codeblock":{"theme":{"light":"default","dark":"tomorrow-night-blue"},"prism":{"light":"prism","dark":"prism-dark"},"copy_button":{"enable":true,"style":null,"show_result":true},"fold":{"enable":false,"height":500},"language":false},"bookmark":{"enable":false,"color":"#222","save":"auto"},"mediumzoom":false,"pangu":false,"comments":{"style":"tabs","active":null,"storage":true,"lazyload":false,"nav":null},"stickytabs":false,"motion":{"enable":true,"async":false,"duration":200,"transition":{"menu_item":"fadeInDown","post_block":"fadeIn","post_header":"fadeInDown","post_body":"fadeInDown","coll_header":"fadeInLeft","sidebar":"fadeInUp"}},"i18n":{"placeholder":"搜索...","empty":"没有找到任何搜索结果：${query}","hits_time":"找到 ${hits} 个搜索结果（用时 ${time} 毫秒）","hits":"找到 ${hits} 个搜索结果"}}</script><script src="/js/config.js" defer></script>
+
+    <meta name="description" content="基于 Cursor 官方仓库，逐项分析 Pstack 的 35 个工作流技能、24 个工程原则和 22 个任务剧本，解释加载机制、多模型协作、TLA+ 状态检查、验证技能生成与自动交付边界。">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Pstack 插件技能详解：从任务路由到运行验证与自动交付">
+<meta property="og:url" content="https://xinran282.github.io/2026/11/24/Pstack%20%E6%8F%92%E4%BB%B6%E6%8A%80%E8%83%BD%E8%AF%A6%E8%A7%A3%EF%BC%9A%E4%BB%8E%E4%BB%BB%E5%8A%A1%E8%B7%AF%E7%94%B1%E5%88%B0%E8%BF%90%E8%A1%8C%E9%AA%8C%E8%AF%81%E4%B8%8E%E8%87%AA%E5%8A%A8%E4%BA%A4%E4%BB%98/index.html">
+<meta property="og:site_name" content="欣然的备忘录">
+<meta property="og:description" content="基于 Cursor 官方仓库，逐项分析 Pstack 的 35 个工作流技能、24 个工程原则和 22 个任务剧本，解释加载机制、多模型协作、TLA+ 状态检查、验证技能生成与自动交付边界。">
+<meta property="og:locale" content="zh_CN">
+<meta property="article:published_time" content="2026-11-24T01:21:13.000Z">
+<meta property="article:modified_time" content="2026-11-24T01:30:29.049Z">
+<meta property="article:author" content="欣然">
+<meta property="article:tag" content="Agent Skills">
+<meta property="article:tag" content="Cursor">
+<meta property="article:tag" content="Pstack">
+<meta property="article:tag" content="多智能体">
+<meta property="article:tag" content="软件验证">
+<meta name="twitter:card" content="summary">
+
+
+<link rel="canonical" href="https://xinran282.github.io/2026/11/24/Pstack%20%E6%8F%92%E4%BB%B6%E6%8A%80%E8%83%BD%E8%AF%A6%E8%A7%A3%EF%BC%9A%E4%BB%8E%E4%BB%BB%E5%8A%A1%E8%B7%AF%E7%94%B1%E5%88%B0%E8%BF%90%E8%A1%8C%E9%AA%8C%E8%AF%81%E4%B8%8E%E8%87%AA%E5%8A%A8%E4%BA%A4%E4%BB%98/">
+
+
+<script class="next-config" data-name="page" type="application/json">{"sidebar":"","isHome":false,"isPost":true,"lang":"zh-CN","comments":true,"permalink":"https://xinran282.github.io/2026/11/24/Pstack%20%E6%8F%92%E4%BB%B6%E6%8A%80%E8%83%BD%E8%AF%A6%E8%A7%A3%EF%BC%9A%E4%BB%8E%E4%BB%BB%E5%8A%A1%E8%B7%AF%E7%94%B1%E5%88%B0%E8%BF%90%E8%A1%8C%E9%AA%8C%E8%AF%81%E4%B8%8E%E8%87%AA%E5%8A%A8%E4%BA%A4%E4%BB%98/","path":"2026/11/24/Pstack 插件技能详解：从任务路由到运行验证与自动交付/","title":"Pstack 插件技能详解：从任务路由到运行验证与自动交付"}</script>
+
+<script class="next-config" data-name="calendar" type="application/json">""</script>
+<title>Pstack 插件技能详解：从任务路由到运行验证与自动交付 | 欣然的备忘录</title>
+  
+
+
+
+
+
+
+
+
+  
+<script src="/js/utils.js" defer></script><script src="/js/motion.js" defer></script><script src="/js/sidebar.js" defer></script><script src="/js/next-boot.js" defer></script>
+
+  
+
+
+
+
+
+
+  
+
+
+
+
+
+  <noscript>
+    <link rel="stylesheet" href="/css/noscript.css">
+  </noscript>
+</head>
+
+<body itemscope itemtype="http://schema.org/WebPage" class="use-motion">
+  <div class="headband"></div>
+
+  <main class="main">
+    <div class="column">
+      <header class="header" itemscope itemtype="http://schema.org/WPHeader"><div class="site-brand-container">
+  <div class="site-nav-toggle">
+    <div class="toggle" aria-label="切换导航栏" role="button">
+        <span class="toggle-line"></span>
+        <span class="toggle-line"></span>
+        <span class="toggle-line"></span>
+    </div>
+  </div>
+
+  <div class="site-meta">
+
+    <a href="/" class="brand" rel="start">
+      <i class="logo-line"></i>
+      <p class="site-title">欣然的备忘录</p>
+      <i class="logo-line"></i>
+    </a>
+  </div>
+
+  <div class="site-nav-right">
+    <div class="toggle popup-trigger" aria-label="搜索" role="button">
+    </div>
+  </div>
+</div>
+
+
+
+<nav class="site-nav">
+  <ul class="main-menu menu"><li class="menu-item menu-item-home"><a href="/" rel="section"><i class="fa fa-home fa-fw"></i>首页</a></li><li class="menu-item menu-item-tags"><a href="/tags/" rel="section"><i class="fa fa-tags fa-fw"></i>标签</a></li><li class="menu-item menu-item-categories"><a href="/categories/" rel="section"><i class="fa fa-th fa-fw"></i>分类</a></li><li class="menu-item menu-item-archives"><a href="/archives/" rel="section"><i class="fa fa-archive fa-fw"></i>归档</a></li>
+  </ul>
+</nav>
+
+
+
+
+</header>
+        
+  
+  <aside class="sidebar">
+
+    <div class="sidebar-inner sidebar-nav-active sidebar-toc-active">
+      <ul class="sidebar-nav">
+        <li class="sidebar-nav-toc">
+          文章目录
+        </li>
+        <li class="sidebar-nav-overview">
+          站点概览
+        </li>
+      </ul>
+
+      <div class="sidebar-panel-container">
+        <!--noindex-->
+        <div class="post-toc-wrap sidebar-panel">
+            <div class="post-toc animated"><ol class="nav"><li class="nav-item nav-level-2"><a class="nav-link" href="#%E4%B8%80%E3%80%81%E5%85%88%E7%9C%8B%E5%85%A8%E8%B2%8C%EF%BC%9A59-%E4%B8%AA%E6%8A%80%E8%83%BD%E5%88%86%E5%B7%A5%E4%B8%8D%E5%90%8C"><span class="nav-number">1.</span> <span class="nav-text">一、先看全貌：59 个技能分工不同</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E4%BA%8C%E3%80%81%E6%80%8E%E4%B9%88%E7%94%9F%E6%95%88%EF%BC%9A%E6%98%BE%E5%BC%8F%E5%85%A5%E5%8F%A3%E3%80%81%E5%B8%B8%E9%A9%BB%E6%A8%A1%E5%BC%8F%E5%92%8C%E6%8C%89%E9%9C%80%E8%AF%BB%E5%8F%96"><span class="nav-number">2.</span> <span class="nav-text">二、怎么生效：显式入口、常驻模式和按需读取</span></a><ol class="nav-child"><li class="nav-item nav-level-3"><a class="nav-link" href="#%E5%AE%89%E8%A3%85%E4%BB%A5%E5%90%8E%EF%BC%8C%E4%B8%8D%E4%BC%9A%E8%87%AA%E5%8A%A8%E6%89%A7%E8%A1%8C%E5%85%A8%E9%83%A8%E6%8A%80%E8%83%BD"><span class="nav-number">2.1.</span> <span class="nav-text">安装以后，不会自动执行全部技能</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#%E5%BD%93%E5%89%8D%E4%B8%8A%E6%B8%B8%E6%B2%A1%E6%9C%89%E6%B3%A8%E5%86%8C-hook"><span class="nav-number">2.2.</span> <span class="nav-text">当前上游没有注册 hook</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#%E4%B8%BB%E4%BC%9A%E8%AF%9D%E5%92%8C%E5%AD%90%E6%99%BA%E8%83%BD%E4%BD%93%E5%90%84%E6%9C%89%E8%B4%A3%E4%BB%BB"><span class="nav-number">2.3.</span> <span class="nav-text">主会话和子智能体各有责任</span></a></li></ol></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E4%B8%89%E3%80%81%E5%85%A5%E5%8F%A3%E4%B8%8E%E8%A1%A8%E8%BE%BE%EF%BC%9A%E5%85%88%E6%8A%8A%E4%BB%BB%E5%8A%A1%E8%AF%B4%E6%B8%85%E6%A5%9A"><span class="nav-number">3.</span> <span class="nav-text">三、入口与表达：先把任务说清楚</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E5%9B%9B%E3%80%81%E7%90%86%E8%A7%A3%E7%B3%BB%E7%BB%9F%EF%BC%9Ahow%E3%80%81why%E3%80%81teach-%E4%B8%8E-blast-radius"><span class="nav-number">4.</span> <span class="nav-text">四、理解系统：how、why、teach 与 blast-radius</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E4%BA%94%E3%80%81%E8%AE%BE%E8%AE%A1%E4%B8%8E%E5%B9%B6%E8%A1%8C%EF%BC%9Aarchitect%E3%80%81arena%E3%80%81swarm-%E5%90%84%E7%AE%A1%E4%BB%80%E4%B9%88"><span class="nav-number">5.</span> <span class="nav-text">五、设计与并行：architect、arena、swarm 各管什么</span></a><ol class="nav-child"><li class="nav-item nav-level-3"><a class="nav-link" href="#architect-%E5%85%88%E7%A1%AE%E5%AE%9A%E7%BB%93%E6%9E%84"><span class="nav-number">5.1.</span> <span class="nav-text">architect 先确定结构</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#arena-%E6%AF%94%E8%BE%83%E5%90%8C%E4%B8%80%E4%BB%BB%E5%8A%A1%E7%9A%84%E4%B8%8D%E5%90%8C%E5%80%99%E9%80%89"><span class="nav-number">5.2.</span> <span class="nav-text">arena 比较同一任务的不同候选</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#swarm-%E6%B1%87%E6%80%BB%E5%B9%B6%E8%A1%8C%E5%B7%A5%E4%BD%9C%E7%9A%84%E8%A6%86%E7%9B%96%E7%BB%93%E6%9E%9C"><span class="nav-number">5.3.</span> <span class="nav-text">swarm 汇总并行工作的覆盖结果</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#%E9%9A%94%E7%A6%BB%E5%86%99%E5%85%A5%E6%AF%94%E5%A2%9E%E5%8A%A0%E5%B7%A5%E4%BD%9C%E8%80%85%E6%9B%B4%E9%87%8D%E8%A6%81"><span class="nav-number">5.4.</span> <span class="nav-text">隔离写入比增加工作者更重要</span></a></li></ol></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E5%85%AD%E3%80%81%E5%AE%A1%E6%9F%A5%E4%B8%8E%E5%AE%9E%E7%8E%B0%E7%BA%AA%E5%BE%8B%EF%BC%9A%E5%9B%9B%E4%B8%AA%E6%8A%80%E8%83%BD%E7%9A%84%E4%B8%8D%E5%90%8C%E8%BE%B9%E7%95%8C"><span class="nav-number">6.</span> <span class="nav-text">六、审查与实现纪律：四个技能的不同边界</span></a><ol class="nav-child"><li class="nav-item nav-level-3"><a class="nav-link" href="#interrogate-%E5%8F%AA%E6%8A%A5%E5%91%8A%E8%BF%90%E8%A1%8C%E8%AF%81%E5%AE%9E%E7%9A%84%E9%97%AE%E9%A2%98"><span class="nav-number">6.1.</span> <span class="nav-text">interrogate 只报告运行证实的问题</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#tdd-%E7%94%A8%E4%BA%8E%E6%9C%89%E5%AE%9E%E9%99%85%E6%94%B6%E7%9B%8A%E7%9A%84%E5%9B%9E%E5%BD%92%E8%B7%AF%E5%BE%84"><span class="nav-number">6.2.</span> <span class="nav-text">tdd 用于有实际收益的回归路径</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#no-comments-%E6%98%AF%E5%B8%A6%E5%BC%BA%E7%83%88%E5%81%8F%E5%A5%BD%E7%9A%84%E6%B8%85%E7%90%86%E6%B5%81%E7%A8%8B"><span class="nav-number">6.3.</span> <span class="nav-text">no-comments 是带强烈偏好的清理流程</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#typescript-best-practices-%E6%8A%8A%E5%8E%9F%E5%88%99%E8%90%BD%E5%88%B0%E8%AF%AD%E6%B3%95"><span class="nav-number">6.4.</span> <span class="nav-text">typescript-best-practices 把原则落到语法</span></a></li></ol></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E4%B8%83%E3%80%81%E8%BF%90%E8%A1%8C%E6%97%B6%E9%AA%8C%E8%AF%81%EF%BC%9A%E7%94%9F%E6%88%90%E4%B8%8E%E7%BB%B4%E6%8A%A4%E9%A1%B9%E7%9B%AE%E8%87%AA%E5%B7%B1%E7%9A%84%E9%AA%8C%E6%94%B6%E8%83%BD%E5%8A%9B"><span class="nav-number">7.</span> <span class="nav-text">七、运行时验证：生成与维护项目自己的验收能力</span></a><ol class="nav-child"><li class="nav-item nav-level-3"><a class="nav-link" href="#create-verification-skill-%E7%94%9F%E6%88%90%E5%8F%AF%E6%89%A7%E8%A1%8C%E7%9A%84%E9%A1%B9%E7%9B%AE%E6%8A%80%E8%83%BD"><span class="nav-number">7.1.</span> <span class="nav-text">create-verification-skill 生成可执行的项目技能</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#maintain-verification-skill-%E6%A3%80%E6%9F%A5%E6%96%87%E6%A1%A3%E6%9C%89%E6%B2%A1%E6%9C%89%E8%BF%87%E6%9C%9F"><span class="nav-number">7.2.</span> <span class="nav-text">maintain-verification-skill 检查文档有没有过期</span></a></li></ol></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E5%85%AB%E3%80%81%E5%BD%A2%E5%BC%8F%E5%8C%96%E9%AA%8C%E8%AF%81%E4%B8%8E-statechart%EF%BC%9A%E4%BB%8E%E6%80%A7%E8%B4%A8%E5%88%B0%E5%8F%8D%E4%BE%8B%E8%B7%AF%E5%BE%84"><span class="nav-number">8.</span> <span class="nav-text">八、形式化验证与 statechart：从性质到反例路径</span></a><ol class="nav-child"><li class="nav-item nav-level-3"><a class="nav-link" href="#create-formal-verification-skill-%E5%85%88%E9%80%89%E5%80%BC%E5%BE%97%E9%AA%8C%E8%AF%81%E7%9A%84%E6%80%A7%E8%B4%A8"><span class="nav-number">8.1.</span> <span class="nav-text">create-formal-verification-skill 先选值得验证的性质</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#maintain-formal-verification-skill-%E9%98%B2%E6%AD%A2%E6%A8%A1%E5%9E%8B%E6%82%84%E6%82%84%E8%90%BD%E5%90%8E"><span class="nav-number">8.2.</span> <span class="nav-text">maintain-formal-verification-skill 防止模型悄悄落后</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#statechart-%E5%8C%85%E5%90%AB%E5%AE%9E%E9%99%85%E6%A3%80%E6%9F%A5%E7%A8%8B%E5%BA%8F"><span class="nav-number">8.3.</span> <span class="nav-text">statechart 包含实际检查程序</span></a></li></ol></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E4%B9%9D%E3%80%81%E6%80%A7%E8%83%BD%E7%BB%93%E6%9E%9C%EF%BC%9Abenchmark-checklist-%E9%98%B2%E6%AD%A2%E4%BC%98%E5%8C%96%E4%BA%86%E9%94%99%E8%AF%AF%E6%8C%87%E6%A0%87"><span class="nav-number">9.</span> <span class="nav-text">九、性能结果：benchmark-checklist 防止优化了错误指标</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E5%8D%81%E3%80%81%E9%95%BF%E4%BB%BB%E5%8A%A1%E4%B8%8E%E7%BB%8F%E9%AA%8C%E7%A7%AF%E7%B4%AF%EF%BC%9A%E5%85%AD%E4%B8%AA%E6%8A%80%E8%83%BD%E5%88%86%E5%88%AB%E4%BF%9D%E7%95%99%E4%BB%80%E4%B9%88"><span class="nav-number">10.</span> <span class="nav-text">十、长任务与经验积累：六个技能分别保留什么</span></a><ol class="nav-child"><li class="nav-item nav-level-3"><a class="nav-link" href="#recall-%E6%81%A2%E5%A4%8D%E5%B7%A5%E4%BD%9C%E7%8A%B6%E6%80%81%EF%BC%8Cketchup-%E5%B8%AE%E4%BA%BA%E8%B7%9F%E4%B8%8A%E8%BF%9B%E5%BA%A6"><span class="nav-number">10.1.</span> <span class="nav-text">recall 恢复工作状态，ketchup 帮人跟上进度</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#show-me-your-work-%E8%AE%B0%E5%BD%95%E5%8F%AF%E4%BB%A5%E8%BF%BD%E6%9F%A5%E7%9A%84%E5%86%B3%E5%AE%9A"><span class="nav-number">10.2.</span> <span class="nav-text">show-me-your-work 记录可以追查的决定</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#make-bot-ui-%E7%9A%84%E9%80%9A%E7%94%A8%E9%83%A8%E5%88%86%E4%B8%8E%E4%B8%93%E5%B1%9E%E9%83%A8%E5%88%86"><span class="nav-number">10.3.</span> <span class="nav-text">make-bot-ui 的通用部分与专属部分</span></a></li></ol></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E5%8D%81%E4%B8%80%E3%80%81%E6%94%B9%E8%BF%9B%E8%87%AA%E5%B7%B1%E7%9A%84%E6%96%B9%E6%B3%95%EF%BC%9Areflect%E3%80%81correct%E3%80%81automate-me"><span class="nav-number">11.</span> <span class="nav-text">十一、改进自己的方法：reflect、correct、automate-me</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E5%8D%81%E4%BA%8C%E3%80%81%E5%86%99%E4%BD%9C%E4%B8%8E%E8%AF%B4%E6%98%8E%EF%BC%9A%E4%B8%89%E4%B8%AA%E6%8A%80%E8%83%BD%E7%9A%84%E5%B0%BA%E5%BA%A6"><span class="nav-number">12.</span> <span class="nav-text">十二、写作与说明：三个技能的尺度</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E5%8D%81%E4%B8%89%E3%80%8122-%E4%B8%AA%E5%89%A7%E6%9C%AC%E6%80%8E%E6%A0%B7%E7%BB%84%E7%BB%87%E8%BF%99%E4%BA%9B%E6%8A%80%E8%83%BD"><span class="nav-number">13.</span> <span class="nav-text">十三、22 个剧本怎样组织这些技能</span></a><ol class="nav-child"><li class="nav-item nav-level-3"><a class="nav-link" href="#%E7%94%A8%E4%B8%80%E6%AC%A1%E9%87%8D%E8%AF%95%E9%87%8D%E5%A4%8D%E5%86%99%E5%85%A5%E8%AF%B4%E6%98%8E%E7%BB%84%E5%90%88%E6%96%B9%E5%BC%8F"><span class="nav-number">13.1.</span> <span class="nav-text">用一次重试重复写入说明组合方式</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#%E8%87%AA%E5%8A%A8%E4%BA%A4%E4%BB%98%E6%9C%80%E9%87%8D%E8%A7%86%E8%AF%81%E6%8D%AE%E6%98%AF%E5%90%A6%E5%AF%B9%E5%BA%94%E5%BD%93%E5%89%8D%E4%BB%A3%E7%A0%81"><span class="nav-number">13.2.</span> <span class="nav-text">自动交付最重视证据是否对应当前代码</span></a></li></ol></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E5%8D%81%E5%9B%9B%E3%80%8124-%E6%9D%A1%E5%8E%9F%E5%88%99%E5%88%86%E5%88%AB%E7%BA%A6%E6%9D%9F%E5%93%AA%E4%BA%9B%E5%86%B3%E5%AE%9A"><span class="nav-number">14.</span> <span class="nav-text">十四、24 条原则分别约束哪些决定</span></a><ol class="nav-child"><li class="nav-item nav-level-3"><a class="nav-link" href="#%E5%8E%9F%E5%88%99%E4%B9%8B%E9%97%B4%E9%9C%80%E8%A6%81%E7%BB%93%E5%90%88%E8%8C%83%E5%9B%B4%E8%A7%A3%E9%87%8A"><span class="nav-number">14.1.</span> <span class="nav-text">原则之间需要结合范围解释</span></a></li></ol></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E5%8D%81%E4%BA%94%E3%80%81%E6%A8%A1%E5%9E%8B%E9%85%8D%E7%BD%AE%E4%B8%8E%E8%B7%A8%E5%AE%BF%E4%B8%BB%E9%80%82%E9%85%8D"><span class="nav-number">15.</span> <span class="nav-text">十五、模型配置与跨宿主适配</span></a><ol class="nav-child"><li class="nav-item nav-level-3"><a class="nav-link" href="#setup-pstack-%E9%85%8D%E7%9A%84%E6%98%AF%E8%A7%92%E8%89%B2%EF%BC%8C%E4%B8%8D%E6%98%AF%E4%B8%80%E4%B8%AA%E5%85%A8%E5%B1%80%E6%A8%A1%E5%9E%8B"><span class="nav-number">15.1.</span> <span class="nav-text">setup-pstack 配的是角色，不是一个全局模型</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#Cursor-%E4%B8%8E-Claude-Code-%E7%9A%84%E5%85%A5%E5%8F%A3%E4%B8%8D%E5%90%8C"><span class="nav-number">15.2.</span> <span class="nav-text">Cursor 与 Claude Code 的入口不同</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#%E5%AE%8C%E6%95%B4%E6%B5%81%E7%A8%8B%E8%BF%98%E6%9C%89%E5%A4%96%E9%83%A8%E4%BE%9D%E8%B5%96"><span class="nav-number">15.3.</span> <span class="nav-text">完整流程还有外部依赖</span></a></li></ol></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E5%8D%81%E5%85%AD%E3%80%81Benny-%E8%87%AA%E5%8A%A8%E5%8C%96%E6%98%AF%E7%8B%AC%E7%AB%8B%E6%89%A9%E5%B1%95"><span class="nav-number">16.</span> <span class="nav-text">十六、Benny 自动化是独立扩展</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E5%8D%81%E4%B8%83%E3%80%81%E5%93%AA%E4%BA%9B%E9%83%A8%E5%88%86%E6%9C%80%E5%80%BC%E5%BE%97%E5%85%88%E9%87%87%E7%94%A8"><span class="nav-number">17.</span> <span class="nav-text">十七、哪些部分最值得先采用</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E6%BA%90%E7%A0%81%E4%B8%8E%E5%BB%B6%E4%BC%B8%E9%98%85%E8%AF%BB"><span class="nav-number">18.</span> <span class="nav-text">源码与延伸阅读</span></a></li></ol></div>
+        </div>
+        <!--/noindex-->
+
+        <div class="site-overview-wrap sidebar-panel">
+          <div class="site-author animated" itemprop="author" itemscope itemtype="http://schema.org/Person">
+    <img class="site-author-image" itemprop="image" alt="欣然"
+      src="/images/avatar.jpg">
+  <p class="site-author-name" itemprop="name">欣然</p>
+  <div class="site-description" itemprop="description"></div>
+</div>
+<div class="site-state-wrap animated">
+  <nav class="site-state">
+      <div class="site-state-item site-state-posts">
+        <a href="/archives/">
+          <span class="site-state-item-count">54</span>
+          <span class="site-state-item-name">日志</span>
+        </a>
+      </div>
+      <div class="site-state-item site-state-categories">
+          <a href="/categories/">
+        <span class="site-state-item-count">19</span>
+        <span class="site-state-item-name">分类</span></a>
+      </div>
+      <div class="site-state-item site-state-tags">
+          <a href="/tags/">
+        <span class="site-state-item-count">164</span>
+        <span class="site-state-item-name">标签</span></a>
+      </div>
+  </nav>
+</div>
+
+        </div>
+      </div>
+    </div>
+
+    
+  </aside>
+
+
+    </div>
+
+    <div class="main-inner post posts-expand">
+
+
+  
+
+
+<div class="post-block">
+  
+  
+
+  <article itemscope itemtype="http://schema.org/Article" class="post-content" lang="zh-CN">
+    <link itemprop="mainEntityOfPage" href="https://xinran282.github.io/2026/11/24/Pstack%20%E6%8F%92%E4%BB%B6%E6%8A%80%E8%83%BD%E8%AF%A6%E8%A7%A3%EF%BC%9A%E4%BB%8E%E4%BB%BB%E5%8A%A1%E8%B7%AF%E7%94%B1%E5%88%B0%E8%BF%90%E8%A1%8C%E9%AA%8C%E8%AF%81%E4%B8%8E%E8%87%AA%E5%8A%A8%E4%BA%A4%E4%BB%98/">
+
+    <span hidden itemprop="author" itemscope itemtype="http://schema.org/Person">
+      <meta itemprop="image" content="/images/avatar.jpg">
+      <meta itemprop="name" content="欣然">
+    </span>
+
+    <span hidden itemprop="publisher" itemscope itemtype="http://schema.org/Organization">
+      <meta itemprop="name" content="欣然的备忘录">
+      <meta itemprop="description" content="">
+    </span>
+
+    <span hidden itemprop="post" itemscope itemtype="http://schema.org/CreativeWork">
+      <meta itemprop="name" content="Pstack 插件技能详解：从任务路由到运行验证与自动交付 | 欣然的备忘录">
+      <meta itemprop="description" content="基于 Cursor 官方仓库，逐项分析 Pstack 的 35 个工作流技能、24 个工程原则和 22 个任务剧本，解释加载机制、多模型协作、TLA+ 状态检查、验证技能生成与自动交付边界。">
+    </span>
+      <header class="post-header">
+        <h1 class="post-title" itemprop="name headline">
+          Pstack 插件技能详解：从任务路由到运行验证与自动交付
+        </h1>
+
+        <div class="post-meta-container">
+          <div class="post-meta">
+    <span class="post-meta-item">
+      <span class="post-meta-item-icon">
+        <i class="far fa-calendar"></i>
+      </span>
+      <span class="post-meta-item-text">发表于</span>
+      
+
+      <time title="创建时间：2026-11-24 09:21:13 / 修改时间：09:30:29" itemprop="dateCreated datePublished" datetime="2026-11-24T09:21:13+08:00">2026-11-24</time>
+    </span>
+    <span class="post-meta-item">
+      <span class="post-meta-item-icon">
+        <i class="far fa-folder"></i>
+      </span>
+      <span class="post-meta-item-text">分类于</span>
+        <span itemprop="about" itemscope itemtype="http://schema.org/Thing">
+          <a href="/categories/AI-%E5%B7%A5%E7%A8%8B/" itemprop="url" rel="index"><span itemprop="name">AI 工程</span></a>
+        </span>
+    </span>
+
+  
+</div>
+
+            <div class="post-description">基于 Cursor 官方仓库，逐项分析 Pstack 的 35 个工作流技能、24 个工程原则和 22 个任务剧本，解释加载机制、多模型协作、TLA+ 状态检查、验证技能生成与自动交付边界。</div>
+        </div>
+      </header>
+
+    
+    
+    
+    <div class="post-body" itemprop="articleBody"><p>Pstack 把 AI 编程中的工作方法组织成可调用的技能：理解代码、比较设计、实现修改、复现问题、验证行为，最后交付结果。它尤其重视一件事：智能体说“完成了”以后，要有什么证据支持这个判断。</p>
+<p>这套插件由 Lauren Tan 编写，保存在 <a target="_blank" rel="noopener" href="https://github.com/cursor/plugins/tree/main/pstack">Cursor 官方插件仓库</a>。插件清单署名 Lauren Tan，README 以 poteto 自称，并链接到 <a target="_blank" rel="noopener" href="https://x.com/poteto">X 账号 @poteto</a>。它与她在《All Code Is Slop (Except Mine)》中主张的方法一致：先建设可靠的工程环境，再扩大并行和自动化。</p>
+<p>Pstack 把“用哪个方法”“由谁执行”“如何判断正确”分别写清楚。采用它也有成本：多模型比较、运行应用和反复验证都需要工具、环境与时间。下面按源码说明每类技能做什么、怎样组合，以及哪些规则需要结合项目调整。</p>
+<span id="more"></span>
+
+<h2 id="一、先看全貌：59-个技能分工不同"><a href="#一、先看全貌：59-个技能分工不同" class="headerlink" title="一、先看全貌：59 个技能分工不同"></a>一、先看全貌：59 个技能分工不同</h2><p>在本文分析的上游源码中，插件版本为 <code>0.15.48</code>。注册目录 <code>pstack/skills/</code> 下有 59 份 <code>SKILL.md</code>，其中 35 个是工作流或辅助技能，24 个是工程原则。<code>poteto-mode</code> 另有 22 个任务剧本。</p>
+<table>
+<thead>
+<tr>
+<th>组成</th>
+<th>负责什么</th>
+<th>代表文件或技能</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>插件清单</td>
+<td>声明名称、版本、作者和技能、子智能体目录</td>
+<td><code>.cursor-plugin/plugin.json</code></td>
+</tr>
+<tr>
+<td>主入口</td>
+<td>根据目标选剧本，安排步骤，按需读取技能</td>
+<td><code>poteto-mode</code></td>
+</tr>
+<tr>
+<td>工作流技能</td>
+<td>执行一种具体方法，给出约定的产物</td>
+<td><code>arena</code>、<code>interrogate</code>、<code>create-verification-skill</code></td>
+</tr>
+<tr>
+<td>原则技能</td>
+<td>在某类决策发生时提供工程约束</td>
+<td><code>principle-model-the-domain</code> 等</td>
+</tr>
+<tr>
+<td>任务剧本</td>
+<td>将技能串成修 bug、开发功能、发布等流程</td>
+<td><code>playbooks/bug-fix.md</code> 等</td>
+</tr>
+<tr>
+<td>子智能体</td>
+<td>给委派者统一角色、规则和输出范围</td>
+<td><code>poteto-agent</code>、<code>comment-sicko</code></td>
+</tr>
+<tr>
+<td>辅助程序</td>
+<td>完成确定性操作</td>
+<td>PR 观察器、TSV 日志脚本、状态检查工具</td>
+</tr>
+<tr>
+<td>独立自动化素材</td>
+<td>配置后处理 Slack 问题报告</td>
+<td><code>automations/benny/</code></td>
+</tr>
+</tbody></table>
+<p>这里的数量不包含 Benny 目录内的三个技能文件。它们是自动化直接读取的操作说明，没有注册到插件的斜杠命令目录。22 个剧本保存在主入口内部，不能单独作为斜杠技能调用。</p>
+<p>Pstack 没 模型、启动云端代理或操作浏览器，仍取决于宿主。</p>
+<h2 id="二、怎么生效：显式入口、常驻模式和按需读取"><a href="#二、怎么生效：显式入口、常驻模式和按需读取" class="headerlink" title="二、怎么生效：显式入口、常驻模式和按需读取"></a>二、怎么生效：显式入口、常驻模式和按需读取</h2><h3 id="安装以后，不会自动执行全部技能"><a href="#安装以后，不会自动执行全部技能" class="headerlink" title="安装以后，不会自动执行全部技能"></a>安装以后，不会自动执行全部技能</h3><p>源码中，除 <code>setup-pstack</code> 外，其余 58 个技能都设置了 <code>disable-model-invocation: true</code>。这意味着不能仅凭 description 里写了“适用于某任务”，就假定宿主会自动把它加入上下文。</p>
+<p>通常的入口是用户显式调用 <code>/poteto-mode</code>，或者直接调用某个技能。主入口读到任务后选择剧本，再读取剧本需要的技能原文。原则也按需加载：<code>poteto-mode</code> 要求应用某条原则之前，先完整阅读对应的原则文件。</p>
+<p>README 还区分两种使用方式。在 Cursor 的斜杠菜单里选择技能后，普通回车将其附加到一条消息；使用 macOS 的 Option+Enter 或 Windows 的 Alt+Enter，可以把它设为 custom mode，持续保留到退出模式。</p>
+<p>因此，需要分别看清：插件是否安装、技能是否进入本轮上下文，以及是否已设为常驻模式。</p>
+<h3 id="当前上游没有注册-hook"><a href="#当前上游没有注册-hook" class="headerlink" title="当前上游没有注册 hook"></a>当前上游没有注册 hook</h3><p>当前 Pstack 清单注册了 <code>skills</code> 和 <code>agents</code>，没有 hook 字段，Pstack 目录也没有对应 hook 配置。把它概括为“hook 自动注入全部工程纪律”，与这里的上游实现不符。</p>
+<p><code>setup-pstack</code> 会写入一份 always-applied 模型配置规则，但那份文件主要保存各角色的模型选择，不等于把整个 <code>poteto-mode</code> 自动加载到每一轮。</p>
+<h3 id="主会话和子智能体各有责任"><a href="#主会话和子智能体各有责任" class="headerlink" title="主会话和子智能体各有责任"></a>主会话和子智能体各有责任</h3><p>收到 <code>/poteto-mode</code> 的主会话持有剧本、待办列表和委派责任。<code>poteto-agent</code> 是执行具体子任务的包装角色，不替代主会话运行整个流程。</p>
+<p>主入口要求给工作者传入 <code>worker.md</code> 的绝对路径；<code>poteto-agent</code> 还要读取完整的主入口规则。这样，委派出去的任务也能得到工作约束。只把一句“修复这个文件”传给通用子智能体，可能丢失验证与交付要求。</p>
+<p>这属于指令传递机制。它能减少遗漏，但约束能否被遵守，仍要看执行记录和实际产物。</p>
+<h2 id="三、入口与表达：先把任务说清楚"><a href="#三、入口与表达：先把任务说清楚" class="headerlink" title="三、入口与表达：先把任务说清楚"></a>三、入口与表达：先把任务说清楚</h2><p>这一组共有六个技能。它们帮助用户进入流程、明确目标，通常不直接实现功能。</p>
+<table>
+<thead>
+<tr>
+<th>技能</th>
+<th>实际做法与产物</th>
+<th>适合的场景</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><a target="_blank" rel="noopener" href="https://github.com/cursor/plugins/blob/9e278fe4d4ecd8bfe98b1b79bf4be662efb338cc/pstack/skills/setup-pstack/SKILL.md"><code>setup-pstack</code></a></td>
+<td>检测可用模型，选择推理预算，确认角色表，写入模型配置规则</td>
+<td>初次设置，或调整成本、模型与评审规模</td>
+</tr>
+<tr>
+<td><a target="_blank" rel="noopener" href="https://github.com/cursor/plugins/blob/9e278fe4d4ecd8bfe98b1b79bf4be662efb338cc/pstack/skills/poteto-mode/SKILL.md"><code>poteto-mode</code></a></td>
+<td>将目标匹配到剧本，把步骤加入待办，再调用所需技能</td>
+<td>有一定复杂度、需要完整证据的工程任务</td>
+</tr>
+<tr>
+<td><a target="_blank" rel="noopener" href="https://github.com/cursor/plugins/blob/9e278fe4d4ecd8bfe98b1b79bf4be662efb338cc/pstack/skills/poteto-help/SKILL.md"><code>poteto-help</code></a></td>
+<td>了解用户卡在哪里，解释相关入口，交回可以直接输入的提示词</td>
+<td>不知道该选哪个技能或剧本</td>
+</tr>
+<tr>
+<td><a target="_blank" rel="noopener" href="https://github.com/cursor/plugins/blob/9e278fe4d4ecd8bfe98b1b79bf4be662efb338cc/pstack/skills/in-your-own-words/SKILL.md"><code>in-your-own-words</code></a></td>
+<td>用自己的话复述用户目标与问题</td>
+<td>担心智能体误解需求，希望先校准理解</td>
+</tr>
+<tr>
+<td><a target="_blank" rel="noopener" href="https://github.com/cursor/plugins/blob/9e278fe4d4ecd8bfe98b1b79bf4be662efb338cc/pstack/skills/sharpen/SKILL.md"><code>sharpen</code></a></td>
+<td>补出专业方法、一手材料、具体工具和外部判据，重写提示词</td>
+<td>请求太浅，但不希望无节制扩大范围</td>
+</tr>
+<tr>
+<td><a target="_blank" rel="noopener" href="https://github.com/cursor/plugins/blob/9e278fe4d4ecd8bfe98b1b79bf4be662efb338cc/pstack/skills/reframe/SKILL.md"><code>reframe</code></a></td>
+<td>从原始描述和文件中辨认问题，提供专业术语及相邻领域的做法，再改写描述</td>
+<td>知道自己想做什么，却找不到准确名称</td>
+</tr>
+</tbody></table>
+<p><code>sharpen</code> 和 <code>reframe</code> 的差别值得注意。前者问的是“怎样把这件事做得更扎实”；后者问的是“这件事在专业领域叫什么，是否已经有成熟方法”。</p>
+<p>例如，“帮我优化消息系统”可以经 <code>sharpen</code> 变成带测量方法和成功条件的请求；“我想让多个设备不重复显示提醒，但不知道怎么描述”，更适合先用 <code>reframe</code> 找到相关术语。</p>
+<p>这些是说明用途的例子，不是插件已经完成的实测任务。</p>
+<h2 id="四、理解系统：how、why、teach-与-blast-radius"><a href="#四、理解系统：how、why、teach-与-blast-radius" class="headerlink" title="四、理解系统：how、why、teach 与 blast-radius"></a>四、理解系统：how、why、teach 与 blast-radius</h2><table>
+<thead>
+<tr>
+<th>技能</th>
+<th>查什么</th>
+<th>输出重点</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><a target="_blank" rel="noopener" href="https://github.com/cursor/plugins/blob/9e278fe4d4ecd8bfe98b1b79bf4be662efb338cc/pstack/skills/how/SKILL.md"><code>how</code></a></td>
+<td>当前代码、模块关系和运行流程</td>
+<td>系统现在怎样工作，代码应该放在哪一层</td>
+</tr>
+<tr>
+<td><a target="_blank" rel="noopener" href="https://github.com/cursor/plugins/blob/9e278fe4d4ecd8bfe98b1b79bf4be662efb338cc/pstack/skills/why/SKILL.md"><code>why</code></a></td>
+<td>引入该设计的提交、PR 讨论及后续修改记录</td>
+<td>当时为什么这样选，哪些理由有记录，哪些只是推断</td>
+</tr>
+<tr>
+<td><a target="_blank" rel="noopener" href="https://github.com/cursor/plugins/blob/9e278fe4d4ecd8bfe98b1b79bf4be662efb338cc/pstack/skills/teach/SKILL.md"><code>teach</code></a></td>
+<td>组合 <code>how</code> 与 <code>why</code> 的调查结果</td>
+<td>把运行方式和设计动机讲成连贯解释</td>
+</tr>
+<tr>
+<td><a target="_blank" rel="noopener" href="https://github.com/cursor/plugins/blob/9e278fe4d4ecd8bfe98b1b79bf4be662efb338cc/pstack/skills/blast-radius/SKILL.md"><code>blast-radius</code></a></td>
+<td>修改涉及的隐含契约、下游路径、库实现、数据格式和时序</td>
+<td>修改可能破坏什么，以及安全判断依赖的事实是否成立</td>
+</tr>
+</tbody></table>
+<p>当前上游的 <code>how</code> 很短：它委派一个只读子智能体，一次完成探索与解释，再由主会话做少量编辑后呈现。不能把另一个独立仓库里更复杂的同名 <code>how</code> 实现，直接套在这份代码上。</p>
+<p><code>why</code> 尤其要求避免从代码反推动机。代码能说明“现在是这样”，提交和讨论才可能说明“作者为什么这样做”。缺少记录时，就应保留空白。</p>
+<p><code>blast-radius</code> 则进一步追问：这个小补丁为什么看起来安全？假设删除缓存项之所以安全，是因为被删项绝不会再被使用，那就应该运行真实代码验证这个事实，不能只交一份很有说服力的风险说明。</p>
+<p>它把证据分成不同强度：口头断言、代码位置、逐步排除坏路径、运行实际代码、在运行应用中复现。读者据此能判断哪些结论已经落地，哪些还停在推测。</p>
+<h2 id="五、设计与并行：architect、arena、swarm-各管什么"><a href="#五、设计与并行：architect、arena、swarm-各管什么" class="headerlink" title="五、设计与并行：architect、arena、swarm 各管什么"></a>五、设计与并行：architect、arena、swarm 各管什么</h2><h3 id="architect-先确定结构"><a href="#architect-先确定结构" class="headerlink" title="architect 先确定结构"></a>architect 先确定结构</h3><p><code>architect</code> 要求在写代码前追踪受影响的系统，画出两种不同的类型、函数签名和模块边界，再选择状态所有者明确、调用者需要知道最少的方案。</p>
+<p>当前正文只有在设计较大或有争议时才要求使用 <code>arena</code>。因此，不能把它写成“每次设计都强制启动一整套多模型竞赛”。</p>
+<p>它的产物是结构选择，为后续实现提供依据。对于一个局部而明显的改动，设计草图可以很小；对于重复出现的变通方案，则应重新考虑边界。</p>
+<h3 id="arena-比较同一任务的不同候选"><a href="#arena-比较同一任务的不同候选" class="headerlink" title="arena 比较同一任务的不同候选"></a>arena 比较同一任务的不同候选</h3><p><code>arena</code> 的六个阶段是确定任务、并行生成、交叉评判、选择基底、吸收其他候选的优点、验证合成结果。</p>
+<p>候选拿到同一份任务，但不拿评判量表；主会话先定义三到六条可评分标准，用来比较候选。这样做试图避免候选只迎合评分条目。</p>
+<p>每个候选有独立输出目录或 worktree。候选完成后，额外选择一个尽可能来自不同供应商的评判者，主会话也要完整读完所有结果。最后保留一个基底，手工吸收少量有用部分，保证设计仍然一致。</p>
+<p>如果候选分歧过大，源码建议重新明确任务，而不是把互不兼容的方案平均混合。最终合成物还要重新验证，因为合成后的代码已经不是任何一个原候选。</p>
+<h3 id="swarm-汇总并行工作的覆盖结果"><a href="#swarm-汇总并行工作的覆盖结果" class="headerlink" title="swarm 汇总并行工作的覆盖结果"></a>swarm 汇总并行工作的覆盖结果</h3><p><code>swarm</code> 可以拆分不同范围，也可以让多个工作者竞争同一任务。区别在于，它主要管理分工、验收和汇总，不包含 <code>arena</code> 那套固定的选基底与吸收流程。</p>
+<table>
+<thead>
+<tr>
+<th>比较项</th>
+<th><code>arena</code></th>
+<th><code>swarm</code></th>
+</tr>
+</thead>
+<tbody><tr>
+<td>主要目标</td>
+<td>从候选中形成一个更好的产物</td>
+<td>完成覆盖任务或按预定规则选择结果</td>
+</tr>
+<tr>
+<td>常见分工</td>
+<td>同一任务，多种方案</td>
+<td>不同切片，也支持竞速或混合</td>
+</tr>
+<tr>
+<td>开始前要确定</td>
+<td>任务、评分标准、候选和输出位置</td>
+<td>完成条件、分工形状、竞速选择规则</td>
+</tr>
+<tr>
+<td>结束产物</td>
+<td>一个合成结果及取舍说明</td>
+<td>一份合并报告、问题和覆盖缺口</td>
+</tr>
+<tr>
+<td>重要限制</td>
+<td>所有候选都要读，合成后重验</td>
+<td>缺少结果不能算通过，证据须对应指定版本</td>
+</tr>
+</tbody></table>
+<p>“<code>swarm</code> 只处理不同任务”这个说法过窄。它也支持相同任务竞速，但必须事先声明采用 first pass、rank all 还是 best-of，不能等结果出现后临时挑有利规则。</p>
+<h3 id="隔离写入比增加工作者更重要"><a href="#隔离写入比增加工作者更重要" class="headerlink" title="隔离写入比增加工作者更重要"></a>隔离写入比增加工作者更重要</h3><p>两者都强调给写入者独立输出位置。多个智能体各改 <code>state.json</code> 的不同字段，仍然是在修改同一个共享对象，不能靠“大家小心一点”避免冲突。</p>
+<p>Pstack 的原则是先看能否拆成独立事实，在读取时合并；确实需要共享写入时，再使用单写入者、锁或比较交换等结构。这决定并行是否可靠。</p>
+<h2 id="六、审查与实现纪律：四个技能的不同边界"><a href="#六、审查与实现纪律：四个技能的不同边界" class="headerlink" title="六、审查与实现纪律：四个技能的不同边界"></a>六、审查与实现纪律：四个技能的不同边界</h2><h3 id="interrogate-只报告运行证实的问题"><a href="#interrogate-只报告运行证实的问题" class="headerlink" title="interrogate 只报告运行证实的问题"></a>interrogate 只报告运行证实的问题</h3><p><code>interrogate</code> 借用 <code>arena</code> 的候选分派机制，让多个审查者尝试打破同一个修改。每个发现必须包括实际命令、输出，以及根据任务意图本应出现的结果。</p>
+<p>主会话要重跑命令，确认既能复现错误，又确实违反需求；相同根因的发现合并。风格、命名和只有未来改动才会触发的假想风险，不进入最终问题列表。</p>
+<p>它不选择“最好的审查者”，也不直接修复，而是保留所有已验证发现。“没有经过验证的问题”是允许的结论。</p>
+<p>这让审查结果更容易复核，也带来覆盖边界：难以执行的安全问题、环境依赖强的问题或长期退化，可能无法在一次运行里证明。没有发现不能解释为没有缺陷，应与架构、安全及其他评审配合。</p>
+<h3 id="tdd-用于有实际收益的回归路径"><a href="#tdd-用于有实际收益的回归路径" class="headerlink" title="tdd 用于有实际收益的回归路径"></a>tdd 用于有实际收益的回归路径</h3><p><code>tdd</code> 首选小而明确的失败测试：先确认测试因原始错误失败，再修改代码，最后让同一测试通过。</p>
+<p>它没有要求所有任务先搭建测试基础设施。用户明确要求 TDD，或 bug 已有便宜的本地测试入口时适用；路径昂贵、模糊或过度依赖集成环境时，可以改用针对性脚本、浏览器操作或日志断言。</p>
+<p>重点在于保留修复前后可比较的证据。为了满足形式而写一个主要测试 mock 的用例，可能没有帮助。</p>
+<h3 id="no-comments-是带强烈偏好的清理流程"><a href="#no-comments-是带强烈偏好的清理流程" class="headerlink" title="no-comments 是带强烈偏好的清理流程"></a>no-comments 是带强烈偏好的清理流程</h3><p><code>no-comments</code> 调用 <code>comment-sicko</code> 子智能体，清除叙述性注释、废弃代码和为临时补丁辩护的文字，并标记需要重塑的代码。主会话检查报告后，再处理接受的改动。</p>
+<p>子智能体允许保留法律和许可头、无法改变的外部依赖行为、公共 API 契约，以及代码无法表达的约束链接等例外。它本身只处理注释和标记问题，产品代码由后续流程修改。</p>
+<p>这套规则明显偏激进。尤其是对无法确认例外的约束注释，正文倾向删除并报告未执行的约束。对于合规、安全、协议或跨团队契约项目，应该先调整例外和审查方式，不能把“删掉注释”当作已经消除约束。</p>
+<p>一条“不要这样做”的注释，如果能变成类型、接口或检查，就可以减少日后依赖人工提醒的次数。注释承载的背景仍要有人判断是否值得保留。</p>
+<h3 id="typescript-best-practices-把原则落到语法"><a href="#typescript-best-practices-把原则落到语法" class="headerlink" title="typescript-best-practices 把原则落到语法"></a>typescript-best-practices 把原则落到语法</h3><p>它要求先读取类型纪律原则，再应用可辨识联合、语义品牌类型、边界解析、穷尽检查和 schema 推导等做法。</p>
+<p>例如，用 <code>kind</code> 区分状态，优于让多个可选字段拼出大量无效组合。外部 JSON 在解析前应是 <code>unknown</code>，不能靠 <code>as</code> 把未经验证的数据变成可信领域对象。</p>
+<p>它也强调不要为了更强的类型强行增加复杂性：普通数组上的操作都能完整定义时，就保留普通数组；只有松散类型迫使代码使用断言或“不应发生”的异常，才进一步加强类型。</p>
+<h2 id="七、运行时验证：生成与维护项目自己的验收能力"><a href="#七、运行时验证：生成与维护项目自己的验收能力" class="headerlink" title="七、运行时验证：生成与维护项目自己的验收能力"></a>七、运行时验证：生成与维护项目自己的验收能力</h2><h3 id="create-verification-skill-生成可执行的项目技能"><a href="#create-verification-skill-生成可执行的项目技能" class="headerlink" title="create-verification-skill 生成可执行的项目技能"></a>create-verification-skill 生成可执行的项目技能</h3><p>这个技能先调查仓库，再写出适合该应用的 <code>verify-&lt;app&gt;</code>。它要从代码中找到启动命令、用户入口、已有操作工具、证据来源和实例隔离方式。</p>
+<p>生成物必须包含以下内容：</p>
+<table>
+<thead>
+<tr>
+<th>部分</th>
+<th>必须回答的问题</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Launch</td>
+<td>怎样启动到真正可用的状态，如何停止自己启动的实例？</td>
+</tr>
+<tr>
+<td>Doctor</td>
+<td>当前是否是正确版本，进程、端口和认证是否正常？</td>
+</tr>
+<tr>
+<td>Drive</td>
+<td>怎样走真实用户路径，选择器或命令是什么？</td>
+</tr>
+<tr>
+<td>Evidence</td>
+<td>怎样证明操作发生、状态改变及副作用正确？证据保存在哪里？</td>
+</tr>
+<tr>
+<td>Cleanup</td>
+<td>怎样清理实例和临时状态，同时保留证据？</td>
+</tr>
+<tr>
+<td>Feature map</td>
+<td>有哪些用户功能、入口、操作步骤和常见陷阱？</td>
+</tr>
+</tbody></table>
+<p>它先为三到五个主要功能建立功能地图，而非一次写完所有功能。生成后必须按说明完整运行一次，验证至少一个已映射功能，并在清理后检查证据仍然存在。</p>
+<p>因此，产物是一份经过试跑的项目操作能力，而非通用测试建议。对 CLI、API、桌面和 Web 应用，实际生成的驱动方式应不同。</p>
+<h3 id="maintain-verification-skill-检查文档有没有过期"><a href="#maintain-verification-skill-检查文档有没有过期" class="headerlink" title="maintain-verification-skill 检查文档有没有过期"></a>maintain-verification-skill 检查文档有没有过期</h3><p>维护技能分两条线：多个只读调查者并行核对各功能的源码，主协调者负责串行操作运行实例。这样既扩大源码覆盖，又避免多个工作者同时干扰同一个界面。</p>
+<p>它要求每个功能都有源码和运行覆盖。修改范围只限验证技能自身、功能地图和所属驱动脚本。若应用实际坏了，应报告产品问题，不能改文档假装新行为正确。</p>
+<p>最终结果分为 clean、changed、blocked。只有确有经过证明的改动才产生一个修正 PR，没有改动就不制造提交。</p>
+<p>验证方法本身也是代码和文档，会随着产品变化而失效；生成以后仍需要维护。</p>
+<h2 id="八、形式化验证与-statechart：从性质到反例路径"><a href="#八、形式化验证与-statechart：从性质到反例路径" class="headerlink" title="八、形式化验证与 statechart：从性质到反例路径"></a>八、形式化验证与 statechart：从性质到反例路径</h2><p>这一组有三个技能，分别负责建立检查、维护检查，以及把结果变成人能判断的状态图。</p>
+<h3 id="create-formal-verification-skill-先选值得验证的性质"><a href="#create-formal-verification-skill-先选值得验证的性质" class="headerlink" title="create-formal-verification-skill 先选值得验证的性质"></a>create-formal-verification-skill 先选值得验证的性质</h3><p>它要求选择出错代价高、普通测试不容易到达的部分，例如重试、并发顺序、状态机、解析器或不安全代码。目标不应只是“挑一个最容易证明的函数”。</p>
+<p>问题决定工具：事件顺序适合模型检查；代码对输入的性质可能适合直接检查代码的验证器；需要对所有规模成立的结论，可能需要证明助手。工具无法直接覆盖实现语言时，源码要求诚实说明，并考虑对真实代码进行生成式测试。</p>
+<p>生成的项目技能要留下性质、边界、对应实现位置、工具版本和可重跑命令。每条性质还必须在一个故意破坏的变体上失败，证明检查真的能抓住目标问题。</p>
+<p>如果发现当前实现违反性质，默认报告，不擅自修改产品，也不把性质改弱来换取通过。</p>
+<h3 id="maintain-formal-verification-skill-防止模型悄悄落后"><a href="#maintain-formal-verification-skill-防止模型悄悄落后" class="headerlink" title="maintain-formal-verification-skill 防止模型悄悄落后"></a>maintain-formal-verification-skill 防止模型悄悄落后</h3><p>它沿着上次同步位置之后的提交，检查覆盖代码是否变化，更新模型、性质或验证驱动，再重新运行。</p>
+<p>结果可以是 in sync、updated、bug、blocked，也可以是“模型更新后发现真实 bug”。验证范围仍限于验证材料，不能把产品代码改成符合旧模型。</p>
+<p>模型可能持续通过，却已经不再描述现有代码。维护技能检查这种过期状态，避免把旧模型的通过结果用于新实现。</p>
+<h3 id="statechart-包含实际检查程序"><a href="#statechart-包含实际检查程序" class="headerlink" title="statechart 包含实际检查程序"></a>statechart 包含实际检查程序</h3><p><code>statechart</code> 需要 TLA+ 模型和配置，可选一个视图模块，将内部变量映射为读者理解的状态和事件。随附的 TypeScript 程序运行 TLC，处理状态图和检查结果，输出 <code>report.md</code>、<code>chart.mmd</code>、<code>tlc.out</code> 等文件。</p>
+<p>它的工作可以概括为：</p>
+<figure class="highlight text"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br></pre></td><td class="code"><pre><span class="line">实现或产品行为</span><br><span class="line">    → 建立 TLA+ 模型、性质与配置</span><br><span class="line">    → TLC 检查</span><br><span class="line">    → 视图将内部状态映射成用户语言</span><br><span class="line">    → Mermaid 状态图、规则标记和反例路径</span><br><span class="line">    → 将反例回放到真实实现</span><br></pre></td></tr></table></figure>
+
+<p>其中有几处比“画一张流程图”更具体：</p>
+<ul>
+<li>支持平面状态、父子层级和并行区域。</li>
+<li>标记违反规则的状态，也区分聚合后“部分底层状态可能违反”的情况。</li>
+<li>给出违反规则的最短路径，方便解释故障怎样发生。</li>
+<li>一条规则失败后，程序会移除该规则并继续检查，尝试发现其他规则的反例。</li>
+<li>明确列出未完成检查的规则，不能把未检查当作成立。</li>
+</ul>
+<p>源码还给出了两种不同预算。按原配置计数超过 500 个状态时，图只画违规路径；若没有违规，则可能没有 <code>chart.mmd</code>。这不等于停止所有性质检查。另一方面，首次发现违规后的后续检查每轮有十万个不同状态的上限，未完成的规则会进入报告。</p>
+<p>首次运行通常需要通过 mise 获取 TLC 和 Java；原生 Windows 可按技能给出的 Node 版本范围直接运行 TypeScript 入口，不能照搬 POSIX shell 包装命令。</p>
+<p>如果模型描述的是代码，技能最后要求把每条反例路径在真实代码上回放。实际无法复现时，应先怀疑模型不准确，再继续调查。模型检查通过也只覆盖模型的范围、边界和假设。</p>
+<h2 id="九、性能结果：benchmark-checklist-防止优化了错误指标"><a href="#九、性能结果：benchmark-checklist-防止优化了错误指标" class="headerlink" title="九、性能结果：benchmark-checklist 防止优化了错误指标"></a>九、性能结果：benchmark-checklist 防止优化了错误指标</h2><p><code>benchmark-checklist</code> 是唯一专门审核测量结果的工作流技能。它要求先写出想报告的结论，再审查测量脚本。</p>
+<p>完整比较需要回答七个问题：瓶颈是什么；两边是否按实际生产条件调优；结果是否超过资源上限；错误率是否变化；能否重复；端到端是否有意义；计时范围内目标工作究竟有没有发生。</p>
+<p>例如，一个导出命令快了很多，可能是没有等待写盘，也可能是错误提前返回。只报告耗时，无法证明性能改善。</p>
+<p>一般比较要求两边各至少运行五次，交替执行，报告中位数和范围。明确要求粗略估计时，可以只运行一次，但仍要检查错误以及工作确实发生，并说明只有一次观测。</p>
+<p>它也要求把微基准放回整体路径中判断。一个只占总耗时 1% 的辅助函数，再快也无法消除其余 99% 的等待。</p>
+<h2 id="十、长任务与经验积累：六个技能分别保留什么"><a href="#十、长任务与经验积累：六个技能分别保留什么" class="headerlink" title="十、长任务与经验积累：六个技能分别保留什么"></a>十、长任务与经验积累：六个技能分别保留什么</h2><table>
+<thead>
+<tr>
+<th>技能</th>
+<th>读取与处理方式</th>
+<th>交付物或边界</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><a target="_blank" rel="noopener" href="https://github.com/cursor/plugins/blob/9e278fe4d4ecd8bfe98b1b79bf4be662efb338cc/pstack/skills/recall/SKILL.md"><code>recall</code></a></td>
+<td>从限定工作区的近期会话、共享记录和实时状态重建上下文</td>
+<td>当前状态简报、未解决问题和下一步；默认近期窗口为七天</td>
+</tr>
+<tr>
+<td><a target="_blank" rel="noopener" href="https://github.com/cursor/plugins/blob/9e278fe4d4ecd8bfe98b1b79bf4be662efb338cc/pstack/skills/ketchup/SKILL.md"><code>ketchup</code></a></td>
+<td>汇总当前会话中，自用户上次消息之后的变化</td>
+<td>易读进展和所有待用户决定事项；不借汇报之机继续改代码</td>
+</tr>
+<tr>
+<td><a target="_blank" rel="noopener" href="https://github.com/cursor/plugins/blob/9e278fe4d4ecd8bfe98b1b79bf4be662efb338cc/pstack/skills/ketchup-video/SKILL.md"><code>ketchup-video</code></a></td>
+<td>将同类进展制成短视频，优先使用已有截图、录像和数据</td>
+<td>带字幕的视频，以及文字形式的待决定事项</td>
+</tr>
+<tr>
+<td><a target="_blank" rel="noopener" href="https://github.com/cursor/plugins/blob/9e278fe4d4ecd8bfe98b1b79bf4be662efb338cc/pstack/skills/figure-it-out/SKILL.md"><code>figure-it-out</code></a></td>
+<td>没有合适剧本时，先设计可审计的阶段与验收方式</td>
+<td>自定义流程、假设实验、验证结果和决策记录</td>
+</tr>
+<tr>
+<td><a target="_blank" rel="noopener" href="https://github.com/cursor/plugins/blob/9e278fe4d4ecd8bfe98b1b79bf4be662efb338cc/pstack/skills/show-me-your-work/SKILL.md"><code>show-me-your-work</code></a></td>
+<td>以追加方式写入每个重要决策及证据</td>
+<td>TSV 日志，包含时间、阶段、决定、原因、证据、结果</td>
+</tr>
+<tr>
+<td><a target="_blank" rel="noopener" href="https://github.com/cursor/plugins/blob/9e278fe4d4ecd8bfe98b1b79bf4be662efb338cc/pstack/skills/make-bot-ui/SKILL.md"><code>make-bot-ui</code></a></td>
+<td>通过本机服务将页面按钮转发到自动化 webhook</td>
+<td>可操作页面和服务端转发，依赖对应 bot、凭据及网络能力</td>
+</tr>
+</tbody></table>
+<h3 id="recall-恢复工作状态，ketchup-帮人跟上进度"><a href="#recall-恢复工作状态，ketchup-帮人跟上进度" class="headerlink" title="recall 恢复工作状态，ketchup 帮人跟上进度"></a>recall 恢复工作状态，ketchup 帮人跟上进度</h3><p><code>recall</code> 面向即将开始或恢复工作的智能体，既看个人会话，也看相关代码的历史修复、撤回和问题报告。它限定范围，避免为恢复一个主题而读取其他项目的私人会话。</p>
+<p><code>ketchup</code> 面向监督工作的用户，关心发生了什么以及用户现在需要做什么决定。智能体自己还能完成的工作，不应该转写成用户行动项。</p>
+<p><code>ketchup-video</code> 更重：最多十张幻灯片，需要渲染并检查每页可读性、字幕和停留时间。它适合视觉变化确有价值的汇报，不宜为一次小改动例行生成视频。</p>
+<h3 id="show-me-your-work-记录可以追查的决定"><a href="#show-me-your-work-记录可以追查的决定" class="headerlink" title="show-me-your-work 记录可以追查的决定"></a>show-me-your-work 记录可以追查的决定</h3><p>它的日志是追加式的。判断错了就追加一行纠正，不能删掉旧行来改写历史。证据字段应指向文件、提交、截图或其他产物，不能只写一段自我解释。</p>
+<p>交付前还要用真实会话记录核对日志，并安排不同供应商模型审查记录。成本在于需要会话可访问、证据仍存在，以及确有不同供应商可用；缺少这些条件时，不能假装完成了交叉验证。</p>
+<h3 id="make-bot-ui-的通用部分与专属部分"><a href="#make-bot-ui-的通用部分与专属部分" class="headerlink" title="make-bot-ui 的通用部分与专属部分"></a>make-bot-ui 的通用部分与专属部分</h3><p>通用结构是“浏览器 → 本地服务 → 认证 webhook”。密钥留在服务端，不放浏览器或聊天记录；webhook 的请求体作为外部数据处理。</p>
+<p>具体创建 routine、申请 secret 和通过 Tailscale 暴露服务的步骤，则依赖对应环境。把这份技能复制到另一种编码工具，不会自动获得相同接口。</p>
+<h2 id="十一、改进自己的方法：reflect、correct、automate-me"><a href="#十一、改进自己的方法：reflect、correct、automate-me" class="headerlink" title="十一、改进自己的方法：reflect、correct、automate-me"></a>十一、改进自己的方法：reflect、correct、automate-me</h2><p>这三个技能很容易混淆，但改动对象不同。</p>
+<table>
+<thead>
+<tr>
+<th>技能</th>
+<th>要回答的问题</th>
+<th>主要改动对象</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><a target="_blank" rel="noopener" href="https://github.com/cursor/plugins/blob/9e278fe4d4ecd8bfe98b1b79bf4be662efb338cc/pstack/skills/reflect/SKILL.md"><code>reflect</code></a></td>
+<td>本次会话有什么长期有效的经验，应该进入已用技能？</td>
+<td>现有技能的描述和执行规则</td>
+</tr>
+<tr>
+<td><a target="_blank" rel="noopener" href="https://github.com/cursor/plugins/blob/9e278fe4d4ecd8bfe98b1b79bf4be662efb338cc/pstack/skills/correct/SKILL.md"><code>correct</code></a></td>
+<td>哪类错误在仓库里重复出现，怎样阻止再次发生？</td>
+<td>架构、类型、lint、CI、测试，最后才是文档</td>
+</tr>
+<tr>
+<td><a target="_blank" rel="noopener" href="https://github.com/cursor/plugins/blob/9e278fe4d4ecd8bfe98b1b79bf4be662efb338cc/pstack/skills/automate-me/SKILL.md"><code>automate-me</code></a></td>
+<td>用户长期怎样工作，哪些偏好值得成为个人模式？</td>
+<td>新的或已有的个人 <code>-mode</code> 技能</td>
+</tr>
+</tbody></table>
+<p><code>reflect</code> 要把发现分为接受、拒绝和待办。能用代码强制执行的内容进入待办，不继续堆进提示词；修改技能前等待批准，也不直接改插件缓存，而是复制到项目或用户技能目录再修改。它明确不负责开 PR 或推送。</p>
+<p><code>correct</code> 以至少重复两次为错误类别的信号，要求优先从结构上消除错误。新增检查还要在真实历史错误上证明会失败，并保留“规则—执行机制”对照表。</p>
+<p><code>automate-me</code> 读取当前工作区的历史，交叉确认多次出现的偏好，再询问用户意图，生成个人模式。它强调不能直接复制 Lauren 的习惯，更不能从一条偶然纠正推导出永久政策。</p>
+<p>这套区分很实用：临时问题不必固化，长期判断可进入技能，稳定且能自动识别的错误则应尽量变成检查。</p>
+<h2 id="十二、写作与说明：三个技能的尺度"><a href="#十二、写作与说明：三个技能的尺度" class="headerlink" title="十二、写作与说明：三个技能的尺度"></a>十二、写作与说明：三个技能的尺度</h2><table>
+<thead>
+<tr>
+<th>技能</th>
+<th>做什么</th>
+<th>与另外两个的区别</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><a target="_blank" rel="noopener" href="https://github.com/cursor/plugins/blob/9e278fe4d4ecd8bfe98b1b79bf4be662efb338cc/pstack/skills/unslop/SKILL.md"><code>unslop</code></a></td>
+<td>删除空话、模糊归因、机械排比和装饰性措辞，保留事实</td>
+<td>负责编辑语言，不负责验证技术事实</td>
+</tr>
+<tr>
+<td><a target="_blank" rel="noopener" href="https://github.com/cursor/plugins/blob/9e278fe4d4ecd8bfe98b1b79bf4be662efb338cc/pstack/skills/technical-writing/SKILL.md"><code>technical-writing</code></a></td>
+<td>区分教程、操作指南、参考和解释，再约束术语、句子与步骤</td>
+<td>负责文档结构和技术表达，并调用 <code>unslop</code></td>
+</tr>
+<tr>
+<td><a target="_blank" rel="noopener" href="https://github.com/cursor/plugins/blob/9e278fe4d4ecd8bfe98b1b79bf4be662efb338cc/pstack/skills/bro/SKILL.md"><code>bro</code></a></td>
+<td>用日常语言重述上一条消息，减少术语</td>
+<td>解决“没听懂”，不增加调查或新结论</td>
+</tr>
+</tbody></table>
+<p><code>technical-writing</code> 将 PR 描述和提交信息也视为写作产物，要求简短说明问题、变更与证据，把长日志链接出去。</p>
+<p>它引用的部分规范为英文设计，例如句子词数、冠词和某些语法限制。中文使用时，可以保留明确指代、统一术语、具体动作和可操作步骤，没必要机械套用英文句法。</p>
+<p>至此，35 个工作流与辅助技能都已覆盖。下面再看它们怎样被主入口组合起来。</p>
+<h2 id="十三、22-个剧本怎样组织这些技能"><a href="#十三、22-个剧本怎样组织这些技能" class="headerlink" title="十三、22 个剧本怎样组织这些技能"></a>十三、22 个剧本怎样组织这些技能</h2><p>剧本解决端到端任务；技能解决其中一种方法。<code>poteto-mode</code> 先选剧本，再根据步骤调用技能。</p>
+<table>
+<thead>
+<tr>
+<th>剧本文件名</th>
+<th>任务与关键要求</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><a target="_blank" rel="noopener" href="https://github.com/cursor/plugins/blob/9e278fe4d4ecd8bfe98b1b79bf4be662efb338cc/pstack/skills/poteto-mode/playbooks/investigation.md"><code>investigation</code></a></td>
+<td>只读调查，交付带依据的解释或建议，不开 PR</td>
+</tr>
+<tr>
+<td><a target="_blank" rel="noopener" href="https://github.com/cursor/plugins/blob/9e278fe4d4ecd8bfe98b1b79bf4be662efb338cc/pstack/skills/poteto-mode/playbooks/bug-fix.md"><code>bug-fix</code></a></td>
+<td>自己复现，排除假设，确认机制，修复后回到相同操作界面验证</td>
+</tr>
+<tr>
+<td><a target="_blank" rel="noopener" href="https://github.com/cursor/plugins/blob/9e278fe4d4ecd8bfe98b1b79bf4be662efb338cc/pstack/skills/poteto-mode/playbooks/perf-issue.md"><code>perf-issue</code></a></td>
+<td>先采基线和 trace，再改代码，比较前后真实数据</td>
+</tr>
+<tr>
+<td><a target="_blank" rel="noopener" href="https://github.com/cursor/plugins/blob/9e278fe4d4ecd8bfe98b1b79bf4be662efb338cc/pstack/skills/poteto-mode/playbooks/hillclimb.md"><code>hillclimb</code></a></td>
+<td>冻结测量方法，一次一个假设，测量后保留或撤回，持续逼近目标</td>
+</tr>
+<tr>
+<td><a target="_blank" rel="noopener" href="https://github.com/cursor/plugins/blob/9e278fe4d4ecd8bfe98b1b79bf4be662efb338cc/pstack/skills/poteto-mode/playbooks/runtime-forensics.md"><code>runtime-forensics</code></a></td>
+<td>对运行进程采样、插桩，先交付诊断，未要求时不修复</td>
+</tr>
+<tr>
+<td><a target="_blank" rel="noopener" href="https://github.com/cursor/plugins/blob/9e278fe4d4ecd8bfe98b1b79bf4be662efb338cc/pstack/skills/poteto-mode/playbooks/trace-forensics.md"><code>trace-forensics</code></a></td>
+<td>分析已有 profiling 材料，不把重新运行当作替代数据</td>
+</tr>
+<tr>
+<td><a target="_blank" rel="noopener" href="https://github.com/cursor/plugins/blob/9e278fe4d4ecd8bfe98b1b79bf4be662efb338cc/pstack/skills/poteto-mode/playbooks/feature.md"><code>feature</code></a></td>
+<td>理解系统、确定数据结构、分解工作、委派实现、运行验证</td>
+</tr>
+<tr>
+<td><a target="_blank" rel="noopener" href="https://github.com/cursor/plugins/blob/9e278fe4d4ecd8bfe98b1b79bf4be662efb338cc/pstack/skills/poteto-mode/playbooks/refactoring.md"><code>refactoring</code></a></td>
+<td>先固定现有行为，再分步调整结构，保持行为等价</td>
+</tr>
+<tr>
+<td><a target="_blank" rel="noopener" href="https://github.com/cursor/plugins/blob/9e278fe4d4ecd8bfe98b1b79bf4be662efb338cc/pstack/skills/poteto-mode/playbooks/prototype.md"><code>prototype</code></a></td>
+<td>在隔离目录里快速试验，产物用于决策，不作为生产实现</td>
+</tr>
+<tr>
+<td><a target="_blank" rel="noopener" href="https://github.com/cursor/plugins/blob/9e278fe4d4ecd8bfe98b1b79bf4be662efb338cc/pstack/skills/poteto-mode/playbooks/visual-parity.md"><code>visual-parity</code></a></td>
+<td>固定截图基线，逐项比较像素，不能修改基线来换取通过</td>
+</tr>
+<tr>
+<td><a target="_blank" rel="noopener" href="https://github.com/cursor/plugins/blob/9e278fe4d4ecd8bfe98b1b79bf4be662efb338cc/pstack/skills/poteto-mode/playbooks/authoring-a-skill.md"><code>authoring-a-skill</code></a></td>
+<td>借助宿主的技能编写能力，验证元数据和引用，按需要测试</td>
+</tr>
+<tr>
+<td><a target="_blank" rel="noopener" href="https://github.com/cursor/plugins/blob/9e278fe4d4ecd8bfe98b1b79bf4be662efb338cc/pstack/skills/poteto-mode/playbooks/eval.md"><code>eval</code></a></td>
+<td>对技能或提示词做盲测，从真实读取记录和产物判断执行情况</td>
+</tr>
+<tr>
+<td><a target="_blank" rel="noopener" href="https://github.com/cursor/plugins/blob/9e278fe4d4ecd8bfe98b1b79bf4be662efb338cc/pstack/skills/poteto-mode/playbooks/babysit.md"><code>babysit</code></a></td>
+<td>检查或推动 PR 到可合并状态；不自行 rebase，不授权合并</td>
+</tr>
+<tr>
+<td><a target="_blank" rel="noopener" href="https://github.com/cursor/plugins/blob/9e278fe4d4ecd8bfe98b1b79bf4be662efb338cc/pstack/skills/poteto-mode/playbooks/shipping.md"><code>shipping</code></a></td>
+<td>独立验证每个 PR，自底向上交付连续通过的一段</td>
+</tr>
+<tr>
+<td><a target="_blank" rel="noopener" href="https://github.com/cursor/plugins/blob/9e278fe4d4ecd8bfe98b1b79bf4be662efb338cc/pstack/skills/poteto-mode/playbooks/autonomous-run.md"><code>autonomous-run</code></a></td>
+<td>设定可检查的结束条件，按唤醒机制持续推进</td>
+</tr>
+<tr>
+<td><a target="_blank" rel="noopener" href="https://github.com/cursor/plugins/blob/9e278fe4d4ecd8bfe98b1b79bf4be662efb338cc/pstack/skills/poteto-mode/playbooks/autopilot-full.md"><code>autopilot-full</code></a></td>
+<td>每个 PR 有独立 owner，另有验证者核对代码，再按授权合并</td>
+</tr>
+<tr>
+<td><a target="_blank" rel="noopener" href="https://github.com/cursor/plugins/blob/9e278fe4d4ecd8bfe98b1b79bf4be662efb338cc/pstack/skills/poteto-mode/playbooks/autopilot-stack.md"><code>autopilot-stack</code></a></td>
+<td>基于同类流程构建、验证 PR，交还用户，不合并</td>
+</tr>
+<tr>
+<td><a target="_blank" rel="noopener" href="https://github.com/cursor/plugins/blob/9e278fe4d4ecd8bfe98b1b79bf4be662efb338cc/pstack/skills/poteto-mode/playbooks/session-pickup.md"><code>session-pickup</code></a></td>
+<td>从既有记录恢复状态，把未完成部分交给对应剧本</td>
+</tr>
+<tr>
+<td><a target="_blank" rel="noopener" href="https://github.com/cursor/plugins/blob/9e278fe4d4ecd8bfe98b1b79bf4be662efb338cc/pstack/skills/poteto-mode/playbooks/pause-safely.md"><code>pause-safely</code></a></td>
+<td>在安全边界停止，保存持久状态和恢复说明</td>
+</tr>
+<tr>
+<td><a target="_blank" rel="noopener" href="https://github.com/cursor/plugins/blob/9e278fe4d4ecd8bfe98b1b79bf4be662efb338cc/pstack/skills/poteto-mode/playbooks/multi-phase-plan.md"><code>multi-phase-plan</code></a></td>
+<td>产出依赖图和各 PR 的验收计划，等待明确执行指令</td>
+</tr>
+<tr>
+<td><a target="_blank" rel="noopener" href="https://github.com/cursor/plugins/blob/9e278fe4d4ecd8bfe98b1b79bf4be662efb338cc/pstack/skills/poteto-mode/playbooks/worktree-cleanup.md"><code>worktree-cleanup</code></a></td>
+<td>先审计是否使用中、有无未提交内容，再回收空间</td>
+</tr>
+<tr>
+<td><a target="_blank" rel="noopener" href="https://github.com/cursor/plugins/blob/9e278fe4d4ecd8bfe98b1b79bf4be662efb338cc/pstack/skills/poteto-mode/playbooks/opening-a-pr.md"><code>opening-a-pr</code></a></td>
+<td>整理小提交和简短 PR 描述，按适用流程创建可评审 PR</td>
+</tr>
+</tbody></table>
+<h3 id="用一次重试重复写入说明组合方式"><a href="#用一次重试重复写入说明组合方式" class="headerlink" title="用一次重试重复写入说明组合方式"></a>用一次重试重复写入说明组合方式</h3><p>假设用户要求修复“导出任务在中途重试时写入重复行”。合理流程是：</p>
+<ol>
+<li><code>poteto-mode</code> 选择 <code>bug-fix</code>，先在真实导出入口复现重复。</li>
+<li>调查调用链，需要历史原因时读取 <code>why</code>；通过运行证据排除错误假设。</li>
+<li>如果修改跨越函数边界，先用 <code>architect</code> 确定批次、重试和写入状态的归属。</li>
+<li>有便宜的回归路径时用 <code>tdd</code>；实现修改后在相同重试条件下验证。</li>
+<li>将幂等性和边界解析原则用于设计，检查可能受影响的其他调用者。</li>
+<li>争议大时用 <code>interrogate</code> 尝试打破修改，最后整理证据与提交。</li>
+</ol>
+<p>这里不必每次都启动 <code>arena</code>、<code>swarm</code> 和形式化验证。每个额外步骤都应解决具体的不确定性。</p>
+<h3 id="自动交付最重视证据是否对应当前代码"><a href="#自动交付最重视证据是否对应当前代码" class="headerlink" title="自动交付最重视证据是否对应当前代码"></a>自动交付最重视证据是否对应当前代码</h3><p><code>shipping</code> 要求验证者不是代码作者；绿色 CI 和机器人同意都不能替代运行用户路径。</p>
+<p>一条旧验证意见能否继续使用，要比较它覆盖的补丁与当前补丁。源码使用 <code>git patch-id</code> 等依据判断重排后的补丁是否变化，并区分哪些验证能沿用、哪些必须重跑。</p>
+<p><code>babysit</code>、<code>shipping</code>、<code>autopilot-full</code> 和 <code>autopilot-stack</code> 的权限也不同。检查 PR 状态不代表可以 rebase；修到可合并不代表可以合并；要求计划不代表批准执行。把这些边界写进流程，能减少自动化中的误操作。</p>
+<h2 id="十四、24-条原则分别约束哪些决定"><a href="#十四、24-条原则分别约束哪些决定" class="headerlink" title="十四、24 条原则分别约束哪些决定"></a>十四、24 条原则分别约束哪些决定</h2><p>这些原则是按情境读取的短文件，不能替代类型系统、锁或 CI。其价值在于让智能体遇到对应选择时，采用更明确的判断方法。</p>
+<p>下面表中的名称省略共同的 <code>principle-</code> 前缀。</p>
+<table>
+<thead>
+<tr>
+<th>原则名称</th>
+<th>实际要求</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><a target="_blank" rel="noopener" href="https://github.com/cursor/plugins/blob/9e278fe4d4ecd8bfe98b1b79bf4be662efb338cc/pstack/skills/principle-laziness-protocol/SKILL.md"><code>laziness-protocol</code></a></td>
+<td>集中重复决策，偏向删除和解决目标所需的最小改动</td>
+</tr>
+<tr>
+<td><a target="_blank" rel="noopener" href="https://github.com/cursor/plugins/blob/9e278fe4d4ecd8bfe98b1b79bf4be662efb338cc/pstack/skills/principle-foundational-thinking/SKILL.md"><code>foundational-thinking</code></a></td>
+<td>先选数据结构和类型，检查并发共享，先做支撑后续工作的基础</td>
+</tr>
+<tr>
+<td><a target="_blank" rel="noopener" href="https://github.com/cursor/plugins/blob/9e278fe4d4ecd8bfe98b1b79bf4be662efb338cc/pstack/skills/principle-redesign-from-first-principles/SKILL.md"><code>redesign-from-first-principles</code></a></td>
+<td>把新要求视为最初就存在，再考虑设计应是什么样，分步交付</td>
+</tr>
+<tr>
+<td><a target="_blank" rel="noopener" href="https://github.com/cursor/plugins/blob/9e278fe4d4ecd8bfe98b1b79bf4be662efb338cc/pstack/skills/principle-attack-the-premise/SKILL.md"><code>attack-the-premise</code></a></td>
+<td>同一前提下两次修复仍失败时，先写出并直接测试这个前提</td>
+</tr>
+<tr>
+<td><a target="_blank" rel="noopener" href="https://github.com/cursor/plugins/blob/9e278fe4d4ecd8bfe98b1b79bf4be662efb338cc/pstack/skills/principle-subtract-before-you-add/SKILL.md"><code>subtract-before-you-add</code></a></td>
+<td>新增或重写前先删死代码、冗余检查和无效引用</td>
+</tr>
+<tr>
+<td><a target="_blank" rel="noopener" href="https://github.com/cursor/plugins/blob/9e278fe4d4ecd8bfe98b1b79bf4be662efb338cc/pstack/skills/principle-minimize-reader-load/SKILL.md"><code>minimize-reader-load</code></a></td>
+<td>减少追踪层级和需要记住的可变状态</td>
+</tr>
+<tr>
+<td><a target="_blank" rel="noopener" href="https://github.com/cursor/plugins/blob/9e278fe4d4ecd8bfe98b1b79bf4be662efb338cc/pstack/skills/principle-outcome-oriented-execution/SKILL.md"><code>outcome-oriented-execution</code></a></td>
+<td>在明确的迁移阶段内允许可逆的中间破坏，在验收点证明终态</td>
+</tr>
+<tr>
+<td><a target="_blank" rel="noopener" href="https://github.com/cursor/plugins/blob/9e278fe4d4ecd8bfe98b1b79bf4be662efb338cc/pstack/skills/principle-experience-first/SKILL.md"><code>experience-first</code></a></td>
+<td>从使用者和维护者体验选目标，缩减粗糙功能，改进核心操作</td>
+</tr>
+<tr>
+<td><a target="_blank" rel="noopener" href="https://github.com/cursor/plugins/blob/9e278fe4d4ecd8bfe98b1b79bf4be662efb338cc/pstack/skills/principle-exhaust-the-design-space/SKILL.md"><code>exhaust-the-design-space</code></a></td>
+<td>没有先例的新交互或架构，先做两三种原型比较</td>
+</tr>
+<tr>
+<td><a target="_blank" rel="noopener" href="https://github.com/cursor/plugins/blob/9e278fe4d4ecd8bfe98b1b79bf4be662efb338cc/pstack/skills/principle-build-the-lever/SKILL.md"><code>build-the-lever</code></a></td>
+<td>非琐碎任务尽量留下能重跑的脚本、codemod、生成器或检查</td>
+</tr>
+<tr>
+<td><a target="_blank" rel="noopener" href="https://github.com/cursor/plugins/blob/9e278fe4d4ecd8bfe98b1b79bf4be662efb338cc/pstack/skills/principle-model-the-domain/SKILL.md"><code>model-the-domain</code></a></td>
+<td>用状态机、类型、表、集合等表达领域，减少散落条件分支</td>
+</tr>
+<tr>
+<td><a target="_blank" rel="noopener" href="https://github.com/cursor/plugins/blob/9e278fe4d4ecd8bfe98b1b79bf4be662efb338cc/pstack/skills/principle-boundary-discipline/SKILL.md"><code>boundary-discipline</code></a></td>
+<td>在外部数据进入时解析和处理错误，内部使用领域类型</td>
+</tr>
+<tr>
+<td><a target="_blank" rel="noopener" href="https://github.com/cursor/plugins/blob/9e278fe4d4ecd8bfe98b1b79bf4be662efb338cc/pstack/skills/principle-type-system-discipline/SKILL.md"><code>type-system-discipline</code></a></td>
+<td>让编译器拒绝无效状态、混用语义值和遗漏变体</td>
+</tr>
+<tr>
+<td><a target="_blank" rel="noopener" href="https://github.com/cursor/plugins/blob/9e278fe4d4ecd8bfe98b1b79bf4be662efb338cc/pstack/skills/principle-make-operations-idempotent/SKILL.md"><code>make-operations-idempotent</code></a></td>
+<td>根据实际状态协调，使重试或崩溃恢复后仍收敛到同一结果</td>
+</tr>
+<tr>
+<td><a target="_blank" rel="noopener" href="https://github.com/cursor/plugins/blob/9e278fe4d4ecd8bfe98b1b79bf4be662efb338cc/pstack/skills/principle-migrate-callers-then-delete-legacy-apis/SKILL.md"><code>migrate-callers-then-delete-legacy-apis</code></a></td>
+<td>对可协调的内部 API 同批迁移调用者并删除旧入口</td>
+</tr>
+<tr>
+<td><a target="_blank" rel="noopener" href="https://github.com/cursor/plugins/blob/9e278fe4d4ecd8bfe98b1b79bf4be662efb338cc/pstack/skills/principle-separate-before-serializing-shared-state/SKILL.md"><code>separate-before-serializing-shared-state</code></a></td>
+<td>先消除不必要的共享写入，确有共享要求再做串行化</td>
+</tr>
+<tr>
+<td><a target="_blank" rel="noopener" href="https://github.com/cursor/plugins/blob/9e278fe4d4ecd8bfe98b1b79bf4be662efb338cc/pstack/skills/principle-prove-it-works/SKILL.md"><code>prove-it-works</code></a></td>
+<td>检查实际产物和行为，不把自我报告或编译通过当作完成</td>
+</tr>
+<tr>
+<td><a target="_blank" rel="noopener" href="https://github.com/cursor/plugins/blob/9e278fe4d4ecd8bfe98b1b79bf4be662efb338cc/pstack/skills/principle-fix-root-causes/SKILL.md"><code>fix-root-causes</code></a></td>
+<td>找到最早的错误决策；只有合法状态才应在出错处处理</td>
+</tr>
+<tr>
+<td><a target="_blank" rel="noopener" href="https://github.com/cursor/plugins/blob/9e278fe4d4ecd8bfe98b1b79bf4be662efb338cc/pstack/skills/principle-sequence-verifiable-units/SKILL.md"><code>sequence-verifiable-units</code></a></td>
+<td>小步修改，每步结束于检查；提交顺序也要体现证明过程</td>
+</tr>
+<tr>
+<td><a target="_blank" rel="noopener" href="https://github.com/cursor/plugins/blob/9e278fe4d4ecd8bfe98b1b79bf4be662efb338cc/pstack/skills/principle-test-behavior-not-implementation/SKILL.md"><code>test-behavior-not-implementation</code></a></td>
+<td>测试应抓住行为破坏，同时允许不改变行为的内部重构</td>
+</tr>
+<tr>
+<td><a target="_blank" rel="noopener" href="https://github.com/cursor/plugins/blob/9e278fe4d4ecd8bfe98b1b79bf4be662efb338cc/pstack/skills/principle-explain-the-number/SKILL.md"><code>explain-the-number</code></a></td>
+<td>测量前定义决策、噪声和限制因素，排除测错对象</td>
+</tr>
+<tr>
+<td><a target="_blank" rel="noopener" href="https://github.com/cursor/plugins/blob/9e278fe4d4ecd8bfe98b1b79bf4be662efb338cc/pstack/skills/principle-guard-the-context-window/SKILL.md"><code>guard-the-context-window</code></a></td>
+<td>限定范围，把大量读取放到工作者，主会话保留结论</td>
+</tr>
+<tr>
+<td><a target="_blank" rel="noopener" href="https://github.com/cursor/plugins/blob/9e278fe4d4ecd8bfe98b1b79bf4be662efb338cc/pstack/skills/principle-never-block-on-the-human/SKILL.md"><code>never-block-on-the-human</code></a></td>
+<td>可逆执行选择继续做，产品方向和不可逆操作保留人的决定</td>
+</tr>
+<tr>
+<td><a target="_blank" rel="noopener" href="https://github.com/cursor/plugins/blob/9e278fe4d4ecd8bfe98b1b79bf4be662efb338cc/pstack/skills/principle-encode-lessons-in-structure/SKILL.md"><code>encode-lessons-in-structure</code></a></td>
+<td>重复提醒优先变成结构、检查或元数据，只把判断留给文字</td>
+</tr>
+</tbody></table>
+<h3 id="原则之间需要结合范围解释"><a href="#原则之间需要结合范围解释" class="headerlink" title="原则之间需要结合范围解释"></a>原则之间需要结合范围解释</h3><p>“最小改动”与“重新设计”并非随时都指向同一个方案。应先明确目标边界，再找达到目标所需的最小结构变化，不能拿重新设计作为扩张整个项目的理由。</p>
+<p>“阶段内允许中间破坏”和“每步都可验证”也需要写清检查边界。规划允许的临时失败，不等于让无关检查持续失效；更不能到最后才发现无法恢复。</p>
+<p>内部 API 一次迁移并删除旧入口的原则，正文明确限定没有外部兼容用户、允许协调破坏性变更的情况。公共 SDK、持久化格式或外部协议，通常需要另外设计兼容期。</p>
+<h2 id="十五、模型配置与跨宿主适配"><a href="#十五、模型配置与跨宿主适配" class="headerlink" title="十五、模型配置与跨宿主适配"></a>十五、模型配置与跨宿主适配</h2><h3 id="setup-pstack-配的是角色，不是一个全局模型"><a href="#setup-pstack-配的是角色，不是一个全局模型" class="headerlink" title="setup-pstack 配的是角色，不是一个全局模型"></a>setup-pstack 配的是角色，不是一个全局模型</h3><p>配置规则分别保存功能与重构、bug 修复、性能、持续优化、文字与判断、候选生成、交叉评判和并行工作者等角色。评审面板一行可以有多个模型，一个条目对应一个工作者；交叉评判池则是候选列表，实际选一个合适的评判者。</p>
+<p>推理预算有 large、medium、small 三档。源码先检测工具当前接受的模型标识，再按预算调整推理等级；也允许 <code>auto</code> 或 <code>inherit-parent</code>，让角色继承父会话模型。</p>
+<p>这解决了硬编码配置在不同账户间失效的问题，但“多模型”不必然是“不同供应商”。同一供应商的不同模型仍共享部分背景；只有确实调用到了不同供应商，才能据此说明交叉来源。</p>
+<h3 id="Cursor-与-Claude-Code-的入口不同"><a href="#Cursor-与-Claude-Code-的入口不同" class="headerlink" title="Cursor 与 Claude Code 的入口不同"></a>Cursor 与 Claude Code 的入口不同</h3><p>README 给出的 Cursor 安装入口是：</p>
+<figure class="highlight text"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">/add-plugin pstack</span><br></pre></td></tr></table></figure>
+
+<p>Claude Code 则是：</p>
+<figure class="highlight text"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br></pre></td><td class="code"><pre><span class="line">/plugin marketplace add cursor/plugins</span><br><span class="line">/plugin install pstack@cursor-plugins</span><br></pre></td></tr></table></figure>
+
+<p>在 Claude Code 中，命令带插件前缀，例如 <code>/pstack:setup-pstack</code> 和 <code>/pstack:poteto-mode</code>。仓库为该宿主生成单独分发树，并提供工具、路径、子智能体和模型映射。</p>
+<p>适配文档尤其指出，部分带 <code>disable-model-invocation</code> 的技能不能直接靠技能调用工具启动，而应读取安装目录里的对应文件。Cursor 的云端工作者可以映射成本地 worktree，但这不意味着 Claude Code 获得了 Cursor 云代理。</p>
+<p>模型映射还会降低某些多供应商评判的多样性。不支持的非 Claude 模型会回落到会话模型，并应明确说明，不能继续声称由原来的跨供应商面板评审。</p>
+<h3 id="完整流程还有外部依赖"><a href="#完整流程还有外部依赖" class="headerlink" title="完整流程还有外部依赖"></a>完整流程还有外部依赖</h3><p>Pstack README 明确列出，代码清理用的 <code>deslop</code>，以及操作 CLI、浏览器或 Electron 的 <code>control-cli</code>、<code>control-ui</code>，来自另一个 <code>cursor-team-kit</code> 插件。<code>deslop</code> 不是 <code>unslop</code>：前者清理代码，后者编辑文字。</p>
+<p>技能编写会引用 Cursor 内置 <code>create-skill</code>；长时间执行依赖宿主 <code>/loop</code> 或适配后的唤醒机制；PR 流程需要可用的代码托管工具和权限。</p>
+<p>因此，只复制 <code>SKILL.md</code> 可以复用部分方法，但不能保证整套任务链可运行。跨工具迁移应逐项检查读取、委派、运行、证据和交付能力。</p>
+<h2 id="十六、Benny-自动化是独立扩展"><a href="#十六、Benny-自动化是独立扩展" class="headerlink" title="十六、Benny 自动化是独立扩展"></a>十六、Benny 自动化是独立扩展</h2><p><code>automations/benny/</code> 提供两段 Slack 问题处理流程。</p>
+<p>第一段读取原始问题线程，区分 bug、性能问题、需求或其他反馈，查找重复工单，给出路由和可信标记。第二段等待该标记，通过真实 UI 两次复现，检查是否已有负责人或修复，再决定是否尝试一次受限修复。</p>
+<p>它强调原线程坐标不变、回复留在原线程、子智能体不持有 Slack 凭据。已有修复时优先验证，不另开竞争性修改。修复成功可以开草稿 PR，但不合并、不部署。</p>
+<p>这些文件默认处于休眠状态，安装 Pstack 不会自动开启 Slack 机器人。用户需要把自动化素材合并到目标仓库、填写配置、接好操作适配器和功能地图，并明确创建自动化。</p>
+<p>Benny 使用草稿 PR，与主模式通常创建可评审 PR 的政策不同。它有独立的操作契约，不应拿主模式的默认规则覆盖这个边界。</p>
+<h2 id="十七、哪些部分最值得先采用"><a href="#十七、哪些部分最值得先采用" class="headerlink" title="十七、哪些部分最值得先采用"></a>十七、哪些部分最值得先采用</h2><p>如果希望减少重复错误，优先看 <code>correct</code>。它最接近 Lauren 演讲中“把纠正变成工程约束”的实践，结果也容易核对：新增检查能否抓住过去的真实错误？</p>
+<p>如果智能体经常“写完了但没运行”，优先建立 <code>create-verification-skill</code>，从一条真实用户路径开始，再用维护技能保持它有效。这能为其他流程提供可靠的验收入口。</p>
+<p>如果争论主要发生在设计选择，先用 <code>architect</code>。只有两个方案都合理、值得付出比较成本时，再进入 <code>arena</code>。批量独立检查适合 <code>swarm</code>，怀疑补丁有隐藏缺陷时用 <code>interrogate</code>。</p>
+<p>如果系统包含重试、锁、队列、多设备状态或复杂协议，可以选择一个明确性质尝试形式化验证，并用 <code>statechart</code> 检查反例。要保留模型与真实代码之间的对应关系。</p>
+<p>对小型脚本、一次性文案或非常局部的改动，完整 <code>poteto-mode</code> 可能过重。可以只借用目标澄清、行为验证和一次可靠检查，不必把多模型面板、视频汇报和发布循环全部串上。</p>
+<p>Pstack 提供的方法最终都落到具体问题：目标是否明确，当前证据对应哪份代码，下一步能减少什么不确定性。先为自己的项目建立一条能重跑的验证路径，再决定需要增加多少协作步骤。</p>
+<h2 id="源码与延伸阅读"><a href="#源码与延伸阅读" class="headerlink" title="源码与延伸阅读"></a>源码与延伸阅读</h2><p>以下链接固定到本文使用的同一份源码，便于回看具体规则。分析对象是 Cursor 官方仓库的 Pstack；第三方镜像或移植版的入口和触发机制可能不同。</p>
+<ul>
+<li><a target="_blank" rel="noopener" href="https://github.com/cursor/plugins/blob/9e278fe4d4ecd8bfe98b1b79bf4be662efb338cc/pstack/README.md">README：作者、安装、技能清单与依赖</a></li>
+<li><a target="_blank" rel="noopener" href="https://github.com/cursor/plugins/blob/9e278fe4d4ecd8bfe98b1b79bf4be662efb338cc/pstack/.cursor-plugin/plugin.json">插件清单：目录注册与版本</a></li>
+<li><a target="_blank" rel="noopener" href="https://github.com/cursor/plugins/tree/9e278fe4d4ecd8bfe98b1b79bf4be662efb338cc/pstack/skills">全部 59 个技能目录</a></li>
+<li><a target="_blank" rel="noopener" href="https://github.com/cursor/plugins/blob/9e278fe4d4ecd8bfe98b1b79bf4be662efb338cc/pstack/skills/poteto-mode/SKILL.md">poteto-mode：入口、原则与模型角色</a></li>
+<li><a target="_blank" rel="noopener" href="https://github.com/cursor/plugins/tree/9e278fe4d4ecd8bfe98b1b79bf4be662efb338cc/pstack/skills/poteto-mode/playbooks">22 个任务剧本</a></li>
+<li><a target="_blank" rel="noopener" href="https://github.com/cursor/plugins/blob/9e278fe4d4ecd8bfe98b1b79bf4be662efb338cc/pstack/skills/architect/SKILL.md">architect：结构先行</a></li>
+<li><a target="_blank" rel="noopener" href="https://github.com/cursor/plugins/blob/9e278fe4d4ecd8bfe98b1b79bf4be662efb338cc/pstack/skills/arena/SKILL.md">arena：候选比较与合成</a></li>
+<li><a target="_blank" rel="noopener" href="https://github.com/cursor/plugins/blob/9e278fe4d4ecd8bfe98b1b79bf4be662efb338cc/pstack/skills/swarm/SKILL.md">swarm：覆盖、竞速与结果汇总</a></li>
+<li><a target="_blank" rel="noopener" href="https://github.com/cursor/plugins/blob/9e278fe4d4ecd8bfe98b1b79bf4be662efb338cc/pstack/skills/interrogate/SKILL.md">interrogate：运行证据筛选</a></li>
+<li><a target="_blank" rel="noopener" href="https://github.com/cursor/plugins/blob/9e278fe4d4ecd8bfe98b1b79bf4be662efb338cc/pstack/skills/create-verification-skill/SKILL.md">运行时验证技能生成器</a></li>
+<li><a target="_blank" rel="noopener" href="https://github.com/cursor/plugins/blob/9e278fe4d4ecd8bfe98b1b79bf4be662efb338cc/pstack/skills/create-formal-verification-skill/SKILL.md">形式化验证技能生成器</a></li>
+<li><a target="_blank" rel="noopener" href="https://github.com/cursor/plugins/blob/9e278fe4d4ecd8bfe98b1b79bf4be662efb338cc/pstack/skills/statechart/SKILL.md">statechart 技能</a>与<a target="_blank" rel="noopener" href="https://github.com/cursor/plugins/tree/9e278fe4d4ecd8bfe98b1b79bf4be662efb338cc/pstack/skills/statechart/scripts">随附脚本</a></li>
+<li><a target="_blank" rel="noopener" href="https://github.com/cursor/plugins/blob/9e278fe4d4ecd8bfe98b1b79bf4be662efb338cc/pstack/skills/benchmark-checklist/SKILL.md">benchmark-checklist：测量可信度</a></li>
+<li><a target="_blank" rel="noopener" href="https://github.com/cursor/plugins/blob/9e278fe4d4ecd8bfe98b1b79bf4be662efb338cc/pstack/skills/correct/SKILL.md">correct：将重复纠错变成约束</a></li>
+<li><a target="_blank" rel="noopener" href="https://github.com/cursor/plugins/blob/9e278fe4d4ecd8bfe98b1b79bf4be662efb338cc/pstack/docs/harness/claude-code.md">Claude Code 适配说明</a></li>
+<li><a target="_blank" rel="noopener" href="https://github.com/cursor/plugins/blob/9e278fe4d4ecd8bfe98b1b79bf4be662efb338cc/pstack/automations/benny/FOR_AGENTS.md">Benny 自动化的独立操作契约</a></li>
+</ul>
+
+    </div>
+
+    
+    
+    
+
+    <footer class="post-footer">
+          <div class="post-tags">
+              <a href="/tags/Cursor/" rel="tag"># Cursor</a>
+              <a href="/tags/%E5%A4%9A%E6%99%BA%E8%83%BD%E4%BD%93/" rel="tag"># 多智能体</a>
+              <a href="/tags/%E8%BD%AF%E4%BB%B6%E9%AA%8C%E8%AF%81/" rel="tag"># 软件验证</a>
+              <a href="/tags/Agent-Skills/" rel="tag"># Agent Skills</a>
+              <a href="/tags/Pstack/" rel="tag"># Pstack</a>
+          </div>
+
+        
+
+          <div class="post-nav">
+            <div class="post-nav-item">
+                <a href="/2026/11/23/Lauren%20Tan%20%E6%BC%94%E8%AE%B2%E8%A6%81%E7%82%B9%EF%BC%9A%E8%AE%A9%20AI%20%E4%BB%A3%E7%A0%81%E8%B4%A8%E9%87%8F%E8%B7%9F%E4%B8%8A%E4%BA%A7%E5%87%BA%E9%80%9F%E5%BA%A6/" rel="prev" title="Lauren Tan 演讲要点：让 AI 代码质量跟上产出速度">
+                  <i class="fa fa-angle-left"></i> Lauren Tan 演讲要点：让 AI 代码质量跟上产出速度
+                </a>
+            </div>
+            <div class="post-nav-item">
+                <a href="/2026/11/25/PR%20%E6%8F%90%E4%BA%A4%E4%B9%8B%E5%90%8E%EF%BC%8C%E5%A6%82%E4%BD%95%E7%94%A8%20Claude%20Code%20%E6%8E%A5%E6%89%8B%E5%90%8E%E7%BB%AD%E5%B7%A5%E4%BD%9C/" rel="next" title="PR 提交之后，如何用 Claude Code 接手后续工作">
+                  PR 提交之后，如何用 Claude Code 接手后续工作 <i class="fa fa-angle-right"></i>
+                </a>
+            </div>
+          </div>
+    </footer>
+  </article>
+</div>
+
+
+
+
+
+
+</div>
+  </main>
+
+  <footer class="footer">
+    <div class="footer-inner">
+
+  <div class="copyright">
+    &copy; 2022 – 
+    <span itemprop="copyrightYear">2026</span>
+    <span class="with-love">
+      <i class="fa fa-user"></i>
+    </span>
+    <span class="author" itemprop="copyrightHolder">true</span>
+  </div>
+  <div class="powered-by">由 <a href="https://hexo.io/" rel="noopener" target="_blank">Hexo</a> & <a href="https://theme-next.js.org/muse/" rel="noopener" target="_blank">NexT.Muse</a> 强力驱动
+  </div>
+
+    </div>
+  </footer>
+
+  
+  <div class="toggle sidebar-toggle" role="button">
+    <span class="toggle-line"></span>
+    <span class="toggle-line"></span>
+    <span class="toggle-line"></span>
+  </div>
+  <div class="sidebar-dimmer"></div>
+  <div class="back-to-top" role="button" aria-label="返回顶部">
+    <i class="fa fa-arrow-up fa-lg"></i>
+    <span>0%</span>
+  </div>
+
+<noscript>
+  <div class="noscript-warning">Theme NexT works best with JavaScript enabled</div>
+</noscript>
+
+</body>
+</html>

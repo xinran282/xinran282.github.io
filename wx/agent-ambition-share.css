@@ -1,0 +1,14 @@
+html { color-scheme: light; }
+body { box-sizing: border-box; }
+#output { min-width: 0; }
+h1.article-title { font-size: clamp(25px, 4vw, 36px); line-height: 1.4; color: #0f4c81; margin: 16px 8px 28px; }
+.p { letter-spacing: .025em !important; overflow-wrap: anywhere; }
+img { max-width: 100%; height: auto; }
+.preview-table { width: 100%; min-width: 620px; border-collapse: collapse; font-size: 15px; line-height: 1.7; }
+.preview-table th, .preview-table td { word-break: normal !important; overflow-wrap: anywhere; vertical-align: top; }
+blockquote { overflow-wrap: anywhere; }
+@media (max-width: 600px) {
+  body { padding: 18px !important; }
+  .p { margin-left: 0 !important; margin-right: 0 !important; }
+  h2 { max-width: 100%; line-height: 1.6; }
+}
